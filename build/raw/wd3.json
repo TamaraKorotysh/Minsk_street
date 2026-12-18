@@ -1,0 +1,255 @@
+{
+  "head" : {
+    "vars" : [ "s", "p", "pl" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q443703"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Валериан Владимирович Куйбышев"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4472738"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1376763"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Николай Гусовский"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6476723"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2388431"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пётр Мстиславец"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19754343"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2662384"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Змитрок Бядуля"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6476524"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3917253"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Козлов, Василий Иванович"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4472493"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q229828"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Михаил Иванович Калинин"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109924185"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208003"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Николай Алексеевич Некрасов"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17043375"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q217613"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Станислав Монюшко"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3919189"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203808"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Богдан Михайлович Хмельницкий"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13029375"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3920850"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Виктор Тимофеевич Туров"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111995281"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4071131"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джумаш Асаналиев"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13029289"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4364643"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Платонов, Борис Викторович"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17043392"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28913235"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Седых, Василий Яковлевич"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52389939"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39388548"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Иван Анатольевич Захаров"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13133045"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39388959"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дмитрий Андреевич Короткевич"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13029330"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39391042"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Василий Степанович Жудро"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17043254"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63859104"
+      },
+      "pl" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сергей Мержинский"
+      },
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112225651"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13029283"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115903012"
+      }
+    } ]
+  }
+}

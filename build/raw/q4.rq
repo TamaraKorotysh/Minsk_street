@@ -1,0 +1,12 @@
+SELECT ?p ?ru ?be ?desc ?descbe ?birth ?death ?g ?occ ?occRu ?img ?wru ?wbe WHERE {
+ VALUES ?p { wd:Q13031222 wd:Q13031940 wd:Q13387 wd:Q183279 wd:Q2024023 wd:Q2032286 wd:Q2080632 wd:Q217613 wd:Q219630 wd:Q2509630 wd:Q2630504 wd:Q28913235 wd:Q2996666 wd:Q3917434 wd:Q3918564 wd:Q3918731 wd:Q3920188 wd:Q3920394 wd:Q3920849 wd:Q3920850 wd:Q3920960 wd:Q39388548 wd:Q39388959 wd:Q39391042 wd:Q4170132 wd:Q4260989 wd:Q4267195 wd:Q4310221 wd:Q4503599 wd:Q48112 wd:Q63859104 wd:Q709977 wd:Q9036 }
+ ?p wdt:P31 wd:Q5 .
+ OPTIONAL{?p rdfs:label ?ru FILTER(lang(?ru)="ru")}
+ OPTIONAL{?p rdfs:label ?be FILTER(lang(?be)="be")}
+ OPTIONAL{?p schema:description ?desc FILTER(lang(?desc)="ru")}
+ OPTIONAL{?p schema:description ?descbe FILTER(lang(?descbe)="be")}
+ OPTIONAL{?p wdt:P569 ?birth} OPTIONAL{?p wdt:P570 ?death} OPTIONAL{?p wdt:P21 ?g}
+ OPTIONAL{?p wdt:P106 ?occ . ?occ rdfs:label ?occRu FILTER(lang(?occRu)="ru")}
+ OPTIONAL{?wru schema:about ?p; schema:isPartOf <https://ru.wikipedia.org/>}
+ OPTIONAL{?wbe schema:about ?p; schema:isPartOf <https://be.wikipedia.org/>}
+}
