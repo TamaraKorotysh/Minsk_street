@@ -11,6 +11,7 @@
   - `fixes.json` — исправления: `drop` (ошибочные связи OSM), `years`, `doubt`, `confirm`, `src`;
   - `manual.json` — люди без элемента Wikidata и привязка к ним улиц;
   - `added.json`, `extra.json` — связи, найденные вне OSM.
+  - `img.json`, `birth.json` — портреты (Wikidata P18, файлы Wikimedia Commons) и места рождения (P19); скачиваются скриптом `build/fetch_img.py` (`cd build/raw && python3 ../fetch_img.py ../../data.json`), затем данные пересобираются.
 - остальные скрипты в `build/` — поиск и проверка связей и дат.
 
 ## Как посмотреть
@@ -37,4 +38,5 @@ cd build/raw && python3 ../build.py ../../data.json
 
 - Геометрия улиц и граница города — © участники [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL. `data.json` и `build/raw/ways.json`, `build/raw/bnd.json` — производные базы данных под ODbL.
 - [Wikidata](https://www.wikidata.org) — CC0.
+- Портреты — [Wikimedia Commons](https://commons.wikimedia.org), загружаются со страницы напрямую; автор и лицензия у каждого файла свои, ссылка на страницу файла — в карточке человека.
 - Белорусская и русская Википедия — CC BY-SA.

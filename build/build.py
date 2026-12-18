@@ -23,6 +23,7 @@ CAT=[('rev',r'революционер|террорист|народоволец
 def cat(p):
     if p.get('ru','').startswith(('Кабушкин',)): return 'war'
     if p.get('ru','').startswith('Николай Егорович Жуковский'): return 'sci'
+    if p.get('ru','').startswith(('Софья Васильевна Ковалевская','Иван Михайлович Сеченов','Сеченов, Иван Михайлович')): return 'sci'  # математик; физиолог (в профессиях есть «писатель», «военный врач»)
     if p.get('ru','').startswith(('Алексей Григорьевич Стаханов',)): return 'oth'
     o=' '.join(p['occ'])+' '+(p.get('desc') or '')+' '+(p.get('descbe') or '')
     for c,r in CAT:
@@ -123,6 +124,13 @@ for q in used:
     people[q]={'ru':p.get('ru') or p.get('be') or q,'be':p.get('be'),'d':p.get('desc') or p.get('descbe') or '','b':p.get('birth'),'x':p.get('death'),
       'g':{'Q6581072':'f','Q6581097':'m'}.get(p.get('g'),'?'),'c':cat(p),'w':p.get('wru') or p.get('wbe') or ('https://www.wikidata.org/wiki/'+q),'o':sorted(p['occ'])[:4]}
     if q in FIX['years'] and 'yn' in FIX['years'][q]: people[q]['yn']=FIX['years'][q]['yn']
+IMG=json.load(open('img.json')) if os.path.exists('img.json') else {}  # Wikidata P18 -> Commons file
+BIRTH=json.load(open('birth.json')) if os.path.exists('birth.json') else {}  # Wikidata P19 -> place, country
+for q,p in people.items():
+    if q in IMG: p['i']=IMG[q]
+    if q in BIRTH:
+        if BIRTH[q][0]: p['bp']=BIRTH[q][0]
+        if BIRTH[q][2]: p['bc']=BIRTH[q][2]
 streets=sorted(S.values(),key=lambda s:s['n'])
 json.dump({'bnd':bnd,'bg':bg,'streets':streets,'people':people},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print(len(bg),len(streets),len(people))
