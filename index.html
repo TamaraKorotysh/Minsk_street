@@ -444,7 +444,8 @@ $('mine').addEventListener('focus',sugRender);
 $('mine').addEventListener('keydown',e=>{const u=$('sug');if(u.hidden||!SG.length){return}
   if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sgi=(sgi+(e.key=='ArrowDown'?1:SG.length-1))%SG.length;[...u.children].forEach((li,j)=>li.setAttribute('aria-selected',j==sgi));$('mine').setAttribute('aria-activedescendant','sg'+sgi)}
   else if(e.key=='Enter'){e.preventDefault();sugGo(SG[sgi])}else if(e.key=='Escape'){u.hidden=true}});
-$('sug').addEventListener('pointerdown',e=>{const li=e.target.closest('li[data-i]');if(li){e.preventDefault();sugGo(+li.dataset.i)}});
+$('sug').addEventListener('pointerdown',e=>e.preventDefault());  // поле не теряет фокус
+$('sug').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)sugGo(+li.dataset.i)});
 $('mine').addEventListener('blur',()=>setTimeout(()=>{$('sug').hidden=true;$('mine').setAttribute('aria-expanded','false')},150));
 
 // ---------- прогулки: люди подобраны по описаниям из Wikidata, порядок — по году рождения ----------
@@ -525,7 +526,6 @@ function initFaces(){
   box.addEventListener('pointerout',e=>{if(e.target.closest('.face'))$('ftip').style.display='none'});
   box.addEventListener('focusin',e=>{const b=e.target.closest('.face');if(b)tip(F[+b.dataset.j],b)});
   box.addEventListener('focusout',()=>$('ftip').style.display='none');
-  box.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
 }
 function tip(f,el){const p=P[f.k],t=$('ftip'),st=S.filter(s=>s.p===f.k||s.p2===f.k).map(s=>s.n);
   t.innerHTML='<b>'+esc(p.ru)+'</b><span>'+life(p)+'</span>'+(p.d?'<br>'+esc(cap(p.d.replace(/\s*\(\d{3,4}\s*[—–-]\s*\d{3,4}\)\s*$/,''))):'')+'<br><span>'+esc(cap(st[0]))+(st.length>1?' и ещё '+(st.length-1):'')+'</span>';
@@ -574,16 +574,17 @@ function here(){
 addEventListener('resize',()=>{if(vb){here();facesSoon()}});
 function zoomAt(k,cx,cy){cancelAnimationFrame(flyRaf);const r=svg.getBoundingClientRect();const px=vb[0]+(cx-r.left)/r.width*vb[2],py=vb[1]+(cy-r.top)/r.height*vb[3];
   const nw=Math.min(home[2]*1.2,Math.max(150,vb[2]*k)),kk=nw/vb[2];vb=[px-(px-vb[0])*kk,py-(py-vb[1])*kk,nw,vb[3]*kk];setVB()}
-svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
+const stage=svg.parentElement;  // жесты ловим на всей сцене: портреты и подсказка лежат поверх svg
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
 const pts=new Map();let moved=0;
-svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0});
-svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),r=svg.getBoundingClientRect();
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),r=svg.getBoundingClientRect();
   if(pts.size==1){const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){svg.classList.add('drag');svg.setPointerCapture(e.pointerId)}
     const s=Math.max(vb[2]/r.width,vb[3]/r.height);vb[0]-=dx*s;vb[1]-=dy*s;setVB()}
   else if(pts.size==2){const o=[...pts.values()].find((q,i)=>q!==p),d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);moved=99;if(d1>0)zoomAt(d0/d1,(e.clientX+o.x)/2,(e.clientY+o.y)/2)}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 const up=e=>{pts.delete(e.pointerId);svg.classList.remove('drag')};
-svg.addEventListener('pointerup',e=>{const t=e.target;if(moved<5){if(t.classList.contains('ohit'))pickO(+t.dataset.o);else if(t.classList.contains('hit'))pick(+t.dataset.i,false);else if(sel!=null)unpick()}up(e)});
+stage.addEventListener('pointerup',e=>{if(!pts.has(e.pointerId))return;const t=e.target;if(moved<5){if(t.classList.contains('ohit'))pickO(+t.dataset.o);else if(t.classList.contains('hit'))pick(+t.dataset.i,false);else if(sel!=null&&t.closest('svg'))unpick()}up(e)});
 let flyRaf=0;
 function flyTo(t){cancelAnimationFrame(flyRaf);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){vb=t;setVB();return}
@@ -595,7 +596,7 @@ function flyTo(t){cancelAnimationFrame(flyRaf);
     vb=[cx-k*r.width/2,cy-k*r.height/2,k*r.width,k*r.height];setVB();if(u<1)flyRaf=requestAnimationFrame(st)};
   flyRaf=requestAnimationFrame(st)}
 function unpick(){sel=null;document.querySelectorAll('#oth .osel').forEach(x=>x.classList.remove('osel'));if(fromHash()>=0)setHash(null);$('card').innerHTML='<p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p>';here();refresh()}
-svg.addEventListener('pointercancel',up);
+stage.addEventListener('pointercancel',up);
 const cen=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 $('zin').onclick=()=>zoomAt(1/1.5,...cen());$('zout').onclick=()=>zoomAt(1.5,...cen());$('zr').onclick=()=>flyTo(home.slice());
 
