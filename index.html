@@ -79,6 +79,17 @@ header a.go{display:inline-block;margin-top:16px;color:var(--ink);font-weight:60
 .walks b{margin-right:4px}
 .walks button{min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
 .walks button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+/* телефон: прогулки и легенда — по одной строке с горизонтальной прокруткой */
+@media(max-width:700px){
+ .walks,.band .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * max(5vw,16px));padding:2px max(5vw,16px);scroll-padding-inline:max(5vw,16px);
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .walks::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+ .walks>*,.chips>*{flex:none;white-space:nowrap}
+ .band .chips{margin-bottom:12px}
+ .band .chip{min-height:40px;padding:4px 14px 4px 6px;font-size:14px}
+ .chip i{width:18px;height:18px}
+ .walks button{min-height:40px;font-size:14px;padding:6px 14px}
+}
 #walk{display:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:14px 16px}
 #walk.on{display:block}
 #walk .wt{font-weight:800;font-size:17px;margin:0}
@@ -135,7 +146,10 @@ svg#m.drag{cursor:grabbing}
 #card .ini{float:right;width:92px;height:116px;margin:0 0 8px 12px;border-radius:6px;border:3px dashed var(--c);display:grid;place-items:center;font:800 30px/1 "Golos Text",system-ui,sans-serif;color:var(--c)}
 #card .cr{clear:both;font-size:12px;color:var(--mute);margin:4px 0 0}
 #card .cr a{color:inherit}
-.hint{position:absolute;left:calc(clamp(10px,1.8vw,20px) + 10px);bottom:calc(clamp(10px,1.8vw,20px) + 8px);font-size:13px;color:#4A4740;background:#F2EEE5eb;padding:2px 8px;border-radius:4px;z-index:2}
+#card .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0}
+#card .share button{min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600;font-size:15px}
+#card .share span{font-size:14px;color:var(--mute)}
+.hint{position:absolute;max-width:calc(100% - 90px);left:calc(clamp(10px,1.8vw,20px) + 10px);bottom:calc(clamp(10px,1.8vw,20px) + 8px);font-size:13px;color:#4A4740;background:#F2EEE5eb;padding:2px 8px;border-radius:4px;z-index:2}
 
 /* легенда как значки линий */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
@@ -173,6 +187,14 @@ input#q{width:100%;font:inherit;font-size:16px;padding:11px 16px;border-radius:9
 .dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.3)}
 .dots i.f{background:#fff;box-shadow:inset 0 0 0 3.5px #1B1C1E}
 .top li{margin:6px 0}
+/* откуда родом */
+button.bar{width:100%;border:0;background:none;padding:6px 8px;margin:2px 0;border-radius:8px;cursor:pointer;text-align:left;font-size:16px}
+button.bar:hover,button.bar[aria-pressed=true]{background:var(--line)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}
+.cities button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-size:15px;font-weight:600}
+.cities button b{font-variant-numeric:tabular-nums;color:var(--acc)}
+.cities button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cities button[aria-pressed=true] b{color:inherit}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.st{transition:opacity .2s}}
@@ -265,6 +287,16 @@ footer a{color:inherit}
 </div>
 </div></section>
 
+<section class="band sec" id="born"><div class="wrap">
+<h2 id="h-born">Откуда они родом</h2>
+<p class="lead" id="born-lead"></p>
+<div class="cols">
+<div><h3 style="font-size:20px;margin:0 0 8px">Страны</h3><div id="bcs"></div></div>
+<div><h3 style="font-size:20px;margin:0 0 8px">Города, где родились двое и больше</h3><div class="cities" id="bps"></div>
+<p class="lead" style="margin-top:16px;font-size:15px">Нажмите на страну или город — на карте останутся только улицы этих людей.</p></div>
+</div>
+</div></section>
+
 <section class="band sec women"><div class="wrap">
 <h2 id="h-w">Женщин — меньше одной из двадцати</h2>
 <p class="lead" id="w-lead"></p>
@@ -340,7 +372,7 @@ function init(d){
   $('hits').innerHTML=S.map((s,i)=>'<path class="hit" data-i="'+i+'" d="'+pathOf(s.w)+'"><title>'+esc(s.n)+'</title></path>').join('');
   $('chips').innerHTML=ORDER.map(c=>'<button class="chip" aria-pressed="true" data-c="'+c+'" style="--c:var(--'+c+')"><i></i>'+CATS[c]+'</button>').join('');
   {const c=[0,0,0];S.forEach(s=>c[s.v??1]++);$('vbars').innerHTML=bars([['Два источника',c[2],'var(--sci)'],['Один источник',c[1],'var(--art)'],['Сомнительно',c[0],'var(--war)']],S.length);}
-  initFaces();initTime();initWalks();stats();list();facts();
+  initFaces();initTime();initWalks();stats();born();list();facts();
 }
 
 // ---------- твоя улица ----------
@@ -377,7 +409,7 @@ function initWalks(){WALKS.forEach(w=>{w.k=w.k.filter(k=>P[k]).sort((a,b)=>(P[a]
 $('walks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.w;if(W&&W.j===j){walkEnd();return}walkGo(j,0)});
 function walkGo(j,n){tStop();if(T!=null)setT(YRS.length);if(only)setOnly(null);if($('q').value){$('q').value=''}
   W={j,n};const w=WALKS[j],k=w.k[n];
-  document.querySelectorAll('#walks button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===j));
+  document.querySelectorAll('#walks button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.w===j);if(+b.dataset.w===j){const c=$('walks'),l=b.offsetLeft-c.offsetLeft;if(l<c.scrollLeft||l+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollTo({left:l-24,behavior:'smooth'})}});
   $('walk').classList.add('on');
   $('walk').innerHTML='<p class="wt">'+esc(w.t)+'</p>'+(n==0?'<p class="wi">'+esc(w.i)+'</p>':'<p class="wi">Остановка '+(n+1)+' из '+w.k.length+'</p>')+
     '<div class="stops">'+w.k.map((x,m)=>'<button data-n="'+m+'" class="'+(m<=n?'on':'')+'" aria-label="'+esc(P[x].ru)+'"></button>').join('')+'</div>'+
@@ -465,7 +497,7 @@ function faces(){faceRaf=0;if(!F.length)return;
 let only=null,T=null;
 function shown(k){if(only&&!only.keys.has(k))return false;if(T!=null){const b=P[k].b;if(b==null||b>T)return false}return true}
 const sShown=s=>shown(s.p)||(s.p2!=null&&shown(s.p2));
-function setOnly(o){only=o;$('only').classList.toggle('on',!!o);$('only-t').textContent=o?'Показаны: '+o.label:'';refresh()}
+function setOnly(o){only=o;if(!o)document.querySelectorAll('#born button[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));$('only').classList.toggle('on',!!o);$('only-t').textContent=o?'Показаны: '+o.label:'';refresh()}
 $('only-x').onclick=()=>setOnly(null);
 const facesSoon=()=>{if(!faceRaf)faceRaf=requestAnimationFrame(faces)};
 
@@ -482,8 +514,9 @@ function here(){
   for(const c of[ring,dot]){c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',7*k)}
   dot.setAttribute('stroke-width',2.6*k);ring.setAttribute('stroke-width',2*k);
   t.textContent=S[sel].n;t.setAttribute('font-size',15*k);t.setAttribute('y',y+5.2*k);
-  const right=x+44*k+t.getComputedTextLength()+12*k<vb[0]+vb[2];
-  t.setAttribute('text-anchor',right?'start':'end');t.setAttribute('x',right?x+42*k:x-42*k);
+  const need=44*k+t.getComputedTextLength()+12*k,roomR=vb[0]+vb[2]-x,right=roomR>=need||roomR>=x-vb[0];
+  if(roomR<need&&x-vb[0]<need){t.setAttribute('text-anchor','middle');t.setAttribute('x',x);t.setAttribute('y',y-40*k)}  // узкая карта: подпись над точкой
+  else{t.setAttribute('text-anchor',right?'start':'end');t.setAttribute('x',right?x+42*k:x-42*k)}
   const bb=t.getBBox();plate.setAttribute('x',bb.x-8*k);plate.setAttribute('y',bb.y-4*k);plate.setAttribute('width',bb.width+16*k);plate.setAttribute('height',bb.height+8*k);plate.setAttribute('rx',(bb.height+8*k)/2);plate.setAttribute('stroke-width',2*k);
 }
 addEventListener('resize',()=>{if(vb){here();facesSoon()}});
@@ -509,7 +542,7 @@ function flyTo(t){cancelAnimationFrame(flyRaf);
     const k=Math.exp(Math.log(k0)+(Math.log(k1)-Math.log(k0))*e)*(1+bump*Math.sin(Math.PI*e)),cx=c0[0]+(c1[0]-c0[0])*e,cy=c0[1]+(c1[1]-c0[1])*e;
     vb=[cx-k*r.width/2,cy-k*r.height/2,k*r.width,k*r.height];setVB();if(u<1)flyRaf=requestAnimationFrame(st)};
   flyRaf=requestAnimationFrame(st)}
-function unpick(){sel=null;$('card').innerHTML='<p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p>';here();refresh()}
+function unpick(){sel=null;if(fromHash()>=0)setHash(null);$('card').innerHTML='<p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p>';here();refresh()}
 svg.addEventListener('pointercancel',up);
 const cen=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 $('zin').onclick=()=>zoomAt(1/1.5,...cen());$('zout').onclick=()=>zoomAt(1.5,...cen());$('zr').onclick=()=>flyTo(home.slice());
@@ -525,6 +558,14 @@ function list(){
   const rows=S.map((s,i)=>[s,i]).filter(([s])=>on.has(P[s.p].c)&&(!q||match(s,q))&&sShown(s));
   $('list').innerHTML=rows.map(([s,i])=>'<button role="listitem" data-i="'+i+'" style="--c:var(--'+P[s.p].c+')"><i></i><span>'+esc(s.n)+'</span><small>'+esc(String(P[s.p].ru).split(' ').slice(-1)[0])+'</small></button>').join('')||'<p style="padding:14px;margin:0;color:var(--mute)">Ничего не нашлось.</p>';
 }
+// ---------- ссылка на улицу: #улица_Сурганова ----------
+const slug=i=>S[i].n.replace(/ /g,'_');
+const urlOf=i=>location.origin+location.pathname+location.search+'#'+encodeURIComponent(slug(i));
+function setHash(i){try{history.replaceState(null,'',i==null?location.pathname+location.search:'#'+encodeURIComponent(slug(i)))}catch(e){}}
+function fromHash(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
+  if(!h)return -1;const n=norm(h.replace(/_/g,' '));return S.findIndex(s=>norm(s.n)===n)}
+function hashGo(){const i=fromHash();if(i<0)return false;if(sel===i)return true;sugGo(i);return true}
+addEventListener('hashchange',()=>{if(S)hashGo()});
 function pick(i,fly){
   sel=i;const s=S[i],p=P[s.p];$('ftip').style.display='none';
   const all=S.filter(x=>x.p===s.p).map(x=>x.n);
@@ -532,18 +573,44 @@ function pick(i,fly){
   const V=[['Сомнительно','var(--war)'],['Один источник','var(--art)'],['Подтверждено двумя источниками','var(--sci)']][s.v??1];
   $('card').innerHTML='<span class="tag'+(p.c=='art'?' lt':'')+'" style="--c:var(--'+p.c+')">'+CATS[p.c]+'</span> <span class="tag'+((s.v??1)==1?' lt':'')+'" style="--c:'+V[1]+'">'+V[0]+'</span>'+per(s.p)+(s.p2?per(s.p2):'')+
    '<ul>'+all.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(s.dn?'<p style="color:var(--war);font-size:14px">'+esc(s.dn)+'</p>':'')+
-   '<p style="color:var(--mute);font-size:14px;margin:0">Источники: '+(s.src||[]).map(x=>x[1]?'<a href="'+esc(x[1])+'">'+esc(x[0])+'</a>':esc(x[0])).join('; ')+'.</p>';
+   '<div class="share"><button id="share">Поделиться улицей</button><span id="share-t" aria-live="polite"></span></div><p style="color:var(--mute);font-size:14px;margin:12px 0 0">Источники: '+(s.src||[]).map(x=>x[1]?'<a href="'+esc(x[1])+'">'+esc(x[0])+'</a>':esc(x[0])).join('; ')+'.</p>';
   if(fly){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const x of S.filter(x=>x.p===s.p))for(const w of x.w)for(let k=0;k<w.length;k+=2){x0=Math.min(x0,w[k]);x1=Math.max(x1,w[k]);y0=Math.min(y0,w[k+1]);y1=Math.max(y1,w[k+1])}
     const r=svg.getBoundingClientRect(),asp=r.height/r.width;let w=Math.max(x1-x0,y1-y0)+500;flyTo([(x0+x1)/2-w/2,(y0+y1)/2-w*asp/2,w,w*asp]);
     if(window.innerWidth<860)svg.scrollIntoView({block:'center'});}
-  here();refresh();
+  setHash(i);here();refresh();
 }
+$('card').addEventListener('click',async e=>{if(e.target.id!='share'||sel==null)return;const u=urlOf(sel),t=$('share-t'),p=P[S[sel].p];
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:cap(S[sel].n),text:cap(S[sel].n)+' — в честь: '+p.ru,url:u})}catch(e){}return}
+  try{await navigator.clipboard.writeText(u);t.textContent='Ссылка скопирована'}catch(e){t.innerHTML='Ссылка: <a href="'+esc(u)+'">'+esc(cap(S[sel].n))+'</a>'}});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;
   if(on.size==ORDER.length){on=new Set([c])}else if(on.has(c)&&on.size==1){on=new Set(ORDER)}else{on.has(c)?on.delete(c):on.add(c)}
   document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',on.has(x.dataset.c)));refresh()});
 $('q').addEventListener('input',refresh);
 
+// ---------- откуда родом: P19 и страна места по Wikidata ----------
+let BO=[];
+function born(){
+  const L=Object.entries(P),wb=L.filter(([k,p])=>p.bp),HIST=['Российская империя','Великое княжество Литовское'],hist=wb.filter(([k,p])=>HIST.includes(p.bc)).length;
+  const by=(f)=>{const m={};wb.forEach(([k,p])=>{const v=f(p);if(v)(m[v]=m[v]||[]).push(k)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ru'))};
+  const cs=by(p=>p.bc),big=cs.filter(([c,ks])=>ks.length>=3),rest=cs.filter(([c,ks])=>ks.length<3);
+  // одноимённые сёла могут быть разными местами — их не объединяем
+  const SAME=['Низок','Красное','Пугачёвская'],ct=by(p=>p.bp).filter(([c,ks])=>ks.length>=2&&!SAME.includes(c));
+  BO=[...big.map(([c,ks])=>({label:'родившиеся: '+c+(HIST.includes(c)?' (историческое государство)':''),keys:new Set(ks)})),
+      {label:'родившиеся в странах: '+rest.map(x=>x[0]).join(', '),keys:new Set(rest.flatMap(x=>x[1]))},
+      ...ct.map(([c,ks])=>({label:'родившиеся: '+c,keys:new Set(ks)}))];
+  const mx=big[0][1].length,row=(l,v,j,c)=>'<button class="bar" data-b="'+j+'" aria-pressed="false" style="--c:'+c+'"><span>'+l+'</span><div style="width:'+(v/mx*100)+'%"></div><b>'+v+'</b></button>';
+  $('bcs').innerHTML=big.map(([c,ks],j)=>row(esc(c)+(HIST.includes(c)?'*':''),ks.length,j,c=='Беларусь'?'var(--acc)':'var(--lit)')).join('')+row('Ещё '+rest.length+' стран',rest.reduce((a,x)=>a+x[1].length,0),big.length,'var(--oth)');
+  $('bps').innerHTML=ct.map(([c,ks],j)=>'<button data-b="'+(big.length+1+j)+'" aria-pressed="false">'+esc(c)+' <b>'+ks.length+'</b></button>').join('');
+  const by_=cs.find(x=>x[0]=='Беларусь'),mn=(ct.find(x=>x[0]=='Минск')||[0,[]])[1].length;
+  $('h-born').textContent='Откуда они родом: '+(by_?by_[1].length:0)+' из '+wb.length+' — из Беларуси';
+  $('born-lead').textContent='Место рождения указано в Wikidata (свойство P19) у '+wb.length+' из '+L.reduce((a,[k,p])=>a+(p.n||1),0)+' человек. Страна — та, где это место находится сегодня, тоже по Wikidata. В самом Минске родились '+mn+'. * У '+hist+' мест (уезды, волости, княжество) Wikidata указывает только историческое государство.';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#born button[data-b]');if(!b)return;const o=BO[+b.dataset.b],was=b.getAttribute('aria-pressed')=='true';
+  document.querySelectorAll('#born button[data-b]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  if(was){setOnly(null);return}
+  b.setAttribute('aria-pressed','true');if(sel!=null)unpick();if(W)walkEnd();tStop();if(T!=null)setT(YRS.length);
+  setOnly({label:o.label+' ('+o.keys.size+')',keys:o.keys});vb=home.slice();setVB();svg.scrollIntoView({block:'center',behavior:'smooth'})});
 function bars(rows,max){return rows.map(([l,v,c])=>'<div class="bar" style="--c:'+c+'"><span>'+l+'</span><div style="width:'+(v/max*100)+'%"></div><b>'+v+'</b></div>').join('')}
 function stats(){
   const ps=Object.values(P).flatMap(p=>Array(p.n||1).fill(p)),cnt={};ps.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);
@@ -631,7 +698,7 @@ function quizStart(saved){
 }
 
 addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(s=>({'Улица':s.n,'Название по-белорусски':s.nb,'В честь кого':P[s.p].ru,'Годы':life(P[s.p]),'Категория':CATS[P[s.p].c],'Проверка':['Сомнительно','Один источник','Два источника'][s.v??1],'Источники':(s.src||[]).map(x=>x[0]+(x[1]?' ('+x[1]+')':'')).join('; '),'Ссылка':P[s.p].w}))));
-load().then(d=>{init(d);const h=window.claude?.hot;if(h?.ready)h.ready(x=>quizStart(x));else quizStart(null)}).catch(err=>{$('kpis').innerHTML='<div><span>Не удалось загрузить данные: '+esc(err.message)+'</span></div>'});
+load().then(d=>{init(d);hashGo();const h=window.claude?.hot;if(h?.ready)h.ready(x=>quizStart(x));else quizStart(null)}).catch(err=>{$('kpis').innerHTML='<div><span>Не удалось загрузить данные: '+esc(err.message)+'</span></div>'});
 }
 </script>
 </body>
