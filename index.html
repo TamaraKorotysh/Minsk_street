@@ -156,9 +156,9 @@ svg#m.all .st{stroke:#1B1C1E!important;opacity:1}svg#m:not(.all) #ohits{display:
 #card .plt b{font-size:17px;line-height:1.2}#card .plt span{font-size:13px;color:#4A4740}
 #card .lb{position:relative;height:30px;margin:8px 0 6px;overflow:hidden}  /* overflow — чтобы полоска не уходила под портрет */
 #card .lb::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
-#card .lb i{position:absolute;top:2px;height:10px;min-width:4px;border-radius:5px;background:var(--c)}
+#card .lb i{position:absolute;z-index:1;top:2px;height:10px;min-width:4px;border-radius:5px;background:var(--c)}
 #card .lb u{position:absolute;top:-1px;width:3px;height:16px;margin-left:-1px;background:var(--acc);text-decoration:none}
-#card .lb span{position:absolute;top:16px;font-size:12px;color:var(--mute)}#card .lb span[style*="50%"]{transform:translateX(-50%)}
+#card .lb span{position:absolute;top:16px;font-size:12px;color:var(--mute);transform:translateX(-50%)}#card .lb b{position:absolute;top:3px;width:1px;height:8px;background:var(--mute);opacity:.6}
 #card .mk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
 #card .mk span{font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px}
 #card .mk small,#card .sm small{font-size:12px;color:var(--mute)}
@@ -624,10 +624,10 @@ function hashGo(){const i=fromHash();if(i<0)return false;if(sel===i)return true;
 addEventListener('hashchange',()=>{if(S)hashGo()});
 // ---------- карточка: табличка, полоска жизни, связь с Минском, сведения об улице ----------
 const plate=s=>'<div class="plt"><b lang="be">'+esc(s.nb)+'</b><span>'+esc(s.n)+'</span></div>';
-const T0=1100,T1=2030,tx=y=>((Math.max(T0,Math.min(T1,y))-T0)/(T1-T0)*100).toFixed(2)+'%';
+const T0=1100,T1=2060,tx=y=>((Math.max(T0,Math.min(T1,y))-T0)/(T1-T0)*100).toFixed(2)+'%';
 function lifebar(p,s){if(p.b==null)return'';const x=p.x??(p.b>1925?2026:null);if(x==null)return'';
   const ny=(s&&s.yrs||[]).filter(y=>y>=T0);
-  return'<div class="lb" style="--c:var(--'+p.c+')" role="img" aria-label="Годы жизни на шкале с XII по XXI век'+(ny.length?'; год в истории названия улицы: '+ny.join(', '):'')+'"><i style="left:'+tx(p.b)+';width:calc('+tx(x)+' - '+tx(p.b)+')"></i>'+ny.map(y=>'<u style="left:'+tx(y)+'" title="'+y+'"></u>').join('')+'<span style="left:0">XII</span><span style="left:50%">XVII</span><span style="right:0">XXI век</span></div>'}
+  return'<div class="lb" style="--c:var(--'+p.c+')" role="img" aria-label="Годы жизни на шкале с 1100 по 2060 год'+(ny.length?'; год в истории названия улицы: '+ny.join(', '):'')+'"><i style="left:'+tx(p.b)+';width:calc('+tx(x)+' - '+tx(p.b)+')"></i>'+ny.map(y=>'<u style="left:'+tx(y)+'" title="'+y+'"></u>').join('')+[1200,1500,1800,2000].map(y=>'<b style="left:'+tx(y)+'"></b><span style="left:'+tx(y)+'">'+y+'</span>').join('')+'</div>'}
 const MK={b:['Родился','Родилась'],d:['Умер','Умерла'],r:['Жил','Жила'],u:['Похоронен','Похоронена']};
 const minsk=p=>p.mk&&p.mk.length&&p.g!='?'?'<p class="mk">'+p.mk.map(k=>'<span>'+MK[k][p.g=='f'?1:0]+' в Минске</span>').join('')+'<small>по Wikidata</small></p>':'';
 function smeta(s){const a=[];if(s.ra)a.push('<span>'+(s.ra.includes(',')?'Районы: '+esc(s.ra):esc(s.ra)+' район')+'</span>');const f=x=>String(x).replace('.',',');if(s.kw)a.push('<span>Длина: '+f(s.kw)+' км</span>');else if(s.km)a.push('<span>Около '+f(s.km)+' км по линиям на карте</span>');
