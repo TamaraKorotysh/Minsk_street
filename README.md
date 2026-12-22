@@ -8,7 +8,7 @@
 - `data.json` — готовые данные: геометрия улиц, люди, статус проверки и источники каждой связи «улица — человек».
 - `build/build.py` — собирает `data.json` из выгрузок в `build/raw/`.
 - `build/raw/` — выгрузки OpenStreetMap (Overpass), Wikidata, Википедии и файлы ручной проверки:
-  - `fixes.json` — исправления: `drop` (ошибочные связи OSM), `years`, `doubt`, `confirm`, `src`;
+  - `fixes.json` — исправления: `drop` (ошибочные связи OSM), `years`, `doubt`, `confirm`, `src`, `name`; `cat`, `desc`, `place` — категория, описание и место рождения, если в Wikidata ошибка (с причиной в `why`); `noimg` — файлы P18, на которых не портрет (надгробие, памятник издали);
   - `manual.json` — люди без элемента Wikidata и привязка к ним улиц;
   - `added.json`, `extra.json` — связи, найденные вне OSM; в `extra.json` также люди, которых нет в выгрузке Wikidata;
   - `ways_extra.json` — дополнительная выгрузка Overpass (22.12.2026) для улиц, которых не было в `ways.json`;

@@ -27,7 +27,7 @@ def cat(p):
     if p.get('ru','').startswith(('Кабушкин',)): return 'war'
     if p.get('ru','').startswith('Николай Егорович Жуковский'): return 'sci'
     if p.get('ru','').startswith(('Софья Васильевна Ковалевская','Иван Михайлович Сеченов','Сеченов, Иван Михайлович')): return 'sci'  # математик; физиолог (в профессиях есть «писатель», «военный врач»)
-    if p.get('ru','').startswith(('Алексей Григорьевич Стаханов',)): return 'oth'
+    if p.get('ru','').startswith(('Алексей Григорьевич Стаханов','Дмитрий Борисович Гвишиани')): return 'oth'  # курсант, погиб при тушении тепловоза
     if p.get('ru','').startswith('Антон Семёнович Макаренко'): return 'sci'  # педагог; в описании есть и «писатель»
     if p.get('ru','').startswith('Иван Алибегов'): return 'rev'  # «рэвалюцыянер» в статье об улице
     o=' '.join(p['occ'])+' '+(p.get('desc') or '')+' '+(p.get('descbe') or '')
@@ -97,20 +97,34 @@ def surn(p):
     n=p.get('ru') or ''
     n=n.split(',')[0] if ',' in n else n.split(' ')[-1]
     return n[:max(4,len(n)-2)].lower()
+SE=json.load(open('search.json')) if os.path.exists('search.json') else {}  # поиск в Wikidata по имени из названия улицы (search.py)
+def honq(n):  # QID людей, на которых ссылается фраза «названа ў гонар» в статье об улице
+    h=VL['hon'].get(VL['st2art'].get(n)) or {}
+    return {VL['qid'].get(l) for l in h.get('links',[])}-{None}
+TYW='улица переулок проезд площадь проспект тракт бульвар тупик'.split()
 for s in S.values():
-    src=[]; ok2=False
-    if s.get('a')==2: src.append(['Статья об улице, белорусская Википедия',None])
-    elif s.get('a')==1: src.append(['Wikidata: связь найдена по названию и описанию человека',None])
-    else: src.append(['OpenStreetMap: тег name:etymology:wikidata','https://www.openstreetmap.org/'])
+    src=[]; n=1; dup=False  # n — сколько независимых свидетельств связи
     art=VL['st2art'].get(s['n']); st=LS.get(s['n'])
-    if art and (st in ('ok','ok_text') or s['n'] in FIX.get('confirm',[])) and s.get('a')!=2:
-        src.append(['Статья об улице, белорусская Википедия','https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))]); ok2=True
+    if s.get('a')==2: src.append(['Статья об улице, белорусская Википедия',None])
+    elif s.get('a')==1:
+        # честная подпись: откуда на самом деле взята связь улицы, добавленной вручную (added.json, manual.json)
+        core=[w for w in s['n'].split() if w.lower() not in TYW and not re.match(r'^\d',w) and w not in ('Маршала','Генерала','Академика','Курсанта','Лейтенанта','Батьки','Архитектора')]
+        if s['p'] in [x[0] for x in SE.get(s['n'],[])]:
+            src.append(['Wikidata: человек найден поиском по '+('имени и фамилии из названия улицы' if len(core)>1 else 'слову из названия улицы'),'https://www.wikidata.org/wiki/'+s['p']])
+            n=1 if len(core)>1 else 0  # имя и фамилия в официальном названии — уже свидетельство; одна фамилия — нет
+        elif art and (s['p'] in honq(s['n']) or st=='ok_text'):
+            src.append(['Статья об улице, белорусская Википедия','https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))]); dup=True
+        elif len(core)>1: src.append(['Имя и фамилия в названии улицы; человек выбран вручную',None])
+        else: src.append(['Связь добавлена вручную по фамилии в названии улицы',None]); n=0
+    else: src.append(['OpenStreetMap: тег name:etymology:wikidata','https://www.openstreetmap.org/'])
+    if art and (st in ('ok','ok_text') or s['n'] in FIX.get('confirm',[])) and s.get('a')!=2 and not dup:
+        src.append(['Статья об улице, белорусская Википедия','https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))]); n+=1
     hits=PH.get(s['p'],[])
     sn=re.sub(r'[ёе]','е',surn(P[s['p']]) if s['p'] in P else '')
     if any(('минск' in h[1].lower() or 'мінск' in h[1].lower()) for h in hits):
-        src.append(['Статья о человеке упоминает улицу в Минске',None]); ok2=True
+        src.append(['Статья о человеке упоминает улицу в Минске',None]); n+=1
     if s.get('a')==2 and art: src[0][1]='https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))
-    s['v']=2 if ok2 else 1
+    s['v']=2 if n>=2 else 1
     if s['n'] in FIX.get('src',{}): src=[list(x) for x in FIX['src'][s['n']]]; s['v']=2 if len(src)>=2 else 1
     if s['n'] in FIX['doubt']: s['v']=0; s['dn']=FIX['doubt'][s['n']]
     s['src']=src
@@ -206,7 +220,7 @@ for n,o in sorted(O.items()):
 # люди: связь с Минском, координаты места рождения, описания из Википедии, локальные портреты
 WM=json.load(open('wd_more.json')) if os.path.exists('wd_more.json') else {'rel':{},'places':{}}
 PL=WM['places']
-inm=lambda x:x=='Q2280' or 'Q2280' in PL.get(x,{}).get('in',[]) or 'Минск' in (PL.get(x,{}).get('n') or '')
+inm=lambda x:x=='Q2280' or 'Q2280' in PL.get(x,{}).get('in',[]) or bool(re.search(r'\bМинск\b',PL.get(x,{}).get('n') or ''))  # «Минский район», «Минский уезд» — не сам город
 DX=json.load(open('desc_extra.json')) if os.path.exists('desc_extra.json') else {}
 IMGDIR=os.path.join(os.path.dirname(os.path.abspath(OUT)),'img')
 for q,p in people.items():
@@ -221,6 +235,16 @@ for q,p in people.items():
         m=re.search(r'\s[—–]\s(.+?)(?:\.\s+[А-ЯЁ]|\.?$)',t)
         if m and len(m.group(1))>8:
             d=m.group(1).strip();p['d']=d if len(d)<=200 else d[:200].rsplit(' ',1)[0].rstrip(',;')+'…';p['ds']=1
+            if q in P and not P[q].get('manual'): p['c']=cat(dict(P[q],desc=(P[q].get('desc') or '')+' '+d))  # профессий в Wikidata нет — категория и по описанию из статьи
+    if q in FIX.get('desc',{}): p['d']=FIX['desc'][q]['d']; p.pop('ds',None)  # исправленное описание, причина — в fixes.json
+    if q in FIX.get('cat',{}): p['c']=FIX['cat'][q]['c']
+    if q in FIX.get('place',{}):  # место рождения: P19 в Wikidata указывает на страну или учреждение
+        f=FIX['place'][q]
+        for k in ('bp','bc','ll'):
+            if k in f:
+                if f[k] is None: p.pop(k,None)
+                else: p[k]=f[k]
+    if q in FIX.get('noimg',{}): p.pop('i',None)  # на файле не портрет: надгробие, памятник издали, проект памятника
     if p.get('i') and os.path.exists(os.path.join(IMGDIR,q+'.jpg')): p['im']=1
 # сведения для текстов страницы
 meta={'osm':json.load(open('ways.json'))['osm3s']['timestamp_osm_base'][:10],
