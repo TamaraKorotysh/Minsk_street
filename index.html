@@ -140,7 +140,7 @@ svg#m.all .st{stroke:#1B1C1E!important;opacity:1}svg#m:not(.all) #ohits{display:
 @media(prefers-reduced-motion:no-preference){#here .ring{animation:ping 1.8s ease-out infinite}}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(3.6);opacity:0}}
 .zoom{position:absolute;right:calc(clamp(10px,1.8vw,20px) + 10px);top:calc(clamp(10px,1.8vw,20px) + 10px);display:flex;flex-direction:column;gap:6px;z-index:2}
-.zoom button{width:44px;height:44px;border-radius:999px;border:2.5px solid #1B1C1E;background:#fff;color:#1B1C1E;font-size:21px;font-weight:600;cursor:pointer}
+.zoom button{user-select:none;-webkit-user-select:none;touch-action:manipulation;width:44px;height:44px;border-radius:999px;border:2.5px solid #1B1C1E;background:#fff;color:#1B1C1E;font-size:21px;font-weight:600;cursor:pointer}
 .faces{position:absolute;inset:clamp(10px,1.8vw,20px);pointer-events:none;overflow:hidden;border-radius:3px;z-index:1}
 .face{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid var(--c);background:#FAF7F0;box-shadow:0 1px 0 #fff,0 2px 5px #0005;pointer-events:auto;cursor:pointer;display:none;place-items:center;padding:0;font:800 12px/1 "Golos Text",system-ui,sans-serif;color:var(--c);overflow:hidden}
 .face.on{display:grid}
@@ -414,7 +414,7 @@ function init(d){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#kpis .col').forEach(c=>c.style.setProperty('--d',c.dataset.d))));
   // bounds
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  for(const w of d.bg)for(let i=0;i<w.length;i+=2){const x=w[i],y=w[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  for(const w of[...d.bg,...d.streets.flatMap(s=>s.w),...(d.other||[]).flatMap(o=>o.w)])for(let i=0;i<w.length;i+=2){const x=w[i],y=w[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   home=[x0-40,y0-40,x1-x0+80,y1-y0+80];vb=home.slice();setVB();
   $('bg').setAttribute('d',pathOf(d.bg));O=d.other||[];M=d.meta||{};
   $('oth').innerHTML=O.map((o,j)=>'<path data-o="'+j+'" style="--gc:'+GR[o.g][1]+'" d="'+pathOf(o.w)+'"/>').join('');
@@ -572,7 +572,7 @@ function here(){
   const bb=t.getBBox();plate.setAttribute('x',bb.x-8*k);plate.setAttribute('y',bb.y-4*k);plate.setAttribute('width',bb.width+16*k);plate.setAttribute('height',bb.height+8*k);plate.setAttribute('rx',(bb.height+8*k)/2);plate.setAttribute('stroke-width',2*k);
 }
 addEventListener('resize',()=>{if(vb){here();facesSoon()}});
-function zoomAt(k,cx,cy){const r=svg.getBoundingClientRect();const px=vb[0]+(cx-r.left)/r.width*vb[2],py=vb[1]+(cy-r.top)/r.height*vb[3];
+function zoomAt(k,cx,cy){cancelAnimationFrame(flyRaf);const r=svg.getBoundingClientRect();const px=vb[0]+(cx-r.left)/r.width*vb[2],py=vb[1]+(cy-r.top)/r.height*vb[3];
   const nw=Math.min(home[2]*1.2,Math.max(150,vb[2]*k)),kk=nw/vb[2];vb=[px-(px-vb[0])*kk,py-(py-vb[1])*kk,nw,vb[3]*kk];setVB()}
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
 const pts=new Map();let moved=0;
