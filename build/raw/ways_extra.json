@@ -1,0 +1,5966 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-22T06:12:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 25224035,
+  "bounds": {
+    "minlat": 53.8256857,
+    "minlon": 27.7538695,
+    "maxlat": 53.8300319,
+    "maxlon": 27.7610793
+  },
+  "geometry": [
+    { "lat": 53.8256857, "lon": 27.7610793 },
+    { "lat": 53.8264516, "lon": 27.7595636 },
+    { "lat": 53.8282349, "lon": 27.7559292 },
+    { "lat": 53.8285901, "lon": 27.7552404 },
+    { "lat": 53.8287702, "lon": 27.7549046 },
+    { "lat": 53.8289643, "lon": 27.7545989 },
+    { "lat": 53.8290459, "lon": 27.7545147 },
+    { "lat": 53.8291124, "lon": 27.7544503 },
+    { "lat": 53.8294077, "lon": 27.7542478 },
+    { "lat": 53.8298791, "lon": 27.7539617 },
+    { "lat": 53.8300319, "lon": 27.7538695 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224039,
+  "bounds": {
+    "minlat": 53.8236999,
+    "minlon": 27.7605728,
+    "maxlat": 53.8240723,
+    "maxlon": 27.7612020
+  },
+  "geometry": [
+    { "lat": 53.8236999, "lon": 27.7605728 },
+    { "lat": 53.8237701, "lon": 27.7606569 },
+    { "lat": 53.8238456, "lon": 27.7607792 },
+    { "lat": 53.8239360, "lon": 27.7609365 },
+    { "lat": 53.8240723, "lon": 27.7612020 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224141,
+  "bounds": {
+    "minlat": 53.8358201,
+    "minlon": 27.7462668,
+    "maxlat": 53.8423262,
+    "maxlon": 27.7503619
+  },
+  "geometry": [
+    { "lat": 53.8358201, "lon": 27.7503619 },
+    { "lat": 53.8361118, "lon": 27.7501789 },
+    { "lat": 53.8383787, "lon": 27.7487429 },
+    { "lat": 53.8391146, "lon": 27.7482845 },
+    { "lat": 53.8401715, "lon": 27.7476332 },
+    { "lat": 53.8408946, "lon": 27.7471736 },
+    { "lat": 53.8423262, "lon": 27.7462668 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224158,
+  "bounds": {
+    "minlat": 53.9579818,
+    "minlon": 27.7381497,
+    "maxlat": 53.9588544,
+    "maxlon": 27.7400354
+  },
+  "geometry": [
+    { "lat": 53.9579818, "lon": 27.7381497 },
+    { "lat": 53.9584424, "lon": 27.7391179 },
+    { "lat": 53.9584748, "lon": 27.7391815 },
+    { "lat": 53.9588544, "lon": 27.7400354 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Hurćjeva",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Гурцьева",
+    "name:be": "вуліца Гурцьева",
+    "name:be-tarask": "вуліца Гурцьева",
+    "name:be-tarask:word_stress": "ву́ліца Гу́рцьева",
+    "name:etymology:wikidata": "Q3229795",
+    "name:pl": "ulica Gurtiewa",
+    "name:ru": "улица Гуртьева"
+  }
+},
+{
+  "type": "way",
+  "id": 25224264,
+  "bounds": {
+    "minlat": 53.9577053,
+    "minlon": 27.7333842,
+    "maxlat": 53.9604485,
+    "maxlon": 27.7370601
+  },
+  "geometry": [
+    { "lat": 53.9604485, "lon": 27.7333842 },
+    { "lat": 53.9600563, "lon": 27.7338751 },
+    { "lat": 53.9598507, "lon": 27.7341588 },
+    { "lat": 53.9595113, "lon": 27.7346140 },
+    { "lat": 53.9590870, "lon": 27.7351855 },
+    { "lat": 53.9589728, "lon": 27.7353426 },
+    { "lat": 53.9588692, "lon": 27.7354771 },
+    { "lat": 53.9587993, "lon": 27.7355714 },
+    { "lat": 53.9587287, "lon": 27.7356617 },
+    { "lat": 53.9584818, "lon": 27.7360001 },
+    { "lat": 53.9583973, "lon": 27.7361170 },
+    { "lat": 53.9579699, "lon": 27.7366845 },
+    { "lat": 53.9577053, "lon": 27.7370601 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25231439,
+  "bounds": {
+    "minlat": 53.8731714,
+    "minlon": 27.4678800,
+    "maxlat": 53.8734912,
+    "maxlon": 27.4683034
+  },
+  "geometry": [
+    { "lat": 53.8731714, "lon": 27.4683034 },
+    { "lat": 53.8731927, "lon": 27.4682741 },
+    { "lat": 53.8732904, "lon": 27.4681541 },
+    { "lat": 53.8734002, "lon": 27.4680220 },
+    { "lat": 53.8734912, "lon": 27.4678800 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 28320748,
+  "bounds": {
+    "minlat": 53.8270741,
+    "minlon": 27.7735332,
+    "maxlat": 53.8305464,
+    "maxlon": 27.7822627
+  },
+  "geometry": [
+    { "lat": 53.8270741, "lon": 27.7735332 },
+    { "lat": 53.8270958, "lon": 27.7735866 },
+    { "lat": 53.8271414, "lon": 27.7736985 },
+    { "lat": 53.8272237, "lon": 27.7739238 },
+    { "lat": 53.8275760, "lon": 27.7748509 },
+    { "lat": 53.8276521, "lon": 27.7750378 },
+    { "lat": 53.8277580, "lon": 27.7753073 },
+    { "lat": 53.8285044, "lon": 27.7772533 },
+    { "lat": 53.8286292, "lon": 27.7775547 },
+    { "lat": 53.8291018, "lon": 27.7787681 },
+    { "lat": 53.8301462, "lon": 27.7813305 },
+    { "lat": 53.8302715, "lon": 27.7816207 },
+    { "lat": 53.8303969, "lon": 27.7819180 },
+    { "lat": 53.8305464, "lon": 27.7822627 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 28849813,
+  "bounds": {
+    "minlat": 53.8314838,
+    "minlon": 27.7530068,
+    "maxlat": 53.8322918,
+    "maxlon": 27.7566627
+  },
+  "geometry": [
+    { "lat": 53.8322918, "lon": 27.7566627 },
+    { "lat": 53.8320893, "lon": 27.7558022 },
+    { "lat": 53.8318832, "lon": 27.7548386 },
+    { "lat": 53.8317442, "lon": 27.7541908 },
+    { "lat": 53.8315977, "lon": 27.7535247 },
+    { "lat": 53.8314838, "lon": 27.7530068 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 30914242,
+  "bounds": {
+    "minlat": 53.8716490,
+    "minlon": 27.4759782,
+    "maxlat": 53.8718811,
+    "maxlon": 27.4842131
+  },
+  "geometry": [
+    { "lat": 53.8716681, "lon": 27.4759782 },
+    { "lat": 53.8716592, "lon": 27.4764274 },
+    { "lat": 53.8716572, "lon": 27.4771171 },
+    { "lat": 53.8716510, "lon": 27.4791849 },
+    { "lat": 53.8716506, "lon": 27.4793076 },
+    { "lat": 53.8716490, "lon": 27.4795448 },
+    { "lat": 53.8716567, "lon": 27.4801621 },
+    { "lat": 53.8716662, "lon": 27.4806878 },
+    { "lat": 53.8716733, "lon": 27.4811371 },
+    { "lat": 53.8716881, "lon": 27.4815295 },
+    { "lat": 53.8716926, "lon": 27.4816466 },
+    { "lat": 53.8717128, "lon": 27.4820611 },
+    { "lat": 53.8717285, "lon": 27.4823334 },
+    { "lat": 53.8717484, "lon": 27.4826780 },
+    { "lat": 53.8718081, "lon": 27.4834985 },
+    { "lat": 53.8718811, "lon": 27.4842131 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31148809,
+  "bounds": {
+    "minlat": 53.8241586,
+    "minlon": 27.7616290,
+    "maxlat": 53.8244647,
+    "maxlon": 27.7632856
+  },
+  "geometry": [
+    { "lat": 53.8241586, "lon": 27.7616290 },
+    { "lat": 53.8244647, "lon": 27.7632856 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed:backward": "40",
+    "maxspeed:forward": "BY:urban",
+    "maxspeed:type:backward": "sign",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33972630,
+  "bounds": {
+    "minlat": 53.8716681,
+    "minlon": 27.4757088,
+    "maxlat": 53.8716735,
+    "maxlon": 27.4759782
+  },
+  "geometry": [
+    { "lat": 53.8716735, "lon": 27.4757088 },
+    { "lat": 53.8716681, "lon": 27.4759782 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 40430523,
+  "bounds": {
+    "minlat": 53.8238729,
+    "minlon": 27.7603508,
+    "maxlat": 53.8240723,
+    "maxlon": 27.7612020
+  },
+  "geometry": [
+    { "lat": 53.8240723, "lon": 27.7612020 },
+    { "lat": 53.8239021, "lon": 27.7604915 },
+    { "lat": 53.8238729, "lon": 27.7603508 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48364432,
+  "bounds": {
+    "minlat": 53.8721020,
+    "minlon": 27.4863063,
+    "maxlat": 53.8722353,
+    "maxlon": 27.4893986
+  },
+  "geometry": [
+    { "lat": 53.8721020, "lon": 27.4863063 },
+    { "lat": 53.8721303, "lon": 27.4865974 },
+    { "lat": 53.8721925, "lon": 27.4872318 },
+    { "lat": 53.8722301, "lon": 27.4878016 },
+    { "lat": 53.8722353, "lon": 27.4883919 },
+    { "lat": 53.8722202, "lon": 27.4888537 },
+    { "lat": 53.8721832, "lon": 27.4893986 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 59461397,
+  "bounds": {
+    "minlat": 53.8718463,
+    "minlon": 27.4758896,
+    "maxlat": 53.8718496,
+    "maxlon": 27.4761313
+  },
+  "geometry": [
+    { "lat": 53.8718463, "lon": 27.4761313 },
+    { "lat": 53.8718496, "lon": 27.4758896 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 59461399,
+  "bounds": {
+    "minlat": 53.8718327,
+    "minlon": 27.4786578,
+    "maxlat": 53.8721913,
+    "maxlon": 27.4856168
+  },
+  "geometry": [
+    { "lat": 53.8721913, "lon": 27.4856168 },
+    { "lat": 53.8721242, "lon": 27.4849801 },
+    { "lat": 53.8720623, "lon": 27.4843145 },
+    { "lat": 53.8719374, "lon": 27.4826646 },
+    { "lat": 53.8719034, "lon": 27.4820571 },
+    { "lat": 53.8718906, "lon": 27.4817310 },
+    { "lat": 53.8718864, "lon": 27.4816268 },
+    { "lat": 53.8718553, "lon": 27.4809057 },
+    { "lat": 53.8718426, "lon": 27.4801029 },
+    { "lat": 53.8718357, "lon": 27.4794250 },
+    { "lat": 53.8718345, "lon": 27.4793091 },
+    { "lat": 53.8718327, "lon": 27.4786578 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 59461400,
+  "bounds": {
+    "minlat": 53.8717745,
+    "minlon": 27.4731236,
+    "maxlat": 53.8718678,
+    "maxlon": 27.4739034
+  },
+  "geometry": [
+    { "lat": 53.8718678, "lon": 27.4731236 },
+    { "lat": 53.8718301, "lon": 27.4734405 },
+    { "lat": 53.8717745, "lon": 27.4739034 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 59461413,
+  "bounds": {
+    "minlat": 53.8718496,
+    "minlon": 27.4752377,
+    "maxlat": 53.8718701,
+    "maxlon": 27.4758896
+  },
+  "geometry": [
+    { "lat": 53.8718496, "lon": 27.4758896 },
+    { "lat": 53.8718621, "lon": 27.4754782 },
+    { "lat": 53.8718701, "lon": 27.4752377 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 73286070,
+  "bounds": {
+    "minlat": 53.9564959,
+    "minlon": 27.7388273,
+    "maxlat": 53.9567779,
+    "maxlon": 27.7394112
+  },
+  "geometry": [
+    { "lat": 53.9564959, "lon": 27.7388273 },
+    { "lat": 53.9567779, "lon": 27.7394112 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 248416879,
+  "bounds": {
+    "minlat": 53.8436050,
+    "minlon": 27.7461619,
+    "maxlat": 53.8464447,
+    "maxlon": 27.7514389
+  },
+  "geometry": [
+    { "lat": 53.8436050, "lon": 27.7461619 },
+    { "lat": 53.8438692, "lon": 27.7465646 },
+    { "lat": 53.8440888, "lon": 27.7469770 },
+    { "lat": 53.8444182, "lon": 27.7475486 },
+    { "lat": 53.8445544, "lon": 27.7477849 },
+    { "lat": 53.8450972, "lon": 27.7487983 },
+    { "lat": 53.8458866, "lon": 27.7503203 },
+    { "lat": 53.8460594, "lon": 27.7506535 },
+    { "lat": 53.8462485, "lon": 27.7510509 },
+    { "lat": 53.8462799, "lon": 27.7511113 },
+    { "lat": 53.8463282, "lon": 27.7512107 },
+    { "lat": 53.8463777, "lon": 27.7513123 },
+    { "lat": 53.8464447, "lon": 27.7514389 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 250646341,
+  "bounds": {
+    "minlat": 53.8702451,
+    "minlon": 27.4935255,
+    "maxlat": 53.8708021,
+    "maxlon": 27.4940368
+  },
+  "geometry": [
+    { "lat": 53.8702451, "lon": 27.4940368 },
+    { "lat": 53.8704347, "lon": 27.4938870 },
+    { "lat": 53.8706017, "lon": 27.4937369 },
+    { "lat": 53.8707022, "lon": 27.4936407 },
+    { "lat": 53.8708021, "lon": 27.4935255 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "ref": "Р1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 307635996,
+  "bounds": {
+    "minlat": 53.8708021,
+    "minlon": 27.4922813,
+    "maxlat": 53.8716200,
+    "maxlon": 27.4935255
+  },
+  "geometry": [
+    { "lat": 53.8708021, "lon": 27.4935255 },
+    { "lat": 53.8709668, "lon": 27.4933362 },
+    { "lat": 53.8711631, "lon": 27.4930732 },
+    { "lat": 53.8713714, "lon": 27.4927157 },
+    { "lat": 53.8715485, "lon": 27.4924246 },
+    { "lat": 53.8716200, "lon": 27.4922813 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxheight": "3.5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "ref": "Р1",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 307635997,
+  "bounds": {
+    "minlat": 53.8698086,
+    "minlon": 27.4931737,
+    "maxlat": 53.8707515,
+    "maxlon": 27.4939712
+  },
+  "geometry": [
+    { "lat": 53.8707515, "lon": 27.4931737 },
+    { "lat": 53.8705530, "lon": 27.4933995 },
+    { "lat": 53.8702333, "lon": 27.4936837 },
+    { "lat": 53.8701720, "lon": 27.4937364 },
+    { "lat": 53.8700851, "lon": 27.4938110 },
+    { "lat": 53.8698086, "lon": 27.4939712 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 320429632,
+  "bounds": {
+    "minlat": 53.8722486,
+    "minlon": 27.4861843,
+    "maxlat": 53.8724277,
+    "maxlon": 27.4883012
+  },
+  "geometry": [
+    { "lat": 53.8724277, "lon": 27.4883012 },
+    { "lat": 53.8724017, "lon": 27.4878307 },
+    { "lat": 53.8723454, "lon": 27.4871056 },
+    { "lat": 53.8723084, "lon": 27.4867334 },
+    { "lat": 53.8722904, "lon": 27.4865516 },
+    { "lat": 53.8722486, "lon": 27.4861843 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 331904730,
+  "bounds": {
+    "minlat": 53.8719767,
+    "minlon": 27.4721505,
+    "maxlat": 53.8720623,
+    "maxlon": 27.4727681
+  },
+  "geometry": [
+    { "lat": 53.8719767, "lon": 27.4727681 },
+    { "lat": 53.8720623, "lon": 27.4721505 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 402985372,
+  "bounds": {
+    "minlat": 53.8731950,
+    "minlon": 27.4670069,
+    "maxlat": 53.8736693,
+    "maxlon": 27.4680013
+  },
+  "geometry": [
+    { "lat": 53.8736693, "lon": 27.4670069 },
+    { "lat": 53.8735326, "lon": 27.4672982 },
+    { "lat": 53.8733763, "lon": 27.4676168 },
+    { "lat": 53.8731950, "lon": 27.4680013 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "||merge_to_left|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 407689603,
+  "bounds": {
+    "minlat": 53.8305464,
+    "minlon": 27.7822627,
+    "maxlat": 53.8400500,
+    "maxlon": 27.7912119
+  },
+  "geometry": [
+    { "lat": 53.8305464, "lon": 27.7822627 },
+    { "lat": 53.8309083, "lon": 27.7830969 },
+    { "lat": 53.8315331, "lon": 27.7845370 },
+    { "lat": 53.8320762, "lon": 27.7858324 },
+    { "lat": 53.8326819, "lon": 27.7872551 },
+    { "lat": 53.8327762, "lon": 27.7875350 },
+    { "lat": 53.8328114, "lon": 27.7881895 },
+    { "lat": 53.8328699, "lon": 27.7885859 },
+    { "lat": 53.8329397, "lon": 27.7888654 },
+    { "lat": 53.8330077, "lon": 27.7891380 },
+    { "lat": 53.8333756, "lon": 27.7905189 },
+    { "lat": 53.8335293, "lon": 27.7910110 },
+    { "lat": 53.8336129, "lon": 27.7911505 },
+    { "lat": 53.8337220, "lon": 27.7912119 },
+    { "lat": 53.8339010, "lon": 27.7912054 },
+    { "lat": 53.8342525, "lon": 27.7911412 },
+    { "lat": 53.8346493, "lon": 27.7910279 },
+    { "lat": 53.8358022, "lon": 27.7906881 },
+    { "lat": 53.8381539, "lon": 27.7899348 },
+    { "lat": 53.8393984, "lon": 27.7895768 },
+    { "lat": 53.8400500, "lon": 27.7893574 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "BY:rural",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 423566657,
+  "bounds": {
+    "minlat": 53.9242984,
+    "minlon": 27.6502417,
+    "maxlat": 53.9258330,
+    "maxlon": 27.6530544
+  },
+  "geometry": [
+    { "lat": 53.9258330, "lon": 27.6502417 },
+    { "lat": 53.9258304, "lon": 27.6507678 },
+    { "lat": 53.9255836, "lon": 27.6524009 },
+    { "lat": 53.9255586, "lon": 27.6524650 },
+    { "lat": 53.9255190, "lon": 27.6524972 },
+    { "lat": 53.9254692, "lon": 27.6525023 },
+    { "lat": 53.9247059, "lon": 27.6522859 },
+    { "lat": 53.9245795, "lon": 27.6522805 },
+    { "lat": 53.9244889, "lon": 27.6522798 },
+    { "lat": 53.9244019, "lon": 27.6523269 },
+    { "lat": 53.9243491, "lon": 27.6524386 },
+    { "lat": 53.9243247, "lon": 27.6527031 },
+    { "lat": 53.9242984, "lon": 27.6530544 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "int_name": "vulica Jaŭhiena Hliebava",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Яўгена Глебава",
+    "name:be": "вуліца Яўгена Глебава",
+    "name:ru": "улица Евгения Глебова",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 477776269,
+  "bounds": {
+    "minlat": 53.8433213,
+    "minlon": 27.7458384,
+    "maxlat": 53.8436050,
+    "maxlon": 27.7461619
+  },
+  "geometry": [
+    { "lat": 53.8433213, "lon": 27.7458384 },
+    { "lat": 53.8433953, "lon": 27.7458980 },
+    { "lat": 53.8434609, "lon": 27.7459665 },
+    { "lat": 53.8436050, "lon": 27.7461619 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 477776273,
+  "bounds": {
+    "minlat": 53.8423262,
+    "minlon": 27.7457865,
+    "maxlat": 53.8433213,
+    "maxlon": 27.7462668
+  },
+  "geometry": [
+    { "lat": 53.8423262, "lon": 27.7462668 },
+    { "lat": 53.8428732, "lon": 27.7459136 },
+    { "lat": 53.8429946, "lon": 27.7458393 },
+    { "lat": 53.8430673, "lon": 27.7458060 },
+    { "lat": 53.8431381, "lon": 27.7457865 },
+    { "lat": 53.8432221, "lon": 27.7457977 },
+    { "lat": 53.8433213, "lon": 27.7458384 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 479848304,
+  "bounds": {
+    "minlat": 53.8716200,
+    "minlon": 27.4895348,
+    "maxlat": 53.8723616,
+    "maxlon": 27.4922813
+  },
+  "geometry": [
+    { "lat": 53.8716200, "lon": 27.4922813 },
+    { "lat": 53.8718019, "lon": 27.4918044 },
+    { "lat": 53.8719312, "lon": 27.4914261 },
+    { "lat": 53.8720841, "lon": 27.4909343 },
+    { "lat": 53.8722200, "lon": 27.4903328 },
+    { "lat": 53.8723616, "lon": 27.4895348 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 480374305,
+  "bounds": {
+    "minlat": 53.8712123,
+    "minlon": 27.4903056,
+    "maxlat": 53.8720523,
+    "maxlon": 27.4925412
+  },
+  "geometry": [
+    { "lat": 53.8720523, "lon": 27.4903056 },
+    { "lat": 53.8718765, "lon": 27.4909843 },
+    { "lat": 53.8717399, "lon": 27.4914144 },
+    { "lat": 53.8715951, "lon": 27.4917928 },
+    { "lat": 53.8714303, "lon": 27.4921413 },
+    { "lat": 53.8712123, "lon": 27.4925412 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 480374306,
+  "bounds": {
+    "minlat": 53.8736693,
+    "minlon": 27.4665879,
+    "maxlat": 53.8738874,
+    "maxlon": 27.4670069
+  },
+  "geometry": [
+    { "lat": 53.8738874, "lon": 27.4665879 },
+    { "lat": 53.8738225, "lon": 27.4667127 },
+    { "lat": 53.8736693, "lon": 27.4670069 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 481789012,
+  "bounds": {
+    "minlat": 53.9552317,
+    "minlon": 27.7395319,
+    "maxlat": 53.9558764,
+    "maxlon": 27.7404023
+  },
+  "geometry": [
+    { "lat": 53.9552317, "lon": 27.7404023 },
+    { "lat": 53.9552601, "lon": 27.7403639 },
+    { "lat": 53.9553661, "lon": 27.7402209 },
+    { "lat": 53.9556917, "lon": 27.7397813 },
+    { "lat": 53.9558764, "lon": 27.7395319 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 481991833,
+  "bounds": {
+    "minlat": 53.8720815,
+    "minlon": 27.4861163,
+    "maxlat": 53.8721020,
+    "maxlon": 27.4863063
+  },
+  "geometry": [
+    { "lat": 53.8720815, "lon": 27.4861163 },
+    { "lat": 53.8721020, "lon": 27.4863063 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "reverse|through|through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 481991837,
+  "bounds": {
+    "minlat": 53.8718375,
+    "minlon": 27.4761313,
+    "maxlat": 53.8718463,
+    "maxlon": 27.4770498
+  },
+  "geometry": [
+    { "lat": 53.8718375, "lon": 27.4770498 },
+    { "lat": 53.8718415, "lon": 27.4766364 },
+    { "lat": 53.8718435, "lon": 27.4764282 },
+    { "lat": 53.8718463, "lon": 27.4761313 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 481991838,
+  "bounds": {
+    "minlat": 53.8721913,
+    "minlon": 27.4856168,
+    "maxlat": 53.8722486,
+    "maxlon": 27.4861843
+  },
+  "geometry": [
+    { "lat": 53.8722486, "lon": 27.4861843 },
+    { "lat": 53.8721913, "lon": 27.4856168 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 509217865,
+  "bounds": {
+    "minlat": 53.8737161,
+    "minlon": 27.4668194,
+    "maxlat": 53.8740203,
+    "maxlon": 27.4674218
+  },
+  "geometry": [
+    { "lat": 53.8737161, "lon": 27.4674218 },
+    { "lat": 53.8738892, "lon": 27.4670766 },
+    { "lat": 53.8739626, "lon": 27.4669327 },
+    { "lat": 53.8740203, "lon": 27.4668194 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 509634379,
+  "bounds": {
+    "minlat": 53.8719042,
+    "minlon": 27.4731027,
+    "maxlat": 53.8719541,
+    "maxlon": 27.4742111
+  },
+  "geometry": [
+    { "lat": 53.8719042, "lon": 27.4742111 },
+    { "lat": 53.8719271, "lon": 27.4735036 },
+    { "lat": 53.8719541, "lon": 27.4731027 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 523451654,
+  "bounds": {
+    "minlat": 53.8740203,
+    "minlon": 27.4666124,
+    "maxlat": 53.8741223,
+    "maxlon": 27.4668194
+  },
+  "geometry": [
+    { "lat": 53.8740203, "lon": 27.4668194 },
+    { "lat": 53.8741223, "lon": 27.4666124 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 561999298,
+  "bounds": {
+    "minlat": 53.8716735,
+    "minlon": 27.4749504,
+    "maxlat": 53.8716889,
+    "maxlon": 27.4757088
+  },
+  "geometry": [
+    { "lat": 53.8716889, "lon": 27.4749504 },
+    { "lat": 53.8716831, "lon": 27.4752979 },
+    { "lat": 53.8716805, "lon": 27.4754535 },
+    { "lat": 53.8716763, "lon": 27.4756053 },
+    { "lat": 53.8716735, "lon": 27.4757088 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 570523894,
+  "bounds": {
+    "minlat": 53.8172412,
+    "minlon": 27.5824996,
+    "maxlat": 53.8179144,
+    "maxlon": 27.5856728
+  },
+  "geometry": [
+    { "lat": 53.8172412, "lon": 27.5824996 },
+    { "lat": 53.8172630, "lon": 27.5826054 },
+    { "lat": 53.8172770, "lon": 27.5826732 },
+    { "lat": 53.8174891, "lon": 27.5836456 },
+    { "lat": 53.8176969, "lon": 27.5846179 },
+    { "lat": 53.8177114, "lon": 27.5846840 },
+    { "lat": 53.8178940, "lon": 27.5855544 },
+    { "lat": 53.8179144, "lon": 27.5856728 }
+  ],
+  "tags": {
+    "highway": "service",
+    "int_name": "vulica Makaranki",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Макаранкі",
+    "name:be": "вуліца Макаранкі",
+    "name:be-tarask": "вуліца Макаранкі",
+    "name:be-tarask:word_stress": "ву́ліца Мака́ранкі",
+    "name:etymology:wikidata": "Q297448",
+    "name:pl": "ulica Makarenki",
+    "name:ru": "улица Макаренко",
+    "service": "driveway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 639117683,
+  "bounds": {
+    "minlat": 53.8471498,
+    "minlon": 27.7528273,
+    "maxlat": 53.8517853,
+    "maxlon": 27.7613984
+  },
+  "geometry": [
+    { "lat": 53.8471498, "lon": 27.7528273 },
+    { "lat": 53.8494521, "lon": 27.7573633 },
+    { "lat": 53.8497305, "lon": 27.7579011 },
+    { "lat": 53.8504113, "lon": 27.7592302 },
+    { "lat": 53.8508310, "lon": 27.7600516 },
+    { "lat": 53.8509094, "lon": 27.7602070 },
+    { "lat": 53.8510016, "lon": 27.7603902 },
+    { "lat": 53.8510522, "lon": 27.7604813 },
+    { "lat": 53.8512162, "lon": 27.7607927 },
+    { "lat": 53.8513235, "lon": 27.7610163 },
+    { "lat": 53.8514516, "lon": 27.7612831 },
+    { "lat": 53.8515117, "lon": 27.7613635 },
+    { "lat": 53.8515468, "lon": 27.7613924 },
+    { "lat": 53.8515935, "lon": 27.7613984 },
+    { "lat": 53.8516200, "lon": 27.7613924 },
+    { "lat": 53.8516496, "lon": 27.7613803 },
+    { "lat": 53.8516845, "lon": 27.7613548 },
+    { "lat": 53.8517134, "lon": 27.7613193 },
+    { "lat": 53.8517387, "lon": 27.7612750 },
+    { "lat": 53.8517600, "lon": 27.7612227 },
+    { "lat": 53.8517774, "lon": 27.7611490 },
+    { "lat": 53.8517853, "lon": 27.7610765 },
+    { "lat": 53.8517814, "lon": 27.7610008 },
+    { "lat": 53.8517683, "lon": 27.7609263 },
+    { "lat": 53.8517466, "lon": 27.7608680 },
+    { "lat": 53.8517173, "lon": 27.7608230 },
+    { "lat": 53.8516782, "lon": 27.7607969 },
+    { "lat": 53.8516375, "lon": 27.7607882 },
+    { "lat": 53.8515975, "lon": 27.7607875 },
+    { "lat": 53.8515559, "lon": 27.7607976 },
+    { "lat": 53.8515037, "lon": 27.7608392 },
+    { "lat": 53.8513235, "lon": 27.7610163 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 639117684,
+  "bounds": {
+    "minlat": 53.8464447,
+    "minlon": 27.7514389,
+    "maxlat": 53.8466383,
+    "maxlon": 27.7518225
+  },
+  "geometry": [
+    { "lat": 53.8464447, "lon": 27.7514389 },
+    { "lat": 53.8466383, "lon": 27.7518225 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 711998512,
+  "bounds": {
+    "minlat": 53.9258299,
+    "minlon": 27.6499153,
+    "maxlat": 53.9258392,
+    "maxlon": 27.6502417
+  },
+  "geometry": [
+    { "lat": 53.9258366, "lon": 27.6499153 },
+    { "lat": 53.9258392, "lon": 27.6500160 },
+    { "lat": 53.9258299, "lon": 27.6500895 },
+    { "lat": 53.9258323, "lon": 27.6501661 },
+    { "lat": 53.9258330, "lon": 27.6502417 }
+  ],
+  "tags": {
+    "highway": "service",
+    "int_name": "vulica Jaŭhiena Hliebava",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Яўгена Глебава",
+    "name:be": "вуліца Яўгена Глебава",
+    "name:ru": "улица Евгения Глебова",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 738317684,
+  "bounds": {
+    "minlat": 53.8734912,
+    "minlon": 27.4674218,
+    "maxlat": 53.8737161,
+    "maxlon": 27.4678800
+  },
+  "geometry": [
+    { "lat": 53.8734912, "lon": 27.4678800 },
+    { "lat": 53.8737161, "lon": 27.4674218 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 738317685,
+  "bounds": {
+    "minlat": 53.8738874,
+    "minlon": 27.4664804,
+    "maxlat": 53.8739435,
+    "maxlon": 27.4665879
+  },
+  "geometry": [
+    { "lat": 53.8739435, "lon": 27.4664804 },
+    { "lat": 53.8738874, "lon": 27.4665879 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 757018300,
+  "bounds": {
+    "minlat": 53.8726211,
+    "minlon": 27.4685965,
+    "maxlat": 53.8730166,
+    "maxlon": 27.4698484
+  },
+  "geometry": [
+    { "lat": 53.8726211, "lon": 27.4698484 },
+    { "lat": 53.8727366, "lon": 27.4694714 },
+    { "lat": 53.8728099, "lon": 27.4692179 },
+    { "lat": 53.8728527, "lon": 27.4690775 },
+    { "lat": 53.8730166, "lon": 27.4685965 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 757018301,
+  "bounds": {
+    "minlat": 53.8720623,
+    "minlon": 27.4710467,
+    "maxlat": 53.8722920,
+    "maxlon": 27.4721505
+  },
+  "geometry": [
+    { "lat": 53.8720623, "lon": 27.4721505 },
+    { "lat": 53.8721573, "lon": 27.4716132 },
+    { "lat": 53.8722212, "lon": 27.4713376 },
+    { "lat": 53.8722920, "lon": 27.4710467 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 757018302,
+  "bounds": {
+    "minlat": 53.8716889,
+    "minlon": 27.4739034,
+    "maxlat": 53.8717745,
+    "maxlon": 27.4749504
+  },
+  "geometry": [
+    { "lat": 53.8717745, "lon": 27.4739034 },
+    { "lat": 53.8717080, "lon": 27.4746012 },
+    { "lat": 53.8716889, "lon": 27.4749504 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 757018303,
+  "bounds": {
+    "minlat": 53.8718327,
+    "minlon": 27.4770498,
+    "maxlat": 53.8718375,
+    "maxlon": 27.4786578
+  },
+  "geometry": [
+    { "lat": 53.8718327, "lon": 27.4786578 },
+    { "lat": 53.8718375, "lon": 27.4770498 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 757018304,
+  "bounds": {
+    "minlat": 53.8718701,
+    "minlon": 27.4742111,
+    "maxlat": 53.8719042,
+    "maxlon": 27.4752377
+  },
+  "geometry": [
+    { "lat": 53.8718701, "lon": 27.4752377 },
+    { "lat": 53.8718889, "lon": 27.4746729 },
+    { "lat": 53.8719042, "lon": 27.4742111 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 806717112,
+  "bounds": {
+    "minlat": 53.8730166,
+    "minlon": 27.4683034,
+    "maxlat": 53.8731714,
+    "maxlon": 27.4685965
+  },
+  "geometry": [
+    { "lat": 53.8730166, "lon": 27.4685965 },
+    { "lat": 53.8730507, "lon": 27.4685200 },
+    { "lat": 53.8731090, "lon": 27.4683892 },
+    { "lat": 53.8731714, "lon": 27.4683034 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717114,
+  "bounds": {
+    "minlat": 53.8722920,
+    "minlon": 27.4698484,
+    "maxlat": 53.8726211,
+    "maxlon": 27.4710467
+  },
+  "geometry": [
+    { "lat": 53.8722920, "lon": 27.4710467 },
+    { "lat": 53.8723107, "lon": 27.4709653 },
+    { "lat": 53.8724498, "lon": 27.4704714 },
+    { "lat": 53.8726211, "lon": 27.4698484 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717115,
+  "bounds": {
+    "minlat": 53.8725686,
+    "minlon": 27.4685514,
+    "maxlat": 53.8729645,
+    "maxlon": 27.4698014
+  },
+  "geometry": [
+    { "lat": 53.8729645, "lon": 27.4685514 },
+    { "lat": 53.8729344, "lon": 27.4686259 },
+    { "lat": 53.8727889, "lon": 27.4690376 },
+    { "lat": 53.8725686, "lon": 27.4698014 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717116,
+  "bounds": {
+    "minlat": 53.8718678,
+    "minlon": 27.4698014,
+    "maxlat": 53.8725686,
+    "maxlon": 27.4731236
+  },
+  "geometry": [
+    { "lat": 53.8725686, "lon": 27.4698014 },
+    { "lat": 53.8722851, "lon": 27.4707881 },
+    { "lat": 53.8721548, "lon": 27.4713121 },
+    { "lat": 53.8720338, "lon": 27.4719317 },
+    { "lat": 53.8719992, "lon": 27.4721223 },
+    { "lat": 53.8719179, "lon": 27.4727421 },
+    { "lat": 53.8718678, "lon": 27.4731236 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717117,
+  "bounds": {
+    "minlat": 53.8729645,
+    "minlon": 27.4684433,
+    "maxlat": 53.8730055,
+    "maxlon": 27.4685514
+  },
+  "geometry": [
+    { "lat": 53.8730055, "lon": 27.4684433 },
+    { "lat": 53.8729645, "lon": 27.4685514 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717118,
+  "bounds": {
+    "minlat": 53.8730055,
+    "minlon": 27.4683465,
+    "maxlat": 53.8730488,
+    "maxlon": 27.4684433
+  },
+  "geometry": [
+    { "lat": 53.8730488, "lon": 27.4683465 },
+    { "lat": 53.8730055, "lon": 27.4684433 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717119,
+  "bounds": {
+    "minlat": 53.8730488,
+    "minlon": 27.4680013,
+    "maxlat": 53.8731950,
+    "maxlon": 27.4683465
+  },
+  "geometry": [
+    { "lat": 53.8731950, "lon": 27.4680013 },
+    { "lat": 53.8730964, "lon": 27.4682272 },
+    { "lat": 53.8730825, "lon": 27.4682621 },
+    { "lat": 53.8730488, "lon": 27.4683465 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 806723818,
+  "bounds": {
+    "minlat": 53.8707515,
+    "minlon": 27.4925412,
+    "maxlat": 53.8712123,
+    "maxlon": 27.4931737
+  },
+  "geometry": [
+    { "lat": 53.8712123, "lon": 27.4925412 },
+    { "lat": 53.8711677, "lon": 27.4926087 },
+    { "lat": 53.8710991, "lon": 27.4927087 },
+    { "lat": 53.8707515, "lon": 27.4931737 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxheight": "3.5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806723819,
+  "bounds": {
+    "minlat": 53.8720523,
+    "minlon": 27.4893986,
+    "maxlat": 53.8721832,
+    "maxlon": 27.4903056
+  },
+  "geometry": [
+    { "lat": 53.8721832, "lon": 27.4893986 },
+    { "lat": 53.8721249, "lon": 27.4898862 },
+    { "lat": 53.8720523, "lon": 27.4903056 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "through|through|through|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 806723820,
+  "bounds": {
+    "minlat": 53.8723616,
+    "minlon": 27.4883012,
+    "maxlat": 53.8724277,
+    "maxlon": 27.4895348
+  },
+  "geometry": [
+    { "lat": 53.8723616, "lon": 27.4895348 },
+    { "lat": 53.8723857, "lon": 27.4892563 },
+    { "lat": 53.8724190, "lon": 27.4887261 },
+    { "lat": 53.8724277, "lon": 27.4883012 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806723821,
+  "bounds": {
+    "minlat": 53.8718811,
+    "minlon": 27.4842131,
+    "maxlat": 53.8720815,
+    "maxlon": 27.4861163
+  },
+  "geometry": [
+    { "lat": 53.8718811, "lon": 27.4842131 },
+    { "lat": 53.8719988, "lon": 27.4853662 },
+    { "lat": 53.8720091, "lon": 27.4854653 },
+    { "lat": 53.8720301, "lon": 27.4856669 },
+    { "lat": 53.8720815, "lon": 27.4861163 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "reverse|through|through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 816844605,
+  "bounds": {
+    "minlat": 53.8699485,
+    "minlon": 27.4940368,
+    "maxlat": 53.8702451,
+    "maxlon": 27.4942376
+  },
+  "geometry": [
+    { "lat": 53.8699485, "lon": 27.4942376 },
+    { "lat": 53.8701643, "lon": 27.4941006 },
+    { "lat": 53.8702451, "lon": 27.4940368 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 896159199,
+  "bounds": {
+    "minlat": 53.9570353,
+    "minlon": 27.7391093,
+    "maxlat": 53.9578258,
+    "maxlon": 27.7408033
+  },
+  "geometry": [
+    { "lat": 53.9570353, "lon": 27.7391093 },
+    { "lat": 53.9571003, "lon": 27.7392555 },
+    { "lat": 53.9575337, "lon": 27.7401938 },
+    { "lat": 53.9578258, "lon": 27.7408033 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "sidewalk": "right",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 896481912,
+  "bounds": {
+    "minlat": 53.9567779,
+    "minlon": 27.7391093,
+    "maxlat": 53.9570353,
+    "maxlon": 27.7394112
+  },
+  "geometry": [
+    { "lat": 53.9567779, "lon": 27.7394112 },
+    { "lat": 53.9570353, "lon": 27.7391093 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 896481914,
+  "bounds": {
+    "minlat": 53.9564752,
+    "minlon": 27.7387365,
+    "maxlat": 53.9564959,
+    "maxlon": 27.7388273
+  },
+  "geometry": [
+    { "lat": 53.9564752, "lon": 27.7387365 },
+    { "lat": 53.9564959, "lon": 27.7388273 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 962840283,
+  "bounds": {
+    "minlat": 53.9608435,
+    "minlon": 27.7327770,
+    "maxlat": 53.9612636,
+    "maxlon": 27.7329224
+  },
+  "geometry": [
+    { "lat": 53.9608435, "lon": 27.7329005 },
+    { "lat": 53.9609860, "lon": 27.7327770 },
+    { "lat": 53.9610324, "lon": 27.7327794 },
+    { "lat": 53.9610773, "lon": 27.7327886 },
+    { "lat": 53.9611186, "lon": 27.7328098 },
+    { "lat": 53.9611995, "lon": 27.7328798 },
+    { "lat": 53.9612636, "lon": 27.7329224 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "int_name": "vulica Fohielia",
+    "lanes": "1",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 962840284,
+  "bounds": {
+    "minlat": 53.9608435,
+    "minlon": 27.7321773,
+    "maxlat": 53.9609633,
+    "maxlon": 27.7329005
+  },
+  "geometry": [
+    { "lat": 53.9609250, "lon": 27.7321773 },
+    { "lat": 53.9609515, "lon": 27.7323432 },
+    { "lat": 53.9609624, "lon": 27.7325078 },
+    { "lat": 53.9609633, "lon": 27.7326115 },
+    { "lat": 53.9609541, "lon": 27.7326929 },
+    { "lat": 53.9608435, "lon": 27.7329005 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "int_name": "vulica Fohielia",
+    "lanes": "1",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 986114289,
+  "bounds": {
+    "minlat": 53.9549037,
+    "minlon": 27.7404023,
+    "maxlat": 53.9552317,
+    "maxlon": 27.7408456
+  },
+  "geometry": [
+    { "lat": 53.9549037, "lon": 27.7408456 },
+    { "lat": 53.9552317, "lon": 27.7404023 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "parking:lane:right": "perpendicular",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 986114290,
+  "bounds": {
+    "minlat": 53.9546304,
+    "minlon": 27.7408456,
+    "maxlat": 53.9549037,
+    "maxlon": 27.7412071
+  },
+  "geometry": [
+    { "lat": 53.9546304, "lon": 27.7412071 },
+    { "lat": 53.9547116, "lon": 27.7411052 },
+    { "lat": 53.9547604, "lon": 27.7410392 },
+    { "lat": 53.9549037, "lon": 27.7408456 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1021943426,
+  "bounds": {
+    "minlat": 53.9607395,
+    "minlon": 27.7329005,
+    "maxlat": 53.9608435,
+    "maxlon": 27.7330311
+  },
+  "geometry": [
+    { "lat": 53.9608435, "lon": 27.7329005 },
+    { "lat": 53.9607395, "lon": 27.7330311 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "30",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1322304625,
+  "bounds": {
+    "minlat": 53.8719541,
+    "minlon": 27.4727681,
+    "maxlat": 53.8719767,
+    "maxlon": 27.4731027
+  },
+  "geometry": [
+    { "lat": 53.8719541, "lon": 27.4731027 },
+    { "lat": 53.8719767, "lon": 27.4727681 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "name:uk": "вулиця Алібегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193986,
+  "bounds": {
+    "minlat": 53.8244647,
+    "minlon": 27.7632856,
+    "maxlat": 53.8248790,
+    "maxlon": 27.7656272
+  },
+  "geometry": [
+    { "lat": 53.8244647, "lon": 27.7632856 },
+    { "lat": 53.8246680, "lon": 27.7644312 },
+    { "lat": 53.8246866, "lon": 27.7645506 },
+    { "lat": 53.8247177, "lon": 27.7647510 },
+    { "lat": 53.8247638, "lon": 27.7649981 },
+    { "lat": 53.8248451, "lon": 27.7654309 },
+    { "lat": 53.8248790, "lon": 27.7656272 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193987,
+  "bounds": {
+    "minlat": 53.8248790,
+    "minlon": 27.7656272,
+    "maxlat": 53.8270741,
+    "maxlon": 27.7735332
+  },
+  "geometry": [
+    { "lat": 53.8248790, "lon": 27.7656272 },
+    { "lat": 53.8249089, "lon": 27.7658059 },
+    { "lat": 53.8249146, "lon": 27.7658428 },
+    { "lat": 53.8249363, "lon": 27.7659825 },
+    { "lat": 53.8250114, "lon": 27.7664398 },
+    { "lat": 53.8253043, "lon": 27.7679844 },
+    { "lat": 53.8254703, "lon": 27.7689671 },
+    { "lat": 53.8254744, "lon": 27.7689903 },
+    { "lat": 53.8255721, "lon": 27.7694307 },
+    { "lat": 53.8258320, "lon": 27.7702462 },
+    { "lat": 53.8259646, "lon": 27.7706074 },
+    { "lat": 53.8263407, "lon": 27.7716131 },
+    { "lat": 53.8264165, "lon": 27.7718192 },
+    { "lat": 53.8267594, "lon": 27.7727485 },
+    { "lat": 53.8268872, "lon": 27.7730948 },
+    { "lat": 53.8269236, "lon": 27.7731796 },
+    { "lat": 53.8269503, "lon": 27.7732405 },
+    { "lat": 53.8270023, "lon": 27.7733547 },
+    { "lat": 53.8270741, "lon": 27.7735332 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193988,
+  "bounds": {
+    "minlat": 53.8240723,
+    "minlon": 27.7612020,
+    "maxlat": 53.8241586,
+    "maxlon": 27.7616290
+  },
+  "geometry": [
+    { "lat": 53.8240723, "lon": 27.7612020 },
+    { "lat": 53.8241068, "lon": 27.7613855 },
+    { "lat": 53.8241247, "lon": 27.7614688 },
+    { "lat": 53.8241586, "lon": 27.7616290 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193989,
+  "bounds": {
+    "minlat": 53.8244647,
+    "minlon": 27.7617576,
+    "maxlat": 53.8253430,
+    "maxlon": 27.7632856
+  },
+  "geometry": [
+    { "lat": 53.8244647, "lon": 27.7632856 },
+    { "lat": 53.8245341, "lon": 27.7632238 },
+    { "lat": 53.8245998, "lon": 27.7631450 },
+    { "lat": 53.8246491, "lon": 27.7630877 },
+    { "lat": 53.8247144, "lon": 27.7629862 },
+    { "lat": 53.8250720, "lon": 27.7622828 },
+    { "lat": 53.8252214, "lon": 27.7619900 },
+    { "lat": 53.8253430, "lon": 27.7617576 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "40",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193990,
+  "bounds": {
+    "minlat": 53.8341534,
+    "minlon": 27.7503619,
+    "maxlat": 53.8358201,
+    "maxlon": 27.7513706
+  },
+  "geometry": [
+    { "lat": 53.8341534, "lon": 27.7513706 },
+    { "lat": 53.8346649, "lon": 27.7510611 },
+    { "lat": 53.8348556, "lon": 27.7509485 },
+    { "lat": 53.8350695, "lon": 27.7508222 },
+    { "lat": 53.8352362, "lon": 27.7507238 },
+    { "lat": 53.8353171, "lon": 27.7506737 },
+    { "lat": 53.8358201, "lon": 27.7503619 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193991,
+  "bounds": {
+    "minlat": 53.8300319,
+    "minlon": 27.7530068,
+    "maxlat": 53.8314838,
+    "maxlon": 27.7538695
+  },
+  "geometry": [
+    { "lat": 53.8300319, "lon": 27.7538695 },
+    { "lat": 53.8303512, "lon": 27.7536767 },
+    { "lat": 53.8304212, "lon": 27.7536350 },
+    { "lat": 53.8304947, "lon": 27.7535891 },
+    { "lat": 53.8305101, "lon": 27.7535802 },
+    { "lat": 53.8305392, "lon": 27.7535611 },
+    { "lat": 53.8306808, "lon": 27.7534769 },
+    { "lat": 53.8307924, "lon": 27.7534105 },
+    { "lat": 53.8309325, "lon": 27.7533293 },
+    { "lat": 53.8314838, "lon": 27.7530068 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193992,
+  "bounds": {
+    "minlat": 53.8314838,
+    "minlon": 27.7518882,
+    "maxlat": 53.8333127,
+    "maxlon": 27.7530068
+  },
+  "geometry": [
+    { "lat": 53.8314838, "lon": 27.7530068 },
+    { "lat": 53.8329735, "lon": 27.7521071 },
+    { "lat": 53.8333127, "lon": 27.7518882 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193993,
+  "bounds": {
+    "minlat": 53.8333127,
+    "minlon": 27.7513706,
+    "maxlat": 53.8341534,
+    "maxlon": 27.7518882
+  },
+  "geometry": [
+    { "lat": 53.8333127, "lon": 27.7518882 },
+    { "lat": 53.8336418, "lon": 27.7516801 },
+    { "lat": 53.8341185, "lon": 27.7513917 },
+    { "lat": 53.8341534, "lon": 27.7513706 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420196856,
+  "bounds": {
+    "minlat": 53.8466383,
+    "minlon": 27.7518225,
+    "maxlat": 53.8471498,
+    "maxlon": 27.7528273
+  },
+  "geometry": [
+    { "lat": 53.8466383, "lon": 27.7518225 },
+    { "lat": 53.8467207, "lon": 27.7519894 },
+    { "lat": 53.8467907, "lon": 27.7521312 },
+    { "lat": 53.8470448, "lon": 27.7526239 },
+    { "lat": 53.8471498, "lon": 27.7528273 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed:backward": "40",
+    "maxspeed:forward": "BY:urban",
+    "maxspeed:type:backward": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970692,
+  "bounds": {
+    "minlat": 53.9606622,
+    "minlon": 27.7330311,
+    "maxlat": 53.9607395,
+    "maxlon": 27.7331185
+  },
+  "geometry": [
+    { "lat": 53.9607395, "lon": 27.7330311 },
+    { "lat": 53.9606622, "lon": 27.7331185 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "30",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970693,
+  "bounds": {
+    "minlat": 53.9604485,
+    "minlon": 27.7331185,
+    "maxlat": 53.9606622,
+    "maxlon": 27.7333842
+  },
+  "geometry": [
+    { "lat": 53.9606622, "lon": 27.7331185 },
+    { "lat": 53.9606319, "lon": 27.7331587 },
+    { "lat": 53.9604485, "lon": 27.7333842 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed:backward": "30",
+    "maxspeed:forward": "BY:urban",
+    "maxspeed:type:backward": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970694,
+  "bounds": {
+    "minlat": 53.9558764,
+    "minlon": 27.7377241,
+    "maxlat": 53.9572218,
+    "maxlon": 27.7395319
+  },
+  "geometry": [
+    { "lat": 53.9572218, "lon": 27.7377241 },
+    { "lat": 53.9565873, "lon": 27.7385873 },
+    { "lat": 53.9565600, "lon": 27.7386238 },
+    { "lat": 53.9564752, "lon": 27.7387365 },
+    { "lat": 53.9560916, "lon": 27.7392461 },
+    { "lat": 53.9558764, "lon": 27.7395319 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970695,
+  "bounds": {
+    "minlat": 53.9572218,
+    "minlon": 27.7370601,
+    "maxlat": 53.9577053,
+    "maxlon": 27.7377241
+  },
+  "geometry": [
+    { "lat": 53.9577053, "lon": 27.7370601 },
+    { "lat": 53.9576560, "lon": 27.7371302 },
+    { "lat": 53.9575706, "lon": 27.7372411 },
+    { "lat": 53.9574465, "lon": 27.7374123 },
+    { "lat": 53.9572218, "lon": 27.7377241 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970696,
+  "bounds": {
+    "minlat": 53.9575706,
+    "minlon": 27.7372411,
+    "maxlat": 53.9579818,
+    "maxlon": 27.7381497
+  },
+  "geometry": [
+    { "lat": 53.9575706, "lon": 27.7372411 },
+    { "lat": 53.9576160, "lon": 27.7373633 },
+    { "lat": 53.9578058, "lon": 27.7377799 },
+    { "lat": 53.9579818, "lon": 27.7381497 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Hurćjeva",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Гурцьева",
+    "name:be": "вуліца Гурцьева",
+    "name:be-tarask": "вуліца Гурцьева",
+    "name:be-tarask:word_stress": "ву́ліца Гу́рцьева",
+    "name:etymology:wikidata": "Q3229795",
+    "name:pl": "ulica Gurtiewa",
+    "name:ru": "улица Гуртьева"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970697,
+  "bounds": {
+    "minlat": 53.9588544,
+    "minlon": 27.7400354,
+    "maxlat": 53.9595211,
+    "maxlon": 27.7413376
+  },
+  "geometry": [
+    { "lat": 53.9588544, "lon": 27.7400354 },
+    { "lat": 53.9594438, "lon": 27.7412513 },
+    { "lat": 53.9595211, "lon": 27.7413376 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Hurćjeva",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Гурцьева",
+    "name:be": "вуліца Гурцьева",
+    "name:be-tarask": "вуліца Гурцьева",
+    "name:be-tarask:word_stress": "ву́ліца Гу́рцьева",
+    "name:etymology:wikidata": "Q3229795",
+    "name:pl": "ulica Gurtiewa",
+    "name:ru": "улица Гуртьева"
+  }
+},
+{
+  "type": "way",
+  "id": 1516954744,
+  "bounds": {
+    "minlat": 53.8253430,
+    "minlon": 27.7610793,
+    "maxlat": 53.8256857,
+    "maxlon": 27.7617576
+  },
+  "geometry": [
+    { "lat": 53.8253430, "lon": 27.7617576 },
+    { "lat": 53.8255378, "lon": 27.7613689 },
+    { "lat": 53.8256857, "lon": 27.7610793 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "40",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224035,
+  "bounds": {
+    "minlat": 53.8256857,
+    "minlon": 27.7538695,
+    "maxlat": 53.8300319,
+    "maxlon": 27.7610793
+  },
+  "geometry": [
+    { "lat": 53.8256857, "lon": 27.7610793 },
+    { "lat": 53.8264516, "lon": 27.7595636 },
+    { "lat": 53.8282349, "lon": 27.7559292 },
+    { "lat": 53.8285901, "lon": 27.7552404 },
+    { "lat": 53.8287702, "lon": 27.7549046 },
+    { "lat": 53.8289643, "lon": 27.7545989 },
+    { "lat": 53.8290459, "lon": 27.7545147 },
+    { "lat": 53.8291124, "lon": 27.7544503 },
+    { "lat": 53.8294077, "lon": 27.7542478 },
+    { "lat": 53.8298791, "lon": 27.7539617 },
+    { "lat": 53.8300319, "lon": 27.7538695 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224039,
+  "bounds": {
+    "minlat": 53.8236999,
+    "minlon": 27.7605728,
+    "maxlat": 53.8240723,
+    "maxlon": 27.7612020
+  },
+  "geometry": [
+    { "lat": 53.8236999, "lon": 27.7605728 },
+    { "lat": 53.8237701, "lon": 27.7606569 },
+    { "lat": 53.8238456, "lon": 27.7607792 },
+    { "lat": 53.8239360, "lon": 27.7609365 },
+    { "lat": 53.8240723, "lon": 27.7612020 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224141,
+  "bounds": {
+    "minlat": 53.8358201,
+    "minlon": 27.7462668,
+    "maxlat": 53.8423262,
+    "maxlon": 27.7503619
+  },
+  "geometry": [
+    { "lat": 53.8358201, "lon": 27.7503619 },
+    { "lat": 53.8361118, "lon": 27.7501789 },
+    { "lat": 53.8383787, "lon": 27.7487429 },
+    { "lat": 53.8391146, "lon": 27.7482845 },
+    { "lat": 53.8401715, "lon": 27.7476332 },
+    { "lat": 53.8408946, "lon": 27.7471736 },
+    { "lat": 53.8423262, "lon": 27.7462668 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25224158,
+  "bounds": {
+    "minlat": 53.9579818,
+    "minlon": 27.7381497,
+    "maxlat": 53.9588544,
+    "maxlon": 27.7400354
+  },
+  "geometry": [
+    { "lat": 53.9579818, "lon": 27.7381497 },
+    { "lat": 53.9584424, "lon": 27.7391179 },
+    { "lat": 53.9584748, "lon": 27.7391815 },
+    { "lat": 53.9588544, "lon": 27.7400354 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Hurćjeva",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Гурцьева",
+    "name:be": "вуліца Гурцьева",
+    "name:be-tarask": "вуліца Гурцьева",
+    "name:be-tarask:word_stress": "ву́ліца Гу́рцьева",
+    "name:etymology:wikidata": "Q3229795",
+    "name:pl": "ulica Gurtiewa",
+    "name:ru": "улица Гуртьева"
+  }
+},
+{
+  "type": "way",
+  "id": 25224264,
+  "bounds": {
+    "minlat": 53.9577053,
+    "minlon": 27.7333842,
+    "maxlat": 53.9604485,
+    "maxlon": 27.7370601
+  },
+  "geometry": [
+    { "lat": 53.9604485, "lon": 27.7333842 },
+    { "lat": 53.9600563, "lon": 27.7338751 },
+    { "lat": 53.9598507, "lon": 27.7341588 },
+    { "lat": 53.9595113, "lon": 27.7346140 },
+    { "lat": 53.9590870, "lon": 27.7351855 },
+    { "lat": 53.9589728, "lon": 27.7353426 },
+    { "lat": 53.9588692, "lon": 27.7354771 },
+    { "lat": 53.9587993, "lon": 27.7355714 },
+    { "lat": 53.9587287, "lon": 27.7356617 },
+    { "lat": 53.9584818, "lon": 27.7360001 },
+    { "lat": 53.9583973, "lon": 27.7361170 },
+    { "lat": 53.9579699, "lon": 27.7366845 },
+    { "lat": 53.9577053, "lon": 27.7370601 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25231439,
+  "bounds": {
+    "minlat": 53.8731714,
+    "minlon": 27.4678800,
+    "maxlat": 53.8734912,
+    "maxlon": 27.4683034
+  },
+  "geometry": [
+    { "lat": 53.8731714, "lon": 27.4683034 },
+    { "lat": 53.8731927, "lon": 27.4682741 },
+    { "lat": 53.8732904, "lon": 27.4681541 },
+    { "lat": 53.8734002, "lon": 27.4680220 },
+    { "lat": 53.8734912, "lon": 27.4678800 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 28320748,
+  "bounds": {
+    "minlat": 53.8270741,
+    "minlon": 27.7735332,
+    "maxlat": 53.8305464,
+    "maxlon": 27.7822627
+  },
+  "geometry": [
+    { "lat": 53.8270741, "lon": 27.7735332 },
+    { "lat": 53.8270958, "lon": 27.7735866 },
+    { "lat": 53.8271414, "lon": 27.7736985 },
+    { "lat": 53.8272237, "lon": 27.7739238 },
+    { "lat": 53.8275760, "lon": 27.7748509 },
+    { "lat": 53.8276521, "lon": 27.7750378 },
+    { "lat": 53.8277580, "lon": 27.7753073 },
+    { "lat": 53.8285044, "lon": 27.7772533 },
+    { "lat": 53.8286292, "lon": 27.7775547 },
+    { "lat": 53.8291018, "lon": 27.7787681 },
+    { "lat": 53.8301462, "lon": 27.7813305 },
+    { "lat": 53.8302715, "lon": 27.7816207 },
+    { "lat": 53.8303969, "lon": 27.7819180 },
+    { "lat": 53.8305464, "lon": 27.7822627 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 28849813,
+  "bounds": {
+    "minlat": 53.8314838,
+    "minlon": 27.7530068,
+    "maxlat": 53.8322918,
+    "maxlon": 27.7566627
+  },
+  "geometry": [
+    { "lat": 53.8322918, "lon": 27.7566627 },
+    { "lat": 53.8320893, "lon": 27.7558022 },
+    { "lat": 53.8318832, "lon": 27.7548386 },
+    { "lat": 53.8317442, "lon": 27.7541908 },
+    { "lat": 53.8315977, "lon": 27.7535247 },
+    { "lat": 53.8314838, "lon": 27.7530068 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 30914242,
+  "bounds": {
+    "minlat": 53.8716490,
+    "minlon": 27.4759782,
+    "maxlat": 53.8718811,
+    "maxlon": 27.4842131
+  },
+  "geometry": [
+    { "lat": 53.8716681, "lon": 27.4759782 },
+    { "lat": 53.8716592, "lon": 27.4764274 },
+    { "lat": 53.8716572, "lon": 27.4771171 },
+    { "lat": 53.8716510, "lon": 27.4791849 },
+    { "lat": 53.8716506, "lon": 27.4793076 },
+    { "lat": 53.8716490, "lon": 27.4795448 },
+    { "lat": 53.8716567, "lon": 27.4801621 },
+    { "lat": 53.8716662, "lon": 27.4806878 },
+    { "lat": 53.8716733, "lon": 27.4811371 },
+    { "lat": 53.8716881, "lon": 27.4815295 },
+    { "lat": 53.8716926, "lon": 27.4816466 },
+    { "lat": 53.8717128, "lon": 27.4820611 },
+    { "lat": 53.8717285, "lon": 27.4823334 },
+    { "lat": 53.8717484, "lon": 27.4826780 },
+    { "lat": 53.8718081, "lon": 27.4834985 },
+    { "lat": 53.8718811, "lon": 27.4842131 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31148809,
+  "bounds": {
+    "minlat": 53.8241586,
+    "minlon": 27.7616290,
+    "maxlat": 53.8244647,
+    "maxlon": 27.7632856
+  },
+  "geometry": [
+    { "lat": 53.8241586, "lon": 27.7616290 },
+    { "lat": 53.8244647, "lon": 27.7632856 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed:backward": "40",
+    "maxspeed:forward": "BY:urban",
+    "maxspeed:type:backward": "sign",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33972630,
+  "bounds": {
+    "minlat": 53.8716681,
+    "minlon": 27.4757088,
+    "maxlat": 53.8716735,
+    "maxlon": 27.4759782
+  },
+  "geometry": [
+    { "lat": 53.8716735, "lon": 27.4757088 },
+    { "lat": 53.8716681, "lon": 27.4759782 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 40430523,
+  "bounds": {
+    "minlat": 53.8238729,
+    "minlon": 27.7603508,
+    "maxlat": 53.8240723,
+    "maxlon": 27.7612020
+  },
+  "geometry": [
+    { "lat": 53.8240723, "lon": 27.7612020 },
+    { "lat": 53.8239021, "lon": 27.7604915 },
+    { "lat": 53.8238729, "lon": 27.7603508 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48364432,
+  "bounds": {
+    "minlat": 53.8721020,
+    "minlon": 27.4863063,
+    "maxlat": 53.8722353,
+    "maxlon": 27.4893986
+  },
+  "geometry": [
+    { "lat": 53.8721020, "lon": 27.4863063 },
+    { "lat": 53.8721303, "lon": 27.4865974 },
+    { "lat": 53.8721925, "lon": 27.4872318 },
+    { "lat": 53.8722301, "lon": 27.4878016 },
+    { "lat": 53.8722353, "lon": 27.4883919 },
+    { "lat": 53.8722202, "lon": 27.4888537 },
+    { "lat": 53.8721832, "lon": 27.4893986 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 59461397,
+  "bounds": {
+    "minlat": 53.8718463,
+    "minlon": 27.4758896,
+    "maxlat": 53.8718496,
+    "maxlon": 27.4761313
+  },
+  "geometry": [
+    { "lat": 53.8718463, "lon": 27.4761313 },
+    { "lat": 53.8718496, "lon": 27.4758896 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 59461399,
+  "bounds": {
+    "minlat": 53.8718327,
+    "minlon": 27.4786578,
+    "maxlat": 53.8721913,
+    "maxlon": 27.4856168
+  },
+  "geometry": [
+    { "lat": 53.8721913, "lon": 27.4856168 },
+    { "lat": 53.8721242, "lon": 27.4849801 },
+    { "lat": 53.8720623, "lon": 27.4843145 },
+    { "lat": 53.8719374, "lon": 27.4826646 },
+    { "lat": 53.8719034, "lon": 27.4820571 },
+    { "lat": 53.8718906, "lon": 27.4817310 },
+    { "lat": 53.8718864, "lon": 27.4816268 },
+    { "lat": 53.8718553, "lon": 27.4809057 },
+    { "lat": 53.8718426, "lon": 27.4801029 },
+    { "lat": 53.8718357, "lon": 27.4794250 },
+    { "lat": 53.8718345, "lon": 27.4793091 },
+    { "lat": 53.8718327, "lon": 27.4786578 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 59461400,
+  "bounds": {
+    "minlat": 53.8717745,
+    "minlon": 27.4731236,
+    "maxlat": 53.8718678,
+    "maxlon": 27.4739034
+  },
+  "geometry": [
+    { "lat": 53.8718678, "lon": 27.4731236 },
+    { "lat": 53.8718301, "lon": 27.4734405 },
+    { "lat": 53.8717745, "lon": 27.4739034 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 59461413,
+  "bounds": {
+    "minlat": 53.8718496,
+    "minlon": 27.4752377,
+    "maxlat": 53.8718701,
+    "maxlon": 27.4758896
+  },
+  "geometry": [
+    { "lat": 53.8718496, "lon": 27.4758896 },
+    { "lat": 53.8718621, "lon": 27.4754782 },
+    { "lat": 53.8718701, "lon": 27.4752377 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 73286070,
+  "bounds": {
+    "minlat": 53.9564959,
+    "minlon": 27.7388273,
+    "maxlat": 53.9567779,
+    "maxlon": 27.7394112
+  },
+  "geometry": [
+    { "lat": 53.9564959, "lon": 27.7388273 },
+    { "lat": 53.9567779, "lon": 27.7394112 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 248416879,
+  "bounds": {
+    "minlat": 53.8436050,
+    "minlon": 27.7461619,
+    "maxlat": 53.8464447,
+    "maxlon": 27.7514389
+  },
+  "geometry": [
+    { "lat": 53.8436050, "lon": 27.7461619 },
+    { "lat": 53.8438692, "lon": 27.7465646 },
+    { "lat": 53.8440888, "lon": 27.7469770 },
+    { "lat": 53.8444182, "lon": 27.7475486 },
+    { "lat": 53.8445544, "lon": 27.7477849 },
+    { "lat": 53.8450972, "lon": 27.7487983 },
+    { "lat": 53.8458866, "lon": 27.7503203 },
+    { "lat": 53.8460594, "lon": 27.7506535 },
+    { "lat": 53.8462485, "lon": 27.7510509 },
+    { "lat": 53.8462799, "lon": 27.7511113 },
+    { "lat": 53.8463282, "lon": 27.7512107 },
+    { "lat": 53.8463777, "lon": 27.7513123 },
+    { "lat": 53.8464447, "lon": 27.7514389 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 250646341,
+  "bounds": {
+    "minlat": 53.8702451,
+    "minlon": 27.4935255,
+    "maxlat": 53.8708021,
+    "maxlon": 27.4940368
+  },
+  "geometry": [
+    { "lat": 53.8702451, "lon": 27.4940368 },
+    { "lat": 53.8704347, "lon": 27.4938870 },
+    { "lat": 53.8706017, "lon": 27.4937369 },
+    { "lat": 53.8707022, "lon": 27.4936407 },
+    { "lat": 53.8708021, "lon": 27.4935255 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "ref": "Р1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 307635996,
+  "bounds": {
+    "minlat": 53.8708021,
+    "minlon": 27.4922813,
+    "maxlat": 53.8716200,
+    "maxlon": 27.4935255
+  },
+  "geometry": [
+    { "lat": 53.8708021, "lon": 27.4935255 },
+    { "lat": 53.8709668, "lon": 27.4933362 },
+    { "lat": 53.8711631, "lon": 27.4930732 },
+    { "lat": 53.8713714, "lon": 27.4927157 },
+    { "lat": 53.8715485, "lon": 27.4924246 },
+    { "lat": 53.8716200, "lon": 27.4922813 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxheight": "3.5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "ref": "Р1",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 307635997,
+  "bounds": {
+    "minlat": 53.8698086,
+    "minlon": 27.4931737,
+    "maxlat": 53.8707515,
+    "maxlon": 27.4939712
+  },
+  "geometry": [
+    { "lat": 53.8707515, "lon": 27.4931737 },
+    { "lat": 53.8705530, "lon": 27.4933995 },
+    { "lat": 53.8702333, "lon": 27.4936837 },
+    { "lat": 53.8701720, "lon": 27.4937364 },
+    { "lat": 53.8700851, "lon": 27.4938110 },
+    { "lat": 53.8698086, "lon": 27.4939712 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 320429632,
+  "bounds": {
+    "minlat": 53.8722486,
+    "minlon": 27.4861843,
+    "maxlat": 53.8724277,
+    "maxlon": 27.4883012
+  },
+  "geometry": [
+    { "lat": 53.8724277, "lon": 27.4883012 },
+    { "lat": 53.8724017, "lon": 27.4878307 },
+    { "lat": 53.8723454, "lon": 27.4871056 },
+    { "lat": 53.8723084, "lon": 27.4867334 },
+    { "lat": 53.8722904, "lon": 27.4865516 },
+    { "lat": 53.8722486, "lon": 27.4861843 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 331904730,
+  "bounds": {
+    "minlat": 53.8719767,
+    "minlon": 27.4721505,
+    "maxlat": 53.8720623,
+    "maxlon": 27.4727681
+  },
+  "geometry": [
+    { "lat": 53.8719767, "lon": 27.4727681 },
+    { "lat": 53.8720623, "lon": 27.4721505 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 402985372,
+  "bounds": {
+    "minlat": 53.8731950,
+    "minlon": 27.4670069,
+    "maxlat": 53.8736693,
+    "maxlon": 27.4680013
+  },
+  "geometry": [
+    { "lat": 53.8736693, "lon": 27.4670069 },
+    { "lat": 53.8735326, "lon": 27.4672982 },
+    { "lat": 53.8733763, "lon": 27.4676168 },
+    { "lat": 53.8731950, "lon": 27.4680013 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "||merge_to_left|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 407689603,
+  "bounds": {
+    "minlat": 53.8305464,
+    "minlon": 27.7822627,
+    "maxlat": 53.8400500,
+    "maxlon": 27.7912119
+  },
+  "geometry": [
+    { "lat": 53.8305464, "lon": 27.7822627 },
+    { "lat": 53.8309083, "lon": 27.7830969 },
+    { "lat": 53.8315331, "lon": 27.7845370 },
+    { "lat": 53.8320762, "lon": 27.7858324 },
+    { "lat": 53.8326819, "lon": 27.7872551 },
+    { "lat": 53.8327762, "lon": 27.7875350 },
+    { "lat": 53.8328114, "lon": 27.7881895 },
+    { "lat": 53.8328699, "lon": 27.7885859 },
+    { "lat": 53.8329397, "lon": 27.7888654 },
+    { "lat": 53.8330077, "lon": 27.7891380 },
+    { "lat": 53.8333756, "lon": 27.7905189 },
+    { "lat": 53.8335293, "lon": 27.7910110 },
+    { "lat": 53.8336129, "lon": 27.7911505 },
+    { "lat": 53.8337220, "lon": 27.7912119 },
+    { "lat": 53.8339010, "lon": 27.7912054 },
+    { "lat": 53.8342525, "lon": 27.7911412 },
+    { "lat": 53.8346493, "lon": 27.7910279 },
+    { "lat": 53.8358022, "lon": 27.7906881 },
+    { "lat": 53.8381539, "lon": 27.7899348 },
+    { "lat": 53.8393984, "lon": 27.7895768 },
+    { "lat": 53.8400500, "lon": 27.7893574 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "BY:rural",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 423566657,
+  "bounds": {
+    "minlat": 53.9242984,
+    "minlon": 27.6502417,
+    "maxlat": 53.9258330,
+    "maxlon": 27.6530544
+  },
+  "geometry": [
+    { "lat": 53.9258330, "lon": 27.6502417 },
+    { "lat": 53.9258304, "lon": 27.6507678 },
+    { "lat": 53.9255836, "lon": 27.6524009 },
+    { "lat": 53.9255586, "lon": 27.6524650 },
+    { "lat": 53.9255190, "lon": 27.6524972 },
+    { "lat": 53.9254692, "lon": 27.6525023 },
+    { "lat": 53.9247059, "lon": 27.6522859 },
+    { "lat": 53.9245795, "lon": 27.6522805 },
+    { "lat": 53.9244889, "lon": 27.6522798 },
+    { "lat": 53.9244019, "lon": 27.6523269 },
+    { "lat": 53.9243491, "lon": 27.6524386 },
+    { "lat": 53.9243247, "lon": 27.6527031 },
+    { "lat": 53.9242984, "lon": 27.6530544 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "int_name": "vulica Jaŭhiena Hliebava",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Яўгена Глебава",
+    "name:be": "вуліца Яўгена Глебава",
+    "name:ru": "улица Евгения Глебова",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 477776269,
+  "bounds": {
+    "minlat": 53.8433213,
+    "minlon": 27.7458384,
+    "maxlat": 53.8436050,
+    "maxlon": 27.7461619
+  },
+  "geometry": [
+    { "lat": 53.8433213, "lon": 27.7458384 },
+    { "lat": 53.8433953, "lon": 27.7458980 },
+    { "lat": 53.8434609, "lon": 27.7459665 },
+    { "lat": 53.8436050, "lon": 27.7461619 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 477776273,
+  "bounds": {
+    "minlat": 53.8423262,
+    "minlon": 27.7457865,
+    "maxlat": 53.8433213,
+    "maxlon": 27.7462668
+  },
+  "geometry": [
+    { "lat": 53.8423262, "lon": 27.7462668 },
+    { "lat": 53.8428732, "lon": 27.7459136 },
+    { "lat": 53.8429946, "lon": 27.7458393 },
+    { "lat": 53.8430673, "lon": 27.7458060 },
+    { "lat": 53.8431381, "lon": 27.7457865 },
+    { "lat": 53.8432221, "lon": 27.7457977 },
+    { "lat": 53.8433213, "lon": 27.7458384 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 479848304,
+  "bounds": {
+    "minlat": 53.8716200,
+    "minlon": 27.4895348,
+    "maxlat": 53.8723616,
+    "maxlon": 27.4922813
+  },
+  "geometry": [
+    { "lat": 53.8716200, "lon": 27.4922813 },
+    { "lat": 53.8718019, "lon": 27.4918044 },
+    { "lat": 53.8719312, "lon": 27.4914261 },
+    { "lat": 53.8720841, "lon": 27.4909343 },
+    { "lat": 53.8722200, "lon": 27.4903328 },
+    { "lat": 53.8723616, "lon": 27.4895348 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 480374305,
+  "bounds": {
+    "minlat": 53.8712123,
+    "minlon": 27.4903056,
+    "maxlat": 53.8720523,
+    "maxlon": 27.4925412
+  },
+  "geometry": [
+    { "lat": 53.8720523, "lon": 27.4903056 },
+    { "lat": 53.8718765, "lon": 27.4909843 },
+    { "lat": 53.8717399, "lon": 27.4914144 },
+    { "lat": 53.8715951, "lon": 27.4917928 },
+    { "lat": 53.8714303, "lon": 27.4921413 },
+    { "lat": 53.8712123, "lon": 27.4925412 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 480374306,
+  "bounds": {
+    "minlat": 53.8736693,
+    "minlon": 27.4665879,
+    "maxlat": 53.8738874,
+    "maxlon": 27.4670069
+  },
+  "geometry": [
+    { "lat": 53.8738874, "lon": 27.4665879 },
+    { "lat": 53.8738225, "lon": 27.4667127 },
+    { "lat": 53.8736693, "lon": 27.4670069 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 481789012,
+  "bounds": {
+    "minlat": 53.9552317,
+    "minlon": 27.7395319,
+    "maxlat": 53.9558764,
+    "maxlon": 27.7404023
+  },
+  "geometry": [
+    { "lat": 53.9552317, "lon": 27.7404023 },
+    { "lat": 53.9552601, "lon": 27.7403639 },
+    { "lat": 53.9553661, "lon": 27.7402209 },
+    { "lat": 53.9556917, "lon": 27.7397813 },
+    { "lat": 53.9558764, "lon": 27.7395319 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 481991833,
+  "bounds": {
+    "minlat": 53.8720815,
+    "minlon": 27.4861163,
+    "maxlat": 53.8721020,
+    "maxlon": 27.4863063
+  },
+  "geometry": [
+    { "lat": 53.8720815, "lon": 27.4861163 },
+    { "lat": 53.8721020, "lon": 27.4863063 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "reverse|through|through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 481991837,
+  "bounds": {
+    "minlat": 53.8718375,
+    "minlon": 27.4761313,
+    "maxlat": 53.8718463,
+    "maxlon": 27.4770498
+  },
+  "geometry": [
+    { "lat": 53.8718375, "lon": 27.4770498 },
+    { "lat": 53.8718415, "lon": 27.4766364 },
+    { "lat": 53.8718435, "lon": 27.4764282 },
+    { "lat": 53.8718463, "lon": 27.4761313 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 481991838,
+  "bounds": {
+    "minlat": 53.8721913,
+    "minlon": 27.4856168,
+    "maxlat": 53.8722486,
+    "maxlon": 27.4861843
+  },
+  "geometry": [
+    { "lat": 53.8722486, "lon": 27.4861843 },
+    { "lat": 53.8721913, "lon": 27.4856168 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 509217865,
+  "bounds": {
+    "minlat": 53.8737161,
+    "minlon": 27.4668194,
+    "maxlat": 53.8740203,
+    "maxlon": 27.4674218
+  },
+  "geometry": [
+    { "lat": 53.8737161, "lon": 27.4674218 },
+    { "lat": 53.8738892, "lon": 27.4670766 },
+    { "lat": 53.8739626, "lon": 27.4669327 },
+    { "lat": 53.8740203, "lon": 27.4668194 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 509634379,
+  "bounds": {
+    "minlat": 53.8719042,
+    "minlon": 27.4731027,
+    "maxlat": 53.8719541,
+    "maxlon": 27.4742111
+  },
+  "geometry": [
+    { "lat": 53.8719042, "lon": 27.4742111 },
+    { "lat": 53.8719271, "lon": 27.4735036 },
+    { "lat": 53.8719541, "lon": 27.4731027 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 523451654,
+  "bounds": {
+    "minlat": 53.8740203,
+    "minlon": 27.4666124,
+    "maxlat": 53.8741223,
+    "maxlon": 27.4668194
+  },
+  "geometry": [
+    { "lat": 53.8740203, "lon": 27.4668194 },
+    { "lat": 53.8741223, "lon": 27.4666124 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 561999298,
+  "bounds": {
+    "minlat": 53.8716735,
+    "minlon": 27.4749504,
+    "maxlat": 53.8716889,
+    "maxlon": 27.4757088
+  },
+  "geometry": [
+    { "lat": 53.8716889, "lon": 27.4749504 },
+    { "lat": 53.8716831, "lon": 27.4752979 },
+    { "lat": 53.8716805, "lon": 27.4754535 },
+    { "lat": 53.8716763, "lon": 27.4756053 },
+    { "lat": 53.8716735, "lon": 27.4757088 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 570523894,
+  "bounds": {
+    "minlat": 53.8172412,
+    "minlon": 27.5824996,
+    "maxlat": 53.8179144,
+    "maxlon": 27.5856728
+  },
+  "geometry": [
+    { "lat": 53.8172412, "lon": 27.5824996 },
+    { "lat": 53.8172630, "lon": 27.5826054 },
+    { "lat": 53.8172770, "lon": 27.5826732 },
+    { "lat": 53.8174891, "lon": 27.5836456 },
+    { "lat": 53.8176969, "lon": 27.5846179 },
+    { "lat": 53.8177114, "lon": 27.5846840 },
+    { "lat": 53.8178940, "lon": 27.5855544 },
+    { "lat": 53.8179144, "lon": 27.5856728 }
+  ],
+  "tags": {
+    "highway": "service",
+    "int_name": "vulica Makaranki",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Макаранкі",
+    "name:be": "вуліца Макаранкі",
+    "name:be-tarask": "вуліца Макаранкі",
+    "name:be-tarask:word_stress": "ву́ліца Мака́ранкі",
+    "name:etymology:wikidata": "Q297448",
+    "name:pl": "ulica Makarenki",
+    "name:ru": "улица Макаренко",
+    "service": "driveway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 639117683,
+  "bounds": {
+    "minlat": 53.8471498,
+    "minlon": 27.7528273,
+    "maxlat": 53.8517853,
+    "maxlon": 27.7613984
+  },
+  "geometry": [
+    { "lat": 53.8471498, "lon": 27.7528273 },
+    { "lat": 53.8494521, "lon": 27.7573633 },
+    { "lat": 53.8497305, "lon": 27.7579011 },
+    { "lat": 53.8504113, "lon": 27.7592302 },
+    { "lat": 53.8508310, "lon": 27.7600516 },
+    { "lat": 53.8509094, "lon": 27.7602070 },
+    { "lat": 53.8510016, "lon": 27.7603902 },
+    { "lat": 53.8510522, "lon": 27.7604813 },
+    { "lat": 53.8512162, "lon": 27.7607927 },
+    { "lat": 53.8513235, "lon": 27.7610163 },
+    { "lat": 53.8514516, "lon": 27.7612831 },
+    { "lat": 53.8515117, "lon": 27.7613635 },
+    { "lat": 53.8515468, "lon": 27.7613924 },
+    { "lat": 53.8515935, "lon": 27.7613984 },
+    { "lat": 53.8516200, "lon": 27.7613924 },
+    { "lat": 53.8516496, "lon": 27.7613803 },
+    { "lat": 53.8516845, "lon": 27.7613548 },
+    { "lat": 53.8517134, "lon": 27.7613193 },
+    { "lat": 53.8517387, "lon": 27.7612750 },
+    { "lat": 53.8517600, "lon": 27.7612227 },
+    { "lat": 53.8517774, "lon": 27.7611490 },
+    { "lat": 53.8517853, "lon": 27.7610765 },
+    { "lat": 53.8517814, "lon": 27.7610008 },
+    { "lat": 53.8517683, "lon": 27.7609263 },
+    { "lat": 53.8517466, "lon": 27.7608680 },
+    { "lat": 53.8517173, "lon": 27.7608230 },
+    { "lat": 53.8516782, "lon": 27.7607969 },
+    { "lat": 53.8516375, "lon": 27.7607882 },
+    { "lat": 53.8515975, "lon": 27.7607875 },
+    { "lat": 53.8515559, "lon": 27.7607976 },
+    { "lat": 53.8515037, "lon": 27.7608392 },
+    { "lat": 53.8513235, "lon": 27.7610163 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 639117684,
+  "bounds": {
+    "minlat": 53.8464447,
+    "minlon": 27.7514389,
+    "maxlat": 53.8466383,
+    "maxlon": 27.7518225
+  },
+  "geometry": [
+    { "lat": 53.8464447, "lon": 27.7514389 },
+    { "lat": 53.8466383, "lon": 27.7518225 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 711998512,
+  "bounds": {
+    "minlat": 53.9258299,
+    "minlon": 27.6499153,
+    "maxlat": 53.9258392,
+    "maxlon": 27.6502417
+  },
+  "geometry": [
+    { "lat": 53.9258366, "lon": 27.6499153 },
+    { "lat": 53.9258392, "lon": 27.6500160 },
+    { "lat": 53.9258299, "lon": 27.6500895 },
+    { "lat": 53.9258323, "lon": 27.6501661 },
+    { "lat": 53.9258330, "lon": 27.6502417 }
+  ],
+  "tags": {
+    "highway": "service",
+    "int_name": "vulica Jaŭhiena Hliebava",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Яўгена Глебава",
+    "name:be": "вуліца Яўгена Глебава",
+    "name:ru": "улица Евгения Глебова",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 738317684,
+  "bounds": {
+    "minlat": 53.8734912,
+    "minlon": 27.4674218,
+    "maxlat": 53.8737161,
+    "maxlon": 27.4678800
+  },
+  "geometry": [
+    { "lat": 53.8734912, "lon": 27.4678800 },
+    { "lat": 53.8737161, "lon": 27.4674218 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 738317685,
+  "bounds": {
+    "minlat": 53.8738874,
+    "minlon": 27.4664804,
+    "maxlat": 53.8739435,
+    "maxlon": 27.4665879
+  },
+  "geometry": [
+    { "lat": 53.8739435, "lon": 27.4664804 },
+    { "lat": 53.8738874, "lon": 27.4665879 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 757018300,
+  "bounds": {
+    "minlat": 53.8726211,
+    "minlon": 27.4685965,
+    "maxlat": 53.8730166,
+    "maxlon": 27.4698484
+  },
+  "geometry": [
+    { "lat": 53.8726211, "lon": 27.4698484 },
+    { "lat": 53.8727366, "lon": 27.4694714 },
+    { "lat": 53.8728099, "lon": 27.4692179 },
+    { "lat": 53.8728527, "lon": 27.4690775 },
+    { "lat": 53.8730166, "lon": 27.4685965 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 757018301,
+  "bounds": {
+    "minlat": 53.8720623,
+    "minlon": 27.4710467,
+    "maxlat": 53.8722920,
+    "maxlon": 27.4721505
+  },
+  "geometry": [
+    { "lat": 53.8720623, "lon": 27.4721505 },
+    { "lat": 53.8721573, "lon": 27.4716132 },
+    { "lat": 53.8722212, "lon": 27.4713376 },
+    { "lat": 53.8722920, "lon": 27.4710467 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 757018302,
+  "bounds": {
+    "minlat": 53.8716889,
+    "minlon": 27.4739034,
+    "maxlat": 53.8717745,
+    "maxlon": 27.4749504
+  },
+  "geometry": [
+    { "lat": 53.8717745, "lon": 27.4739034 },
+    { "lat": 53.8717080, "lon": 27.4746012 },
+    { "lat": 53.8716889, "lon": 27.4749504 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 757018303,
+  "bounds": {
+    "minlat": 53.8718327,
+    "minlon": 27.4770498,
+    "maxlat": 53.8718375,
+    "maxlon": 27.4786578
+  },
+  "geometry": [
+    { "lat": 53.8718327, "lon": 27.4786578 },
+    { "lat": 53.8718375, "lon": 27.4770498 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|left;through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 757018304,
+  "bounds": {
+    "minlat": 53.8718701,
+    "minlon": 27.4742111,
+    "maxlat": 53.8719042,
+    "maxlon": 27.4752377
+  },
+  "geometry": [
+    { "lat": 53.8718701, "lon": 27.4752377 },
+    { "lat": 53.8718889, "lon": 27.4746729 },
+    { "lat": 53.8719042, "lon": 27.4742111 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 806717112,
+  "bounds": {
+    "minlat": 53.8730166,
+    "minlon": 27.4683034,
+    "maxlat": 53.8731714,
+    "maxlon": 27.4685965
+  },
+  "geometry": [
+    { "lat": 53.8730166, "lon": 27.4685965 },
+    { "lat": 53.8730507, "lon": 27.4685200 },
+    { "lat": 53.8731090, "lon": 27.4683892 },
+    { "lat": 53.8731714, "lon": 27.4683034 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717114,
+  "bounds": {
+    "minlat": 53.8722920,
+    "minlon": 27.4698484,
+    "maxlat": 53.8726211,
+    "maxlon": 27.4710467
+  },
+  "geometry": [
+    { "lat": 53.8722920, "lon": 27.4710467 },
+    { "lat": 53.8723107, "lon": 27.4709653 },
+    { "lat": 53.8724498, "lon": 27.4704714 },
+    { "lat": 53.8726211, "lon": 27.4698484 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717115,
+  "bounds": {
+    "minlat": 53.8725686,
+    "minlon": 27.4685514,
+    "maxlat": 53.8729645,
+    "maxlon": 27.4698014
+  },
+  "geometry": [
+    { "lat": 53.8729645, "lon": 27.4685514 },
+    { "lat": 53.8729344, "lon": 27.4686259 },
+    { "lat": 53.8727889, "lon": 27.4690376 },
+    { "lat": 53.8725686, "lon": 27.4698014 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717116,
+  "bounds": {
+    "minlat": 53.8718678,
+    "minlon": 27.4698014,
+    "maxlat": 53.8725686,
+    "maxlon": 27.4731236
+  },
+  "geometry": [
+    { "lat": 53.8725686, "lon": 27.4698014 },
+    { "lat": 53.8722851, "lon": 27.4707881 },
+    { "lat": 53.8721548, "lon": 27.4713121 },
+    { "lat": 53.8720338, "lon": 27.4719317 },
+    { "lat": 53.8719992, "lon": 27.4721223 },
+    { "lat": 53.8719179, "lon": 27.4727421 },
+    { "lat": 53.8718678, "lon": 27.4731236 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717117,
+  "bounds": {
+    "minlat": 53.8729645,
+    "minlon": 27.4684433,
+    "maxlat": 53.8730055,
+    "maxlon": 27.4685514
+  },
+  "geometry": [
+    { "lat": 53.8730055, "lon": 27.4684433 },
+    { "lat": 53.8729645, "lon": 27.4685514 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717118,
+  "bounds": {
+    "minlat": 53.8730055,
+    "minlon": 27.4683465,
+    "maxlat": 53.8730488,
+    "maxlon": 27.4684433
+  },
+  "geometry": [
+    { "lat": 53.8730488, "lon": 27.4683465 },
+    { "lat": 53.8730055, "lon": 27.4684433 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806717119,
+  "bounds": {
+    "minlat": 53.8730488,
+    "minlon": 27.4680013,
+    "maxlat": 53.8731950,
+    "maxlon": 27.4683465
+  },
+  "geometry": [
+    { "lat": 53.8731950, "lon": 27.4680013 },
+    { "lat": 53.8730964, "lon": 27.4682272 },
+    { "lat": 53.8730825, "lon": 27.4682621 },
+    { "lat": 53.8730488, "lon": 27.4683465 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "3",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 806723818,
+  "bounds": {
+    "minlat": 53.8707515,
+    "minlon": 27.4925412,
+    "maxlat": 53.8712123,
+    "maxlon": 27.4931737
+  },
+  "geometry": [
+    { "lat": 53.8712123, "lon": 27.4925412 },
+    { "lat": 53.8711677, "lon": 27.4926087 },
+    { "lat": 53.8710991, "lon": 27.4927087 },
+    { "lat": 53.8707515, "lon": 27.4931737 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxheight": "3.5",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806723819,
+  "bounds": {
+    "minlat": 53.8720523,
+    "minlon": 27.4893986,
+    "maxlat": 53.8721832,
+    "maxlon": 27.4903056
+  },
+  "geometry": [
+    { "lat": 53.8721832, "lon": 27.4893986 },
+    { "lat": 53.8721249, "lon": 27.4898862 },
+    { "lat": 53.8720523, "lon": 27.4903056 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "through|through|through|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 806723820,
+  "bounds": {
+    "minlat": 53.8723616,
+    "minlon": 27.4883012,
+    "maxlat": 53.8724277,
+    "maxlon": 27.4895348
+  },
+  "geometry": [
+    { "lat": 53.8723616, "lon": 27.4895348 },
+    { "lat": 53.8723857, "lon": 27.4892563 },
+    { "lat": 53.8724190, "lon": 27.4887261 },
+    { "lat": 53.8724277, "lon": 27.4883012 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 806723821,
+  "bounds": {
+    "minlat": 53.8718811,
+    "minlon": 27.4842131,
+    "maxlat": 53.8720815,
+    "maxlon": 27.4861163
+  },
+  "geometry": [
+    { "lat": 53.8718811, "lon": 27.4842131 },
+    { "lat": 53.8719988, "lon": 27.4853662 },
+    { "lat": 53.8720091, "lon": 27.4854653 },
+    { "lat": 53.8720301, "lon": 27.4856669 },
+    { "lat": 53.8720815, "lon": 27.4861163 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "5",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "reverse|through|through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 816844605,
+  "bounds": {
+    "minlat": 53.8699485,
+    "minlon": 27.4940368,
+    "maxlat": 53.8702451,
+    "maxlon": 27.4942376
+  },
+  "geometry": [
+    { "lat": 53.8699485, "lon": 27.4942376 },
+    { "lat": 53.8701643, "lon": 27.4941006 },
+    { "lat": 53.8702451, "lon": 27.4940368 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "foot": "no",
+    "hgv": "yes",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 896159199,
+  "bounds": {
+    "minlat": 53.9570353,
+    "minlon": 27.7391093,
+    "maxlat": 53.9578258,
+    "maxlon": 27.7408033
+  },
+  "geometry": [
+    { "lat": 53.9570353, "lon": 27.7391093 },
+    { "lat": 53.9571003, "lon": 27.7392555 },
+    { "lat": 53.9575337, "lon": 27.7401938 },
+    { "lat": 53.9578258, "lon": 27.7408033 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "sidewalk": "right",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 896481912,
+  "bounds": {
+    "minlat": 53.9567779,
+    "minlon": 27.7391093,
+    "maxlat": 53.9570353,
+    "maxlon": 27.7394112
+  },
+  "geometry": [
+    { "lat": 53.9567779, "lon": 27.7394112 },
+    { "lat": 53.9570353, "lon": 27.7391093 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 896481914,
+  "bounds": {
+    "minlat": 53.9564752,
+    "minlon": 27.7387365,
+    "maxlat": 53.9564959,
+    "maxlon": 27.7388273
+  },
+  "geometry": [
+    { "lat": 53.9564752, "lon": 27.7387365 },
+    { "lat": 53.9564959, "lon": 27.7388273 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Pucilava",
+    "living_street": "yes",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Пуцілава",
+    "name:be": "вуліца Пуцілава",
+    "name:be-tarask": "вуліца Пуцілава",
+    "name:be-tarask:word_stress": "ву́ліца Пуці́лава",
+    "name:etymology:wikidata": "Q18397776",
+    "name:ru": "улица Путилова",
+    "surface": "asphalt",
+    "wikidata": "Q4473724"
+  }
+},
+{
+  "type": "way",
+  "id": 962840283,
+  "bounds": {
+    "minlat": 53.9608435,
+    "minlon": 27.7327770,
+    "maxlat": 53.9612636,
+    "maxlon": 27.7329224
+  },
+  "geometry": [
+    { "lat": 53.9608435, "lon": 27.7329005 },
+    { "lat": 53.9609860, "lon": 27.7327770 },
+    { "lat": 53.9610324, "lon": 27.7327794 },
+    { "lat": 53.9610773, "lon": 27.7327886 },
+    { "lat": 53.9611186, "lon": 27.7328098 },
+    { "lat": 53.9611995, "lon": 27.7328798 },
+    { "lat": 53.9612636, "lon": 27.7329224 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "int_name": "vulica Fohielia",
+    "lanes": "1",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 962840284,
+  "bounds": {
+    "minlat": 53.9608435,
+    "minlon": 27.7321773,
+    "maxlat": 53.9609633,
+    "maxlon": 27.7329005
+  },
+  "geometry": [
+    { "lat": 53.9609250, "lon": 27.7321773 },
+    { "lat": 53.9609515, "lon": 27.7323432 },
+    { "lat": 53.9609624, "lon": 27.7325078 },
+    { "lat": 53.9609633, "lon": 27.7326115 },
+    { "lat": 53.9609541, "lon": 27.7326929 },
+    { "lat": 53.9608435, "lon": 27.7329005 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "int_name": "vulica Fohielia",
+    "lanes": "1",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 986114289,
+  "bounds": {
+    "minlat": 53.9549037,
+    "minlon": 27.7404023,
+    "maxlat": 53.9552317,
+    "maxlon": 27.7408456
+  },
+  "geometry": [
+    { "lat": 53.9549037, "lon": 27.7408456 },
+    { "lat": 53.9552317, "lon": 27.7404023 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "parking:lane:right": "perpendicular",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 986114290,
+  "bounds": {
+    "minlat": 53.9546304,
+    "minlon": 27.7408456,
+    "maxlat": 53.9549037,
+    "maxlon": 27.7412071
+  },
+  "geometry": [
+    { "lat": 53.9546304, "lon": 27.7412071 },
+    { "lat": 53.9547116, "lon": 27.7411052 },
+    { "lat": 53.9547604, "lon": 27.7410392 },
+    { "lat": 53.9549037, "lon": 27.7408456 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1021943426,
+  "bounds": {
+    "minlat": 53.9607395,
+    "minlon": 27.7329005,
+    "maxlat": 53.9608435,
+    "maxlon": 27.7330311
+  },
+  "geometry": [
+    { "lat": 53.9608435, "lon": 27.7329005 },
+    { "lat": 53.9607395, "lon": 27.7330311 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "30",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1322304625,
+  "bounds": {
+    "minlat": 53.8719541,
+    "minlon": 27.4727681,
+    "maxlat": 53.8719767,
+    "maxlon": 27.4731027
+  },
+  "geometry": [
+    { "lat": 53.8719541, "lon": 27.4731027 },
+    { "lat": 53.8719767, "lon": 27.4727681 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "secondary",
+    "int_name": "vulica Alibiehava",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Алібегава",
+    "name:be": "вуліца Алібегава",
+    "name:be-tarask": "вуліца Алібегава",
+    "name:be-tarask:word_stress": "ву́ліца Алібе́гава",
+    "name:etymology:wikidata": "Q17043834",
+    "name:ru": "улица Алибегова",
+    "name:uk": "вулиця Алібегова",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193986,
+  "bounds": {
+    "minlat": 53.8244647,
+    "minlon": 27.7632856,
+    "maxlat": 53.8248790,
+    "maxlon": 27.7656272
+  },
+  "geometry": [
+    { "lat": 53.8244647, "lon": 27.7632856 },
+    { "lat": 53.8246680, "lon": 27.7644312 },
+    { "lat": 53.8246866, "lon": 27.7645506 },
+    { "lat": 53.8247177, "lon": 27.7647510 },
+    { "lat": 53.8247638, "lon": 27.7649981 },
+    { "lat": 53.8248451, "lon": 27.7654309 },
+    { "lat": 53.8248790, "lon": 27.7656272 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193987,
+  "bounds": {
+    "minlat": 53.8248790,
+    "minlon": 27.7656272,
+    "maxlat": 53.8270741,
+    "maxlon": 27.7735332
+  },
+  "geometry": [
+    { "lat": 53.8248790, "lon": 27.7656272 },
+    { "lat": 53.8249089, "lon": 27.7658059 },
+    { "lat": 53.8249146, "lon": 27.7658428 },
+    { "lat": 53.8249363, "lon": 27.7659825 },
+    { "lat": 53.8250114, "lon": 27.7664398 },
+    { "lat": 53.8253043, "lon": 27.7679844 },
+    { "lat": 53.8254703, "lon": 27.7689671 },
+    { "lat": 53.8254744, "lon": 27.7689903 },
+    { "lat": 53.8255721, "lon": 27.7694307 },
+    { "lat": 53.8258320, "lon": 27.7702462 },
+    { "lat": 53.8259646, "lon": 27.7706074 },
+    { "lat": 53.8263407, "lon": 27.7716131 },
+    { "lat": 53.8264165, "lon": 27.7718192 },
+    { "lat": 53.8267594, "lon": 27.7727485 },
+    { "lat": 53.8268872, "lon": 27.7730948 },
+    { "lat": 53.8269236, "lon": 27.7731796 },
+    { "lat": 53.8269503, "lon": 27.7732405 },
+    { "lat": 53.8270023, "lon": 27.7733547 },
+    { "lat": 53.8270741, "lon": 27.7735332 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193988,
+  "bounds": {
+    "minlat": 53.8240723,
+    "minlon": 27.7612020,
+    "maxlat": 53.8241586,
+    "maxlon": 27.7616290
+  },
+  "geometry": [
+    { "lat": 53.8240723, "lon": 27.7612020 },
+    { "lat": 53.8241068, "lon": 27.7613855 },
+    { "lat": 53.8241247, "lon": 27.7614688 },
+    { "lat": 53.8241586, "lon": 27.7616290 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "int_name": "vulica Krasina",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Красіна",
+    "name:be": "вуліца Красіна",
+    "name:be-tarask": "вуліца Красіна",
+    "name:be-tarask:word_stress": "ву́ліца Кра́сіна",
+    "name:etymology:wikidata": "Q4237819",
+    "name:pl": "ulica Krasina",
+    "name:ru": "улица Красина",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193989,
+  "bounds": {
+    "minlat": 53.8244647,
+    "minlon": 27.7617576,
+    "maxlat": 53.8253430,
+    "maxlon": 27.7632856
+  },
+  "geometry": [
+    { "lat": 53.8244647, "lon": 27.7632856 },
+    { "lat": 53.8245341, "lon": 27.7632238 },
+    { "lat": 53.8245998, "lon": 27.7631450 },
+    { "lat": 53.8246491, "lon": 27.7630877 },
+    { "lat": 53.8247144, "lon": 27.7629862 },
+    { "lat": 53.8250720, "lon": 27.7622828 },
+    { "lat": 53.8252214, "lon": 27.7619900 },
+    { "lat": 53.8253430, "lon": 27.7617576 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "40",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193990,
+  "bounds": {
+    "minlat": 53.8341534,
+    "minlon": 27.7503619,
+    "maxlat": 53.8358201,
+    "maxlon": 27.7513706
+  },
+  "geometry": [
+    { "lat": 53.8341534, "lon": 27.7513706 },
+    { "lat": 53.8346649, "lon": 27.7510611 },
+    { "lat": 53.8348556, "lon": 27.7509485 },
+    { "lat": 53.8350695, "lon": 27.7508222 },
+    { "lat": 53.8352362, "lon": 27.7507238 },
+    { "lat": 53.8353171, "lon": 27.7506737 },
+    { "lat": 53.8358201, "lon": 27.7503619 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193991,
+  "bounds": {
+    "minlat": 53.8300319,
+    "minlon": 27.7530068,
+    "maxlat": 53.8314838,
+    "maxlon": 27.7538695
+  },
+  "geometry": [
+    { "lat": 53.8300319, "lon": 27.7538695 },
+    { "lat": 53.8303512, "lon": 27.7536767 },
+    { "lat": 53.8304212, "lon": 27.7536350 },
+    { "lat": 53.8304947, "lon": 27.7535891 },
+    { "lat": 53.8305101, "lon": 27.7535802 },
+    { "lat": 53.8305392, "lon": 27.7535611 },
+    { "lat": 53.8306808, "lon": 27.7534769 },
+    { "lat": 53.8307924, "lon": 27.7534105 },
+    { "lat": 53.8309325, "lon": 27.7533293 },
+    { "lat": 53.8314838, "lon": 27.7530068 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193992,
+  "bounds": {
+    "minlat": 53.8314838,
+    "minlon": 27.7518882,
+    "maxlat": 53.8333127,
+    "maxlon": 27.7530068
+  },
+  "geometry": [
+    { "lat": 53.8314838, "lon": 27.7530068 },
+    { "lat": 53.8329735, "lon": 27.7521071 },
+    { "lat": 53.8333127, "lon": 27.7518882 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420193993,
+  "bounds": {
+    "minlat": 53.8333127,
+    "minlon": 27.7513706,
+    "maxlat": 53.8341534,
+    "maxlon": 27.7518882
+  },
+  "geometry": [
+    { "lat": 53.8333127, "lon": 27.7518882 },
+    { "lat": 53.8336418, "lon": 27.7516801 },
+    { "lat": 53.8341185, "lon": 27.7513917 },
+    { "lat": 53.8341534, "lon": 27.7513706 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1420196856,
+  "bounds": {
+    "minlat": 53.8466383,
+    "minlon": 27.7518225,
+    "maxlat": 53.8471498,
+    "maxlon": 27.7528273
+  },
+  "geometry": [
+    { "lat": 53.8466383, "lon": 27.7518225 },
+    { "lat": 53.8467207, "lon": 27.7519894 },
+    { "lat": 53.8467907, "lon": 27.7521312 },
+    { "lat": 53.8470448, "lon": 27.7526239 },
+    { "lat": 53.8471498, "lon": 27.7528273 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "maxspeed:backward": "40",
+    "maxspeed:forward": "BY:urban",
+    "maxspeed:type:backward": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970692,
+  "bounds": {
+    "minlat": 53.9606622,
+    "minlon": 27.7330311,
+    "maxlat": 53.9607395,
+    "maxlon": 27.7331185
+  },
+  "geometry": [
+    { "lat": 53.9607395, "lon": 27.7330311 },
+    { "lat": 53.9606622, "lon": 27.7331185 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "30",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970693,
+  "bounds": {
+    "minlat": 53.9604485,
+    "minlon": 27.7331185,
+    "maxlat": 53.9606622,
+    "maxlon": 27.7333842
+  },
+  "geometry": [
+    { "lat": 53.9606622, "lon": 27.7331185 },
+    { "lat": 53.9606319, "lon": 27.7331587 },
+    { "lat": 53.9604485, "lon": 27.7333842 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed:backward": "30",
+    "maxspeed:forward": "BY:urban",
+    "maxspeed:type:backward": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970694,
+  "bounds": {
+    "minlat": 53.9558764,
+    "minlon": 27.7377241,
+    "maxlat": 53.9572218,
+    "maxlon": 27.7395319
+  },
+  "geometry": [
+    { "lat": 53.9572218, "lon": 27.7377241 },
+    { "lat": 53.9565873, "lon": 27.7385873 },
+    { "lat": 53.9565600, "lon": 27.7386238 },
+    { "lat": 53.9564752, "lon": 27.7387365 },
+    { "lat": 53.9560916, "lon": 27.7392461 },
+    { "lat": 53.9558764, "lon": 27.7395319 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970695,
+  "bounds": {
+    "minlat": 53.9572218,
+    "minlon": 27.7370601,
+    "maxlat": 53.9577053,
+    "maxlon": 27.7377241
+  },
+  "geometry": [
+    { "lat": 53.9577053, "lon": 27.7370601 },
+    { "lat": 53.9576560, "lon": 27.7371302 },
+    { "lat": 53.9575706, "lon": 27.7372411 },
+    { "lat": 53.9574465, "lon": 27.7374123 },
+    { "lat": 53.9572218, "lon": 27.7377241 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Fohielia",
+    "lanes": "2",
+    "maxspeed": "40",
+    "maxspeed:type": "sign",
+    "name": "вуліца Фогеля",
+    "name:be": "вуліца Фогеля",
+    "name:be-tarask": "вуліца Фогеля",
+    "name:be-tarask:word_stress": "ву́ліца Фо́геля",
+    "name:etymology:wikidata": "Q4491282",
+    "name:pl": "ulica Vogla",
+    "name:ru": "улица Фогеля",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970696,
+  "bounds": {
+    "minlat": 53.9575706,
+    "minlon": 27.7372411,
+    "maxlat": 53.9579818,
+    "maxlon": 27.7381497
+  },
+  "geometry": [
+    { "lat": 53.9575706, "lon": 27.7372411 },
+    { "lat": 53.9576160, "lon": 27.7373633 },
+    { "lat": 53.9578058, "lon": 27.7377799 },
+    { "lat": 53.9579818, "lon": 27.7381497 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Hurćjeva",
+    "maxspeed": "BY:urban",
+    "name": "вуліца Гурцьева",
+    "name:be": "вуліца Гурцьева",
+    "name:be-tarask": "вуліца Гурцьева",
+    "name:be-tarask:word_stress": "ву́ліца Гу́рцьева",
+    "name:etymology:wikidata": "Q3229795",
+    "name:pl": "ulica Gurtiewa",
+    "name:ru": "улица Гуртьева"
+  }
+},
+{
+  "type": "way",
+  "id": 1421970697,
+  "bounds": {
+    "minlat": 53.9588544,
+    "minlon": 27.7400354,
+    "maxlat": 53.9595211,
+    "maxlon": 27.7413376
+  },
+  "geometry": [
+    { "lat": 53.9588544, "lon": 27.7400354 },
+    { "lat": 53.9594438, "lon": 27.7412513 },
+    { "lat": 53.9595211, "lon": 27.7413376 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "int_name": "vulica Hurćjeva",
+    "maxspeed": "BY:living_street",
+    "name": "вуліца Гурцьева",
+    "name:be": "вуліца Гурцьева",
+    "name:be-tarask": "вуліца Гурцьева",
+    "name:be-tarask:word_stress": "ву́ліца Гу́рцьева",
+    "name:etymology:wikidata": "Q3229795",
+    "name:pl": "ulica Gurtiewa",
+    "name:ru": "улица Гуртьева"
+  }
+},
+{
+  "type": "way",
+  "id": 1516954744,
+  "bounds": {
+    "minlat": 53.8253430,
+    "minlon": 27.7610793,
+    "maxlat": 53.8256857,
+    "maxlon": 27.7617576
+  },
+  "geometry": [
+    { "lat": 53.8253430, "lon": 27.7617576 },
+    { "lat": 53.8255378, "lon": 27.7613689 },
+    { "lat": 53.8256857, "lon": 27.7610793 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "tertiary",
+    "int_name": "vulica Paŭloŭskaha",
+    "lanes": "2",
+    "maxspeed:backward": "BY:urban",
+    "maxspeed:forward": "40",
+    "maxspeed:type:forward": "sign",
+    "name": "вуліца Паўлоўскага",
+    "name:be": "вуліца Паўлоўскага",
+    "name:be-tarask": "вуліца Паўлоўскага",
+    "name:be-tarask:word_stress": "ву́ліца Паўло́ўскага",
+    "name:etymology:wikidata": "Q13033259",
+    "name:pl": "ulica Pawłowskiego",
+    "name:ru": "улица Павловского",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

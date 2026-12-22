@@ -10,7 +10,9 @@
 - `build/raw/` — выгрузки OpenStreetMap (Overpass), Wikidata, Википедии и файлы ручной проверки:
   - `fixes.json` — исправления: `drop` (ошибочные связи OSM), `years`, `doubt`, `confirm`, `src`;
   - `manual.json` — люди без элемента Wikidata и привязка к ним улиц;
-  - `added.json`, `extra.json` — связи, найденные вне OSM.
+  - `added.json`, `extra.json` — связи, найденные вне OSM; в `extra.json` также люди, которых нет в выгрузке Wikidata;
+  - `ways_extra.json` — дополнительная выгрузка Overpass (22.12.2026) для улиц, которых не было в `ways.json`;
+  - в `fixes.json` поле `service_ok` — улицы, которые в OSM есть только как `highway=service`.
   - `img.json`, `birth.json` — портреты (Wikidata P18, файлы Wikimedia Commons) и места рождения (P19); скачиваются скриптом `build/fetch_img.py` (`cd build/raw && python3 ../fetch_img.py ../../data.json`), затем данные пересобираются.
 - остальные скрипты в `build/` — поиск и проверка связей и дат.
 

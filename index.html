@@ -315,6 +315,7 @@ footer a{color:inherit}
 <p class="lead">Каждая связь «улица — человек» сверена как минимум с одним источником, большинство — с двумя независимыми. В карточке улицы указан статус и источники.</p>
 <div id="vbars"></div>
 <p class="lead">Проверка нашла 6 ошибок в OpenStreetMap: Домашевская, Нововиленская, Радиальная и Сухая улицы были привязаны к людям, хотя названы по местам, а часть улицы Аладовых — к актёру Голубку. Эти связи убраны. Улица Громова была привязана к однофамильцу, московскому писателю Алексею Громову; на самом деле она названа в честь минского строителя Александра Матвеевича Громова — это подтверждают статьи о нём в Википедии, справочник geodzen.com и журнал «Стройэкономика». Исправлены годы жизни у шести человек, у семи даты даны приблизительно, как в источниках.</p>
+<p class="lead">22 декабря 2026 года добавлены 12 улиц, которых не было в первой выгрузке: Алибегова, Гуртьева, Красина, Павловского, Путилова, Фогеля, Макаренко, Евгения Глебова, а также улицы Кирилла и Мефодия и родов Острожских, Прушинских и Тышкевичей. Род в счётчике «человек» учтён как одна запись. Ещё 19 улиц в честь людей есть в списке белорусской Википедии, но их нет в OpenStreetMap, поэтому нарисовать их не из чего: Антоненко, Багрянцева, Барамзиной, Вильямса, Владимира Дубовки, Головачёва, Гризодубовой, Демьяна Бедного, Докутович, Докучаева, Киреева, Маргелова, Михаила Мормулёва, Петра Сергиевича, Ромашкина, Туполева, Шатило, Щукина, Яна Борщевского.</p>
 <p class="lead">Пока не определены улицы Воинова, Оловникова, Злобина, Моисеевой, Карастояновой, Ельских, Румянцева, Русановича, Скрипникова, Чичурина и Малакович. Улиц Быкова, Амелии Эрхарт и братьев Райт на карте нет: они в Новой Боровой, а это Минский район.</p>
 <p class="lead">Категории расставлены автоматически по профессиям из Wikidata: это наша классификация, а не факт из источника.</p>
 </div>
@@ -324,7 +325,7 @@ footer a{color:inherit}
 <footer class="band"><div class="wrap">
 <p><b>Источники</b></p>
 <ul>
-<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), выгрузка через Overpass API 18 декабря 2026: геометрия улиц, граница Минска (отношение 59195), теги name:etymology:wikidata.</li>
+<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), выгрузка через Overpass API 18 декабря 2026: геометрия улиц, граница Минска (отношение 59195), теги name:etymology:wikidata; дополнительная выгрузка 22 декабря 2026 для 8 улиц, которых не было в первой.</li>
 <li><a href="https://www.wikidata.org">Wikidata</a> (CC0): имена, даты жизни, пол, профессии, описания; свойство «назван в честь» (P138) у объектов-улиц.</li>
 <li>Белорусская Википедия (CC BY-SA): <a href="https://be.wikipedia.org/wiki/%D0%A1%D0%BF%D1%96%D1%81_%D0%B2%D1%83%D0%BB%D1%96%D1%86_%D0%9C%D1%96%D0%BD%D1%81%D0%BA%D0%B0">«Спіс вуліц Мінска»</a> и статьи об отдельных улицах (поле «назва ў гонар»).</li>
 <li><a href="https://commons.wikimedia.org">Wikimedia Commons</a>: портреты (файл указан в свойстве «изображение», P18, Wikidata); автор и лицензия — на странице файла, ссылка в карточке человека. Место рождения — свойство P19 Wikidata.</li>
@@ -571,7 +572,7 @@ addEventListener('hashchange',()=>{if(S)hashGo()});
 function pick(i,fly){
   sel=i;const s=S[i],p=P[s.p];$('ftip').style.display='none';
   const all=S.filter(x=>x.p===s.p).map(x=>x.n);
-  const per=q=>{const p=P[q];return (p.i?'<img class="ph" data-k="'+esc(q)+'" style="--c:var(--'+p.c+')" src="'+esc(thumb(p.i,240))+'" alt="Портрет: '+esc(p.ru)+'">':'<div class="ini" style="--c:var(--'+p.c+')" aria-hidden="true">'+ini(p)+'</div>')+'<h3>'+esc(p.ru)+'</h3><div class="yrs">'+life(p)+'</div>'+(p.d?'<p>'+esc(cap(p.d))+'</p>':'')+(p.o&&p.o.length?'<p style="color:var(--mute);margin:0">'+esc(p.o.join(', '))+'</p>':'')+'<p style="margin:6px 0 0"><a href="'+esc(p.w)+'">'+(p.wl?'Статья об улице':'Статья о человеке')+'</a></p>'+(p.i?'<p class="cr" data-k="'+esc(q)+'">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'<p class="cr">Портрета в Wikidata нет.</p>')};
+  const per=q=>{const p=P[q];return (p.i?'<img class="ph" data-k="'+esc(q)+'" style="--c:var(--'+p.c+')" src="'+esc(thumb(p.i,240))+'" alt="Портрет: '+esc(p.ru)+'">':'<div class="ini" style="--c:var(--'+p.c+')" aria-hidden="true">'+ini(p)+'</div>')+'<h3>'+esc(p.ru)+'</h3><div class="yrs">'+life(p)+'</div>'+(p.d?'<p>'+esc(cap(p.d))+'</p>':'')+(p.o&&p.o.length?'<p style="color:var(--mute);margin:0">'+esc(p.o.join(', '))+'</p>':'')+'<p style="margin:6px 0 0"><a href="'+esc(p.w)+'">'+(p.wl?'Статья об улице':p.g=='?'?'Статья о роде':'Статья о человеке')+'</a></p>'+(p.i?'<p class="cr" data-k="'+esc(q)+'">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'<p class="cr">Портрета в Wikidata нет.</p>')};
   const V=[['Сомнительно','var(--war)'],['Один источник','var(--art)'],['Подтверждено двумя источниками','var(--sci)']][s.v??1];
   $('card').innerHTML='<span class="tag'+(p.c=='art'?' lt':'')+'" style="--c:var(--'+p.c+')">'+CATS[p.c]+'</span> <span class="tag'+((s.v??1)==1?' lt':'')+'" style="--c:'+V[1]+'">'+V[0]+'</span>'+per(s.p)+(s.p2?per(s.p2):'')+
    '<ul>'+all.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(s.dn?'<p style="color:var(--war);font-size:14px">'+esc(s.dn)+'</p>':'')+
@@ -644,7 +645,8 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const cap=t=>t?t[0].toUpperCase()+t.slice(1):t;
 let Q=null;
 function pool(){
-  const first={};S.forEach((s,i)=>{if(s.v===0)return;if(!(s.p in first)||/^улица /.test(s.n)&&!/^улица /.test(S[first[s.p]].n))first[s.p]=i});
+  const first={};S.forEach((s,i)=>{if(s.v===0||P[s.p].g=='?'||P[s.p].n>1)return;  // роды и пары — не «человек»: в викторину не берём
+  if(!(s.p in first)||/^улица /.test(s.n)&&!/^улица /.test(S[first[s.p]].n))first[s.p]=i});
   return Object.keys(first).map(k=>{const p=P[k],sur=String(p.ru).split(' ').slice(-1)[0].slice(0,5);
     const d=/[а-яё]/i.test(p.d)&&!/[a-zіў]/i.test(p.d)&&p.d.length>=12&&p.d.length<=140&&!p.d.toLowerCase().includes(sur.toLowerCase())?cap(p.d.replace(/\s*\(\d{3,4}\s*[—–-]\s*\d{3,4}\)\s*$/,'')):null;
     return{k,i:first[k],p,d}});

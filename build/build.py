@@ -1,6 +1,9 @@
 import json,collections,math,re,sys
 OUT=sys.argv[1]
 ways=json.load(open('ways.json'))['elements']
+import os
+if os.path.exists('ways_extra.json'):  # улицы, которых нет в основной выгрузке (Overpass, 22.12.2026)
+    have={w['id'] for w in ways}; ways+=[w for w in json.load(open('ways_extra.json'))['elements'] if w['id'] not in have]
 wd=json.load(open('wd_all.json'))['results']['bindings']
 P={}
 for x in wd:
@@ -25,6 +28,8 @@ def cat(p):
     if p.get('ru','').startswith('Николай Егорович Жуковский'): return 'sci'
     if p.get('ru','').startswith(('Софья Васильевна Ковалевская','Иван Михайлович Сеченов','Сеченов, Иван Михайлович')): return 'sci'  # математик; физиолог (в профессиях есть «писатель», «военный врач»)
     if p.get('ru','').startswith(('Алексей Григорьевич Стаханов',)): return 'oth'
+    if p.get('ru','').startswith('Антон Семёнович Макаренко'): return 'sci'  # педагог; в описании есть и «писатель»
+    if p.get('ru','').startswith('Иван Алибегов'): return 'rev'  # «рэвалюцыянер» в статье об улице
     o=' '.join(p['occ'])+' '+(p.get('desc') or '')+' '+(p.get('descbe') or '')
     for c,r in CAT:
         if re.search(r,o,re.I): return c
@@ -61,6 +66,9 @@ DROP=set(tuple(x) for x in json.load(open('fixes.json'))['drop'])  # OSM links k
 MAN=json.load(open('manual.json'))
 for k,v in MAN['people'].items(): P[k]=dict(v,occ=set(),manual=1)
 for k,v in MAN['streets'].items(): ADD[k]=v
+EXTRA=json.load(open('extra.json')) if os.path.exists('extra.json') else {'people':{},'p2':{}}
+for k,v in EXTRA['people'].items(): P[k]=dict(v,occ=set(v.get('occ',[])))
+SERVICE_OK=set(json.load(open('fixes.json')).get('service_ok',[]))  # улицы, которые в OSM есть только как highway=service
 bg=[]; S={}
 for w in ways:
     t=w['tags']; g=w.get('geometry')
@@ -69,7 +77,7 @@ for w in ways:
     if not inside(mid['lon'],mid['lat']): continue
     q=(t.get('name:etymology:wikidata') or '').split(';')[0].strip()
     add=0
-    if (not q or (t.get('name:ru'),q) in DROP) and t['highway']!='service' and t.get('name:ru') in ADD: q=ADD[t['name:ru']]; add=1
+    if (not q or (t.get('name:ru'),q) in DROP) and (t['highway']!='service' or t.get('name:ru') in SERVICE_OK) and t.get('name:ru') in ADD: q=ADD[t['name:ru']]; add=1
     if q in P:
         k=((t.get('name:ru') or t['name']).replace('e','е'),q)
         s=S.setdefault(k,{'n':k[0],'nb':t['name'],'p':q,'w':[]})
@@ -82,8 +90,6 @@ for n,q in FIX['drop']: S.pop((n,q),None)
 import os,urllib.parse as up
 LS=json.load(open('link_status.json')); VL=json.load(open('verify_links.json'))
 PH=json.load(open('person_hits.json')) if os.path.exists('person_hits.json') else {}
-EXTRA=json.load(open('extra.json')) if os.path.exists('extra.json') else {'people':{},'p2':{}}
-for k,v in EXTRA['people'].items(): P[k]=dict(v,occ=set(v.get('occ',[])))
 def surn(p):
     n=p.get('ru') or ''
     n=n.split(',')[0] if ',' in n else n.split(' ')[-1]
@@ -120,6 +126,7 @@ for q in used:
         people[q]={'ru':p['ru'],'be':None,'d':p['d'],'b':p['b'],'x':p['x'],'g':p['g'],'c':p['c'],'w':p.get('w') or 'https://be.wikipedia.org/wiki/'+up.quote(p['art'].replace(' ','_')),'o':[]}
         if not p.get('w'): people[q]['wl']=1
         if p.get('n'): people[q]['n']=p['n']
+        if p.get('yn'): people[q]['yn']=p['yn']
         continue
     people[q]={'ru':p.get('ru') or p.get('be') or q,'be':p.get('be'),'d':p.get('desc') or p.get('descbe') or '','b':p.get('birth'),'x':p.get('death'),
       'g':{'Q6581072':'f','Q6581097':'m'}.get(p.get('g'),'?'),'c':cat(p),'w':p.get('wru') or p.get('wbe') or ('https://www.wikidata.org/wiki/'+q),'o':sorted(p['occ'])[:4]}
