@@ -115,6 +115,8 @@ for s in S.values():
     if s['n'] in FIX['doubt']: s['v']=0; s['dn']=FIX['doubt'][s['n']]
     s['src']=src
     if s['n'] in EXTRA['p2']: s['p2']=EXTRA['p2'][s['n']]
+for q,f in FIX.get('name',{}).items():
+    if q in P: P[q]['ru']=f['ru']  # исправленное имя, причина — в fixes.json
 for q,f in FIX['years'].items():
     if q in P:
         for k in ('b','x'):
