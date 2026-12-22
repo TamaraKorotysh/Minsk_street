@@ -114,10 +114,18 @@ main .map{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-
 @media(max-width:860px){main .map{grid-template-columns:minmax(0,1fr)}}
 .stage{color-scheme:light;position:relative;background:var(--table);border-radius:14px;padding:clamp(10px,1.8vw,20px);touch-action:none}
 .stage::after{content:"";position:absolute;inset:clamp(10px,1.8vw,20px);pointer-events:none;border-radius:3px;box-shadow:inset 0 0 90px rgba(70,52,25,.16)}
-svg#m{display:block;width:100%;height:min(72vh,680px);cursor:grab;border-radius:3px;box-shadow:0 1px 2px #000c,0 14px 26px -10px #000c;
+svg#m{display:block;width:100%;height:min(72vh,680px);height:min(72svh,680px);cursor:grab;border-radius:3px;box-shadow:0 1px 2px #000c,0 14px 26px -10px #000c;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .19 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(130% 130% at 0 0,#F8F5EE,#F2EEE5 45%,#E7E1D5)}
 svg#m.drag{cursor:grabbing}
 #bnd{fill:none;stroke:#1B1C1E;stroke-width:1.6;stroke-dasharray:7 5;opacity:.45;vector-effect:non-scaling-stroke}
+#oth path{fill:none;stroke:var(--road);stroke-width:var(--rw,.8px);vector-effect:non-scaling-stroke}
+svg#m.all #oth path{stroke:var(--gc);stroke-width:calc(var(--sw,1.6px) * .85)}svg#m.all #oth path.osel{stroke:#1B1C1E;stroke-width:calc(var(--sw,1.6px) * 2.4)}
+svg#m.all .st{stroke:#1B1C1E!important;opacity:1}svg#m:not(.all) #ohits{display:none}.stage.all .faces{display:none}
+.ohit{fill:none;stroke:transparent;stroke-width:12;vector-effect:non-scaling-stroke;cursor:pointer}
+.allrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:-6px 0 14px}
+.allrow .pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.allg{display:none;flex-wrap:wrap;gap:4px 14px;font-size:14px}.allg.on{display:flex}
+.allg span{display:inline-flex;align-items:center;gap:6px}.allg i{width:18px;height:4px;border-radius:2px;background:var(--gc)}
 #bg{fill:none;stroke:var(--road);stroke-width:var(--rw,.8px);vector-effect:non-scaling-stroke}
 .st{fill:none;stroke-width:var(--sw,1.6px);vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .hit{fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;cursor:pointer}
@@ -144,6 +152,18 @@ svg#m.drag{cursor:grabbing}
 .ftip b{display:block;font-size:15px}.ftip span{color:#4A4740}
 #card .ph{float:right;width:92px;height:116px;margin:0 0 8px 12px;border-radius:6px;object-fit:cover;object-position:50% 20%;border:3px solid var(--c);filter:sepia(.2) saturate(.85);background:#E7E1D5}
 #card .ini{float:right;width:92px;height:116px;margin:0 0 8px 12px;border-radius:6px;border:3px dashed var(--c);display:grid;place-items:center;font:800 30px/1 "Golos Text",system-ui,sans-serif;color:var(--c)}
+#card .plt{display:inline-flex;flex-direction:column;gap:1px;background:#fff;color:#1B1C1E;border:2.5px solid #1B1C1E;border-radius:6px;padding:6px 14px 7px;margin:12px 0 4px;box-shadow:0 2px 0 #0002}
+#card .plt b{font-size:17px;line-height:1.2}#card .plt span{font-size:13px;color:#4A4740}
+#card .lb{position:relative;height:30px;margin:8px 0 6px;overflow:hidden}  /* overflow — чтобы полоска не уходила под портрет */
+#card .lb::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+#card .lb i{position:absolute;top:2px;height:10px;min-width:4px;border-radius:5px;background:var(--c)}
+#card .lb u{position:absolute;top:-1px;width:3px;height:16px;margin-left:-1px;background:var(--acc);text-decoration:none}
+#card .lb span{position:absolute;top:16px;font-size:12px;color:var(--mute)}#card .lb span[style*="50%"]{transform:translateX(-50%)}
+#card .mk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+#card .mk span{font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px}
+#card .mk small,#card .sm small{font-size:12px;color:var(--mute)}
+#card .sm{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:0 0 10px}#card .sm small{flex-basis:100%}#card .sm small a{color:inherit}
+#card a.ds{font-size:13px;color:var(--mute)}
 #card .cr{clear:both;font-size:12px;color:var(--mute);margin:4px 0 0}
 #card .cr a{color:inherit}
 #card .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0}
@@ -157,6 +177,7 @@ svg#m.drag{cursor:grabbing}
 .chip i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--card),0 0 0 0 transparent}
 .chip[aria-pressed=false]{opacity:.4;border-style:dashed}
 aside{display:flex;flex-direction:column;gap:14px}
+label.flt{font-weight:700;font-size:15px;margin-bottom:-8px}
 input#q{width:100%;font:inherit;font-size:16px;padding:11px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
 #card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;box-shadow:0 1px 0 var(--line)}
 #card .tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
@@ -188,6 +209,12 @@ input#q{width:100%;font:inherit;font-size:16px;padding:11px 16px;border-radius:9
 .dots i.f{background:#fff;box-shadow:inset 0 0 0 3.5px #1B1C1E}
 .top li{margin:6px 0}
 /* откуда родом */
+/* схема расстояний */
+.radar{position:relative;max-width:760px;margin:0 auto}
+#rd{display:block;width:100%;height:auto;overflow:visible}
+#rd .ring{fill:none;stroke:var(--line);stroke-width:1}#rd .rl,#rd .mt{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}#rd .rl{font-size:12px;fill:var(--mute)}#rd .ax{font-size:13px;font-weight:700;fill:var(--ink)}
+#rd .ln{stroke-width:1;opacity:.35}#rd .pt{stroke:var(--card);stroke-width:1.5;cursor:pointer}#rd .pt:hover,#rd .pt:focus{stroke:var(--ink);stroke-width:2.5;outline:none}
+#rd .mn{fill:var(--acc);stroke:#fff;stroke-width:2.5}#rd .mt{font-size:13px;font-weight:700;fill:var(--ink)}
 button.bar{width:100%;border:0;background:none;padding:6px 8px;margin:2px 0;border-radius:8px;cursor:pointer;text-align:left;font-size:16px}
 button.bar:hover,button.bar[aria-pressed=true]{background:var(--line)}
 .cities{display:flex;flex-wrap:wrap;gap:8px}
@@ -220,6 +247,7 @@ footer a{color:inherit}
 .qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .qact button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid #1B1C1E;background:#1B1C1E;color:#fff;cursor:pointer;font-weight:600}
 .qact button.alt{background:transparent;color:#1B1C1E}
+.qimg{display:block;width:150px;height:190px;object-fit:cover;object-position:50% 20%;border-radius:6px;border:3px solid #1B1C1E;margin:4px 0 16px;filter:sepia(.2) saturate(.85);background:#E7E1D5}
 .score{font:800 clamp(44px,7vw,72px)/1 "Golos Text",system-ui,sans-serif;margin:6px 0 10px}
 </style>
 </head>
@@ -230,7 +258,7 @@ footer a{color:inherit}
 <h1>Кто на табличках Минска</h1>
 <p class="be" lang="be">Хто на таблічках Мінска</p>
 <p id="intro">Карта улиц, названных в честь людей. Каждая линия — улица, переулок или проезд, цвет — чем человек вошёл в историю. Нажмите на линию или найдите фамилию в списке.</p>
-<div class="mine"><label for="mine">Твоя улица</label>
+<div class="mine"><label for="mine">Твоя улица — найти и показать на карте</label>
 <input id="mine" type="search" autocomplete="off" placeholder="Например, Сурганова" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
 <ul class="sug" id="sug" role="listbox" hidden></ul></div>
 <a class="go" href="#quiz">Пройти викторину: 10 вопросов о людях на табличках ↓</a>
@@ -243,14 +271,15 @@ footer a{color:inherit}
 <section class="band"><div class="wrap">
 <div class="walks" id="walks"><b>Прогулки:</b></div>
 <div class="chips" id="chips"></div>
+<div class="allrow"><button class="pill alt" id="allx" aria-pressed="false">Все улицы города</button><div id="allg" class="allg"></div></div>
 <div class="only" id="only"><span id="only-t"></span><button id="only-x">Показать всех ✕</button></div>
 <div class="map">
 <div>
 <div class="stage">
-<svg id="m" role="img" aria-label="Карта улиц Минска"><g id="vp"><path id="bnd"/><path id="bg"/><g id="sts"></g><g id="here"><path class="cas"/><path class="hl"/><circle class="ring"/><circle class="dot"/><rect class="plate"/><text></text></g><g id="hits"></g></g></svg>
+<svg id="m" role="img" aria-label="Карта улиц Минска"><g id="vp"><path id="bnd"/><path id="bg"/><g id="oth"></g><g id="sts"></g><g id="here"><path class="cas"/><path class="hl"/><circle class="ring"/><circle class="dot"/><rect class="plate"/><text></text></g><g id="ohits"></g><g id="hits"></g></g></svg>
 <div class="zoom"><button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zr" aria-label="Весь город">⟲</button></div>
 <div class="faces" id="faces"></div><div class="ftip" id="ftip" role="tooltip"></div>
-<div class="hint">Колёсико или щипок — масштаб, перетаскивание — сдвиг</div>
+<div class="hint" id="hint">Колёсико или щипок — масштаб, перетаскивание — сдвиг</div>
 </div>
 <div class="time" id="time">
 <button class="play" id="tplay" aria-label="Проиграть по годам">▶</button>
@@ -260,7 +289,8 @@ footer a{color:inherit}
 </div>
 </div>
 <aside>
-<input id="q" type="search" placeholder="Фамилия или улица…" aria-label="Поиск по фамилии или улице">
+<label class="flt" for="q">Фильтр карты и списка</label>
+<input id="q" type="search" placeholder="Фамилия, улица, профессия…" aria-label="Фильтр карты и списка">
 <div id="walk" aria-live="polite"></div>
 <div id="card"><p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p></div>
 <div id="list" role="list"></div>
@@ -270,7 +300,7 @@ footer a{color:inherit}
 
 <section class="band sec quiz" id="quiz"><div class="wrap">
 <h2>Викторина: кто на табличке?</h2>
-<p class="lead">10 вопросов на каждый раунд, всякий раз новые. После ответа можно посмотреть улицу на карте.</p>
+<p class="lead">10 вопросов на каждый раунд, всякий раз новые: кем был человек, какая улица в его честь, кто на фото, кто родился раньше. После ответа можно посмотреть улицу на карте.</p>
 <div class="qbox" id="qbox" aria-live="polite"><p>Загружаем вопросы…</p></div>
 </div></section>
 
@@ -295,6 +325,19 @@ footer a{color:inherit}
 <div><h3 style="font-size:20px;margin:0 0 8px">Города, где родились двое и больше</h3><div class="cities" id="bps"></div>
 <p class="lead" style="margin-top:16px;font-size:15px">Нажмите на страну или город — на карте останутся только улицы этих людей.</p></div>
 </div>
+<h3 style="font-size:20px;margin:28px 0 6px">Как далеко от Минска</h3>
+<p class="lead" id="rd-lead" style="font-size:15px;margin-bottom:12px"></p>
+<div class="radar"><svg id="rd" role="img" aria-label="Схема: места рождения людей с минских табличек вокруг Минска"></svg></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2 id="h-all">Вся карта: чьи и какие ещё названия</h2>
+<p class="lead" id="all-lead"></p>
+<div id="allbars"></div>
+<h3 style="font-size:20px;margin:28px 0 6px">Самые длинные улицы в честь людей</h3>
+<p class="lead" style="font-size:15px;margin-bottom:12px">Длина — из статьи об улице в белорусской Википедии, а если её там нет, по линиям на карте. Нажмите на строку, чтобы показать улицу.</p>
+<div id="longbars"></div>
+<p class="lead" style="font-size:15px;margin-top:14px">Над картой есть кнопка «Все улицы города»: она раскрашивает остальные улицы по этим группам.</p>
 </div></section>
 
 <section class="band sec women"><div class="wrap">
@@ -314,9 +357,7 @@ footer a{color:inherit}
 <h2>Как проверялись данные</h2>
 <p class="lead">Каждая связь «улица — человек» сверена как минимум с одним источником, большинство — с двумя независимыми. В карточке улицы указан статус и источники.</p>
 <div id="vbars"></div>
-<p class="lead">Проверка нашла 6 ошибок в OpenStreetMap: Домашевская, Нововиленская, Радиальная и Сухая улицы были привязаны к людям, хотя названы по местам, а часть улицы Аладовых — к актёру Голубку. Эти связи убраны. Улица Громова была привязана к однофамильцу, московскому писателю Алексею Громову; на самом деле она названа в честь минского строителя Александра Матвеевича Громова — это подтверждают статьи о нём в Википедии, справочник geodzen.com и журнал «Стройэкономика». Исправлены годы жизни у шести человек, у семи даты даны приблизительно, как в источниках.</p>
-<p class="lead">22 декабря 2026 года добавлены 12 улиц, которых не было в первой выгрузке: Алибегова, Гуртьева, Красина, Павловского, Путилова, Фогеля, Макаренко, Евгения Глебова, а также улицы Кирилла и Мефодия и родов Острожских, Прушинских и Тышкевичей. Род в счётчике «человек» учтён как одна запись. Ещё 19 улиц в честь людей есть в списке белорусской Википедии, но их нет в OpenStreetMap, поэтому нарисовать их не из чего: Антоненко, Багрянцева, Барамзиной, Вильямса, Владимира Дубовки, Головачёва, Гризодубовой, Демьяна Бедного, Докутович, Докучаева, Киреева, Маргелова, Михаила Мормулёва, Петра Сергиевича, Ромашкина, Туполева, Шатило, Щукина, Яна Борщевского.</p>
-<p class="lead">Пока не определены улицы Воинова, Оловникова, Злобина, Моисеевой, Карастояновой, Ельских, Румянцева, Русановича, Скрипникова, Чичурина и Малакович. Улиц Быкова, Амелии Эрхарт и братьев Райт на карте нет: они в Новой Боровой, а это Минский район.</p>
+<div id="vtext"></div>
 <p class="lead">Категории расставлены автоматически по профессиям из Wikidata: это наша классификация, а не факт из источника.</p>
 </div>
 </div></section>
@@ -325,10 +366,12 @@ footer a{color:inherit}
 <footer class="band"><div class="wrap">
 <p><b>Источники</b></p>
 <ul>
-<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), выгрузка через Overpass API 18 декабря 2026: геометрия улиц, граница Минска (отношение 59195), теги name:etymology:wikidata; дополнительная выгрузка 22 декабря 2026 для 8 улиц, которых не было в первой.</li>
-<li><a href="https://www.wikidata.org">Wikidata</a> (CC0): имена, даты жизни, пол, профессии, описания; свойство «назван в честь» (P138) у объектов-улиц.</li>
+<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), выгрузка через Overpass API <span id="osmd">18 декабря 2026</span>: геометрия улиц, граница Минска (отношение 59195), теги name:etymology:wikidata; <span id="osmd2">дополнительная выгрузка 22 декабря 2026</span> для улиц, которых не было в первой. Остальные улицы города — из той же выгрузки; их группы (города, природа, профессии, события) расставлены автоматически по названию.</li>
+<li>Белорусская Википедия: статьи об улицах — район, прежние названия, годы в истории названия и первая фраза для улиц не в честь людей.</li>
+<li><a href="https://www.wikidata.org">Wikidata</a> (CC0): имена, даты жизни, пол, профессии, описания; свойство «назван в честь» (P138) у объектов-улиц; места рождения, смерти, жительства и захоронения (P19, P20, P551, P119) и координаты этих мест (P625) — для связи с Минском и схемы расстояний.</li>
+<li>Википедия (русская или белорусская): первая фраза статьи — описание для людей, у которых нет описания в Wikidata; такие описания отмечены в карточке.</li>
 <li>Белорусская Википедия (CC BY-SA): <a href="https://be.wikipedia.org/wiki/%D0%A1%D0%BF%D1%96%D1%81_%D0%B2%D1%83%D0%BB%D1%96%D1%86_%D0%9C%D1%96%D0%BD%D1%81%D0%BA%D0%B0">«Спіс вуліц Мінска»</a> и статьи об отдельных улицах (поле «назва ў гонар»).</li>
-<li><a href="https://commons.wikimedia.org">Wikimedia Commons</a>: портреты (файл указан в свойстве «изображение», P18, Wikidata); автор и лицензия — на странице файла, ссылка в карточке человека. Место рождения — свойство P19 Wikidata.</li>
+<li><a href="https://commons.wikimedia.org">Wikimedia Commons</a>: портреты (файл указан в свойстве «изображение», P18, Wikidata); автор и лицензия — на странице файла, ссылка в карточке человека. Часть портретов хранится на сайте уменьшенными копиями (240 px) тех же файлов, чтобы карта открывалась быстрее.</li>
 <li>Русская и белорусская Википедия: статьи о людях — сверка дат жизни и упоминаний улиц в Минске.</li>
 </ul>
 <p>Википедия и Wikidata — вторичные источники. Для публикации важные факты стоит сверить с энциклопедическим справочником «Минск» (1983), «Беларускай энцыклапедыяй» и решениями Мингорисполкома о присвоении названий.</p>
@@ -343,8 +386,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nm=s=>{const m=String(s).match(/^([^,]+),\s*(.+)$/);return m?m[2]+' '+m[1]:s};
 const yr=n=>n==null?'?':(n<0?-n+' до н. э.':n);
 const roman=c=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][c]||c;
-let D,P,S,on=new Set(ORDER),sel=null;
+let D,P,S,O=[],M={},on=new Set(ORDER),sel=null;
+// группы остальных улиц: расставлены автоматически по названию — это наша разметка, а не факт из источника
+const GR={place:['Города, местности, направления','#6F8FAF'],nat:['Описательные: природа, вид, расположение','#7FA06A'],work:['Занятия, производства, учреждения','#C49A4A'],ev:['События, даты, идеи','#C0605A'],ppl:['Группы людей и профессии','#9A6E9E'],unk:['В честь людей, пока не определены','#E0884A']};
+const GORD=['place','nat','work','ev','ppl','unk'];
 const thumb=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replace(/ /g,'_'))+'?width='+w;
+// портрет: уменьшенная копия рядом со страницей (img/<ключ>.jpg), иначе — прямо с Commons
+const pic=(k,w)=>P[k].im?'img/'+encodeURIComponent(k)+'.jpg':thumb(P[k].i,w);
 const fileUrl=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));
 const ini=p=>{const w=String(p.ru).replace(/\(.*?\)/g,'').split(/\s+/).filter(x=>/^[А-ЯЁA-ZІЎ]/.test(x));return((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()};
 
@@ -368,12 +416,14 @@ function init(d){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const w of d.bg)for(let i=0;i<w.length;i+=2){const x=w[i],y=w[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   home=[x0-40,y0-40,x1-x0+80,y1-y0+80];vb=home.slice();setVB();
-  $('bg').setAttribute('d',pathOf(d.bg));$('bnd').setAttribute('d',pathOf(d.bnd||[]));
+  $('bg').setAttribute('d',pathOf(d.bg));O=d.other||[];M=d.meta||{};
+  $('oth').innerHTML=O.map((o,j)=>'<path data-o="'+j+'" style="--gc:'+GR[o.g][1]+'" d="'+pathOf(o.w)+'"/>').join('');
+  $('ohits').innerHTML=O.map((o,j)=>'<path class="ohit" data-o="'+j+'" d="'+pathOf(o.w)+'"><title>'+esc(o.n)+'</title></path>').join('');$('bnd').setAttribute('d',pathOf(d.bnd||[]));
   $('sts').innerHTML=S.map((s,i)=>'<path class="st" data-i="'+i+'" style="stroke:var(--'+P[s.p].c+')" d="'+pathOf(s.w)+'"/>').join('');
   $('hits').innerHTML=S.map((s,i)=>'<path class="hit" data-i="'+i+'" d="'+pathOf(s.w)+'"><title>'+esc(s.n)+'</title></path>').join('');
   $('chips').innerHTML=ORDER.map(c=>'<button class="chip" aria-pressed="true" data-c="'+c+'" style="--c:var(--'+c+')"><i></i>'+CATS[c]+'</button>').join('');
   {const c=[0,0,0];S.forEach(s=>c[s.v??1]++);$('vbars').innerHTML=bars([['Два источника',c[2],'var(--sci)'],['Один источник',c[1],'var(--art)'],['Сомнительно',c[0],'var(--war)']],S.length);}
-  initFaces();initTime();initWalks();stats();born();list();facts();
+  initFaces();initTime();initWalks();stats();born();radarInit();vtext();list();facts();
 }
 
 // ---------- твоя улица ----------
@@ -383,11 +433,12 @@ function sugRender(){const q=norm($('mine').value.trim()),u=$('sug');
   if(q.length<2){u.hidden=true;$('mine').setAttribute('aria-expanded','false');return}
   const ws=q.split(/\s+/),sc=s=>{const n=norm(s.n+' '+s.nb),p=norm(P[s.p].ru);if(!ws.every(w=>n.includes(w)||p.includes(w)))return-1;return(ws.every(w=>n.includes(w))?2:0)+(/^(улица|проспект) /.test(s.n)?1:0)};
   SG=S.map((s,i)=>[sc(s),i]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]||S[a[1]].n.localeCompare(S[b[1]].n,'ru')).slice(0,7).map(x=>x[1]);sgi=0;
-  u.innerHTML=SG.length?SG.map((i,j)=>{const p=P[S[i].p];return'<li role="option" id="sg'+j+'" data-i="'+i+'" aria-selected="'+(j==0)+'"><i style="--c:var(--'+p.c+')'+(p.i?';background-image:url(&quot;'+esc(thumb(p.i,64))+'&quot;)':'')+'">'+(p.i?'':ini(p))+'</i><span>'+esc(S[i].n)+'</span><small>'+esc(p.ru)+'</small></li>'}).join(''):'<li class="none">Не нашли. На карте только улицы, названные в честь людей: '+S.length+' штук.</li>';
+  u.innerHTML=SG.length?SG.map((i,j)=>{const p=P[S[i].p];return'<li role="option" id="sg'+j+'" data-i="'+i+'" aria-selected="'+(j==0)+'"><i style="--c:var(--'+p.c+')'+(p.i?';background-image:url(&quot;'+esc(pic(S[i].p,64))+'&quot;)':'')+'">'+(p.i?'':ini(p))+'</i><span>'+esc(S[i].n)+'</span><small>'+esc(p.ru)+'</small></li>'}).join(''):'<li class="none">Не нашли. На карте только улицы, названные в честь людей: '+S.length+' штук.</li>';
   u.hidden=false;$('mine').setAttribute('aria-expanded','true');$('mine').setAttribute('aria-activedescendant',SG.length?'sg0':'')}
 function sugGo(i){$('sug').hidden=true;$('mine').setAttribute('aria-expanded','false');$('mine').value=S[i].n;if(W){W=null;$('walk').classList.remove('on');document.querySelectorAll('#walks button').forEach(b=>b.setAttribute('aria-pressed','false'))}
   tStop();if(T!=null)setT(YRS.length);if(only)setOnly(null);
   svg.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>pick(i,true),350)}
+if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Два пальца — масштаб, один — сдвиг';
 $('mine').addEventListener('input',sugRender);
 $('mine').addEventListener('focus',sugRender);
 $('mine').addEventListener('keydown',e=>{const u=$('sug');if(u.hidden||!SG.length){return}
@@ -493,7 +544,7 @@ function faces(){faceRaf=0;if(!F.length)return;
     else if(placed.length<cap_&&(P[f.k].i||z>=2.2||fresh.has(f.k))&&visible(f.k)){X=m.a*f.a[0]+m.e-r.left;Y=m.d*f.a[1]+m.f-r.top;
       ok=X>18&&Y>18&&X<r.width-18&&Y<r.height-18&&placed.every(([a,b,g])=>Math.hypot(a-X,b-Y)>Math.max(gap,g));if(ok)placed.push([X,Y,gap])}
     el.classList.toggle('on',ok);el.classList.toggle('sel',isSel);
-    if(ok){el.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px)';if(P[f.k].i&&!el.firstChild){const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=thumb(P[f.k].i,96);im.onerror=()=>{im.remove();el.textContent=ini(P[f.k])};el.append(im)}}}
+    if(ok){el.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px)';if(P[f.k].i&&!el.firstChild){const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=pic(f.k,96);im.onerror=()=>{im.remove();el.textContent=ini(P[f.k])};el.append(im)}}}
 }
 let only=null,T=null;
 function shown(k){if(only&&!only.keys.has(k))return false;if(T!=null){const b=P[k].b;if(b==null||b>T)return false}return true}
@@ -532,7 +583,7 @@ svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=p
   else if(pts.size==2){const o=[...pts.values()].find((q,i)=>q!==p),d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);moved=99;if(d1>0)zoomAt(d0/d1,(e.clientX+o.x)/2,(e.clientY+o.y)/2)}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 const up=e=>{pts.delete(e.pointerId);svg.classList.remove('drag')};
-svg.addEventListener('pointerup',e=>{const t=e.target;if(moved<5){if(t.classList.contains('hit'))pick(+t.dataset.i,false);else if(sel!=null)unpick()}up(e)});
+svg.addEventListener('pointerup',e=>{const t=e.target;if(moved<5){if(t.classList.contains('ohit'))pickO(+t.dataset.o);else if(t.classList.contains('hit'))pick(+t.dataset.i,false);else if(sel!=null)unpick()}up(e)});
 let flyRaf=0;
 function flyTo(t){cancelAnimationFrame(flyRaf);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){vb=t;setVB();return}
@@ -543,7 +594,7 @@ function flyTo(t){cancelAnimationFrame(flyRaf);
     const k=Math.exp(Math.log(k0)+(Math.log(k1)-Math.log(k0))*e)*(1+bump*Math.sin(Math.PI*e)),cx=c0[0]+(c1[0]-c0[0])*e,cy=c0[1]+(c1[1]-c0[1])*e;
     vb=[cx-k*r.width/2,cy-k*r.height/2,k*r.width,k*r.height];setVB();if(u<1)flyRaf=requestAnimationFrame(st)};
   flyRaf=requestAnimationFrame(st)}
-function unpick(){sel=null;if(fromHash()>=0)setHash(null);$('card').innerHTML='<p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p>';here();refresh()}
+function unpick(){sel=null;document.querySelectorAll('#oth .osel').forEach(x=>x.classList.remove('osel'));if(fromHash()>=0)setHash(null);$('card').innerHTML='<p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p>';here();refresh()}
 svg.addEventListener('pointercancel',up);
 const cen=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 $('zin').onclick=()=>zoomAt(1/1.5,...cen());$('zout').onclick=()=>zoomAt(1.5,...cen());$('zr').onclick=()=>flyTo(home.slice());
@@ -553,29 +604,51 @@ function refresh(){
   $('sts').classList.toggle('focus',sel!=null);document.querySelectorAll('#sts .st').forEach(el=>{const s=S[el.dataset.i],c=P[s.p].c;const ok=on.has(c)&&(!q||match(s,q))&&sShown(s);el.classList.toggle('dim',!ok);el.classList.toggle('sel',sel!=null&&S[sel].p===s.p);el.classList.toggle('fresh',fresh.has(s.p))});
   list();facesSoon();
 }
-const match=(s,q)=>(s.n+' '+s.nb+' '+P[s.p].ru+' '+(P[s.p].be||'')).toLowerCase().includes(q);
+const match=(s,q)=>{const p=P[s.p];return(s.n+' '+s.nb+' '+p.ru+' '+(p.be||'')+' '+(p.d||'')+' '+(p.o||[]).join(' ')).toLowerCase().includes(q)};
 function list(){
   const q=$('q').value.trim().toLowerCase();
   const rows=S.map((s,i)=>[s,i]).filter(([s])=>on.has(P[s.p].c)&&(!q||match(s,q))&&sShown(s));
   $('list').innerHTML=rows.map(([s,i])=>'<button role="listitem" data-i="'+i+'" style="--c:var(--'+P[s.p].c+')"><i></i><span>'+esc(s.n)+'</span><small>'+esc(String(P[s.p].ru).split(' ').slice(-1)[0])+'</small></button>').join('')||'<p style="padding:14px;margin:0;color:var(--mute)">Ничего не нашлось.</p>';
 }
 // ---------- ссылка на улицу: #улица_Сурганова ----------
-const slug=i=>S[i].n.replace(/ /g,'_');
+const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',і:'i',ў:'u'};
+const lat=t=>String(t).toLowerCase().split('').map(c=>c in TR?TR[c]:c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slug=i=>lat(S[i].n);  // #ulitsa-surganova: в адресе только латиница, цифры и дефисы
 // в песочнице (например, артефакт claude.ai) адрес фрейма никому не откроется — делимся ссылкой на сайт
 const SITE='https://tamarakorotysh.github.io/Minsk_street/',own=/github\.io$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-const urlOf=i=>(own?location.origin+location.pathname+location.search:SITE)+'#'+encodeURIComponent(slug(i));
-function setHash(i){try{history.replaceState(null,'',i==null?location.pathname+location.search:'#'+encodeURIComponent(slug(i)))}catch(e){}}
+const urlOf=i=>(own?location.origin+location.pathname+location.search:SITE)+'#'+slug(i);
+function setHash(i){try{history.replaceState(null,'',i==null?location.pathname+location.search:'#'+slug(i))}catch(e){}}
 function fromHash(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
-  if(!h)return -1;const n=norm(h.replace(/_/g,' '));return S.findIndex(s=>norm(s.n)===n)}
+  if(!h)return -1;const l=lat(h),n=norm(h.replace(/_/g,' '));return S.findIndex(s=>lat(s.n)===l||norm(s.n)===n)}  // старые ссылки с кириллицей тоже работают
 function hashGo(){const i=fromHash();if(i<0)return false;if(sel===i)return true;sugGo(i);return true}
 addEventListener('hashchange',()=>{if(S)hashGo()});
+// ---------- карточка: табличка, полоска жизни, связь с Минском, сведения об улице ----------
+const plate=s=>'<div class="plt"><b lang="be">'+esc(s.nb)+'</b><span>'+esc(s.n)+'</span></div>';
+const T0=1100,T1=2030,tx=y=>((Math.max(T0,Math.min(T1,y))-T0)/(T1-T0)*100).toFixed(2)+'%';
+function lifebar(p,s){if(p.b==null)return'';const x=p.x??(p.b>1925?2026:null);if(x==null)return'';
+  const ny=(s&&s.yrs||[]).filter(y=>y>=T0);
+  return'<div class="lb" style="--c:var(--'+p.c+')" role="img" aria-label="Годы жизни на шкале с XII по XXI век'+(ny.length?'; год в истории названия улицы: '+ny.join(', '):'')+'"><i style="left:'+tx(p.b)+';width:calc('+tx(x)+' - '+tx(p.b)+')"></i>'+ny.map(y=>'<u style="left:'+tx(y)+'" title="'+y+'"></u>').join('')+'<span style="left:0">XII</span><span style="left:50%">XVII</span><span style="right:0">XXI век</span></div>'}
+const MK={b:['Родился','Родилась'],d:['Умер','Умерла'],r:['Жил','Жила'],u:['Похоронен','Похоронена']};
+const minsk=p=>p.mk&&p.mk.length&&p.g!='?'?'<p class="mk">'+p.mk.map(k=>'<span>'+MK[k][p.g=='f'?1:0]+' в Минске</span>').join('')+'<small>по Wikidata</small></p>':'';
+function smeta(s){const a=[];if(s.ra)a.push('<span>'+(s.ra.includes(',')?'Районы: '+esc(s.ra):esc(s.ra)+' район')+'</span>');const f=x=>String(x).replace('.',',');if(s.kw)a.push('<span>Длина: '+f(s.kw)+' км</span>');else if(s.km)a.push('<span>Около '+f(s.km)+' км по линиям на карте</span>');
+  if(s.old)a.push('<span>Прежние названия: <span lang="be">'+esc(s.old)+'</span> (как в статье, по-белорусски)</span>');if(s.yrs&&s.yrs.length)a.push('<span>Годы в истории названия: '+s.yrs.join(', ')+'</span>');
+  return a.length?'<p class="sm">'+a.join('')+(s.ra||s.old||s.yrs||s.kw?'<small>Район, прежние названия и годы — по <a href="'+esc(s.art||'')+'">статье об улице</a> в белорусской Википедии'+(s.kw?'':'; длина — по линиям OSM, без второй проезжей части')+'.</small>':'')+'</p>':''}
+// ---------- все улицы города ----------
+function allMode(v){$('allx').setAttribute('aria-pressed',v);svg.classList.toggle('all',v);document.querySelector('.stage').classList.toggle('all',v);$('allg').classList.toggle('on',v);
+  if(v&&!$('allg').innerHTML){const c={};O.forEach(o=>c[o.g]=(c[o.g]||0)+1);
+    $('allg').innerHTML='<span style="--gc:#1B1C1E"><i style="height:5px"></i>В честь людей: '+S.length+'</span>'+GORD.filter(g=>c[g]).map(g=>'<span style="--gc:'+GR[g][1]+'"><i></i>'+GR[g][0]+': '+c[g]+'</span>').join('')+'<span style="color:var(--mute)">группы — автоматически по названию</span>'}
+  if(!v&&sel==null)unpick()}
+$('allx').onclick=()=>allMode($('allx').getAttribute('aria-pressed')!='true');
+function pickO(j){const o=O[j];if(sel!=null){sel=null;here();refresh()}document.querySelectorAll('#oth .osel').forEach(x=>x.classList.remove('osel'));$('oth').children[j].classList.add('osel');
+  $('card').innerHTML='<span class="tag" style="--c:'+GR[o.g][1]+'">'+GR[o.g][0]+'</span>'+plate(o)+(o.f?'<p>'+esc(o.f)+(o.art?' <a class="ds" href="'+esc(o.art)+'">(статья об улице, белорусская Википедия)</a>':'')+'</p>':'<p style="color:var(--mute)">Статьи об этой улице в белорусской Википедии не нашлось.</p>')+smeta(o)+
+   '<p style="color:var(--mute);font-size:14px;margin:0">Группа «'+GR[o.g][0].toLowerCase()+'» поставлена автоматически по названию улицы. Улица не названа в честь конкретного человека'+(o.g=='unk'?' — точнее, пока не известно, в честь кого':'')+'.</p>'}
 function pick(i,fly){
   sel=i;const s=S[i],p=P[s.p];$('ftip').style.display='none';
   const all=S.filter(x=>x.p===s.p).map(x=>x.n);
-  const per=q=>{const p=P[q];return (p.i?'<img class="ph" data-k="'+esc(q)+'" style="--c:var(--'+p.c+')" src="'+esc(thumb(p.i,240))+'" alt="Портрет: '+esc(p.ru)+'">':'<div class="ini" style="--c:var(--'+p.c+')" aria-hidden="true">'+ini(p)+'</div>')+'<h3>'+esc(p.ru)+'</h3><div class="yrs">'+life(p)+'</div>'+(p.d?'<p>'+esc(cap(p.d))+'</p>':'')+(p.o&&p.o.length?'<p style="color:var(--mute);margin:0">'+esc(p.o.join(', '))+'</p>':'')+'<p style="margin:6px 0 0"><a href="'+esc(p.w)+'">'+(p.wl?'Статья об улице':p.g=='?'?'Статья о роде':'Статья о человеке')+'</a></p>'+(p.i?'<p class="cr" data-k="'+esc(q)+'">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'<p class="cr">Портрета в Wikidata нет.</p>')};
+  const per=q=>{const p=P[q];return (p.i?'<img class="ph" data-k="'+esc(q)+'" style="--c:var(--'+p.c+')" src="'+esc(pic(q,240))+'" alt="Портрет: '+esc(p.ru)+'">':'<div class="ini" style="--c:var(--'+p.c+')" aria-hidden="true">'+ini(p)+'</div>')+'<h3>'+esc(p.ru)+'</h3><div class="yrs">'+life(p)+'</div>'+lifebar(p,s)+minsk(p)+(p.d?'<p>'+esc(cap(p.d))+(p.ds?' <a class="ds" href="'+esc(p.w)+'">(из статьи Википедии)</a>':'')+'</p>':'')+(p.o&&p.o.length?'<p style="color:var(--mute);margin:0">'+esc(p.o.join(', '))+'</p>':'')+'<p style="margin:6px 0 0"><a href="'+esc(p.w)+'">'+(p.wl?'Статья об улице':p.g=='?'?'Статья о роде':'Статья о человеке')+'</a></p>'+(p.i?'<p class="cr" data-k="'+esc(q)+'">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'<p class="cr">Портрета в Wikidata нет.</p>')};
   const V=[['Сомнительно','var(--war)'],['Один источник','var(--art)'],['Подтверждено двумя источниками','var(--sci)']][s.v??1];
-  $('card').innerHTML='<span class="tag'+(p.c=='art'?' lt':'')+'" style="--c:var(--'+p.c+')">'+CATS[p.c]+'</span> <span class="tag'+((s.v??1)==1?' lt':'')+'" style="--c:'+V[1]+'">'+V[0]+'</span>'+per(s.p)+(s.p2?per(s.p2):'')+
-   '<ul>'+all.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(s.dn?'<p style="color:var(--war);font-size:14px">'+esc(s.dn)+'</p>':'')+
+  $('card').innerHTML='<span class="tag'+(p.c=='art'?' lt':'')+'" style="--c:var(--'+p.c+')">'+CATS[p.c]+'</span> <span class="tag'+((s.v??1)==1?' lt':'')+'" style="--c:'+V[1]+'">'+V[0]+'</span>'+plate(s)+per(s.p)+(s.p2?per(s.p2):'')+
+   '<ul>'+all.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+smeta(s)+(s.dn?'<p style="color:var(--war);font-size:14px">'+esc(s.dn)+'</p>':'')+
    '<div class="share"><button id="share">Поделиться улицей</button><span id="share-t" aria-live="polite"></span></div><p style="color:var(--mute);font-size:14px;margin:12px 0 0">Источники: '+(s.src||[]).map(x=>x[1]?'<a href="'+esc(x[1])+'">'+esc(x[0])+'</a>':esc(x[0])).join('; ')+'.</p>';
   if(fly){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const x of S.filter(x=>x.p===s.p))for(const w of x.w)for(let k=0;k<w.length;k+=2){x0=Math.min(x0,w[k]);x1=Math.max(x1,w[k]);y0=Math.min(y0,w[k+1]);y1=Math.max(y1,w[k+1])}
     const r=svg.getBoundingClientRect(),asp=r.height/r.width;let w=Math.max(x1-x0,y1-y0)+500;flyTo([(x0+x1)/2-w/2,(y0+y1)/2-w*asp/2,w,w*asp]);
@@ -610,11 +683,54 @@ function born(){
   $('h-born').textContent='Откуда они родом: '+(by_?by_[1].length:0)+' из '+wb.length+' — из Беларуси';
   $('born-lead').textContent='Место рождения указано в Wikidata (свойство P19) у '+wb.length+' из '+L.reduce((a,[k,p])=>a+(p.n||1),0)+' человек. Страна — та, где это место находится сегодня, тоже по Wikidata. В самом Минске родились '+mn+'. * У '+hist+' мест (уезды, волости, княжество) Wikidata указывает только историческое государство.';
 }
+// схема: направление — как на карте (север сверху), расстояние — по логарифмической шкале
+const MINSK=[53.9023,27.5619],RAD=Math.PI/180;
+const geo=([a,b])=>{const f1=MINSK[0]*RAD,f2=a*RAD,dl=(b-MINSK[1])*RAD,d=2*6371*Math.asin(Math.sqrt(Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2)),
+  th=Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl));return[d,th]};
+let RD=[];
+function radar(){const svg=$('rd'),W=svg.clientWidth||600,H=Math.min(W,620),R=Math.min(W,H)/2-26,cx=W/2,cy=H/2;if(!RD.length)return;
+  const dmax=Math.max(...RD.map(x=>x.d)),sc=d=>R*Math.log1p(d/40)/Math.log1p(dmax/40),pos=(d,t)=>[cx+sc(d)*Math.sin(t),cy-sc(d)*Math.cos(t)];
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+  const rings=[100,500,1000,2000,4000].filter(r=>r<dmax*1.05);
+  let h=rings.map(r=>'<circle class="ring" cx="'+cx+'" cy="'+cy+'" r="'+sc(r).toFixed(1)+'"/><text class="rl" x="'+(cx+4)+'" y="'+(cy-sc(r)-4).toFixed(1)+'">'+r+' км</text>').join('');
+  h+=[['С',cx,14],['Ю',cx,H-4],['З',4,cy+5],['В',W-14,cy+5]].map(([t,x,y])=>'<text class="ax" x="'+x+'" y="'+y+'" text-anchor="'+(t=='С'||t=='Ю'?'middle':'start')+'">'+t+'</text>').join('');
+  const far=RD.filter(x=>x.d>=15);
+  h+=far.map(x=>{const[X,Y]=pos(x.d,x.t);return'<line class="ln" x1="'+cx+'" y1="'+cy+'" x2="'+X.toFixed(1)+'" y2="'+Y.toFixed(1)+'" stroke="var(--'+P[x.k].c+')"/>'}).join('');
+  h+=far.map((x,j)=>{const[X,Y]=pos(x.d,x.t);return'<circle class="pt" tabindex="0" data-j="'+j+'" cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+(W<480?3.5:5)+'" fill="var(--'+P[x.k].c+')"><title>'+esc(P[x.k].ru+' — '+x.pl+', '+Math.round(x.d)+' км')+'</title></circle>'}).join('');
+  const nm=RD.length-far.length;
+  h+='<circle class="mn" cx="'+cx+'" cy="'+cy+'" r="8"/>'+(W<480?'<text class="mt" x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle">Минск</text>'+(nm?'<text class="mt" x="'+cx+'" y="'+(cy+40)+'" text-anchor="middle">родились здесь: '+nm+'</text>':''):'<text class="mt" x="'+(cx+12)+'" y="'+(cy+18)+'">Минск'+(nm?' · родились здесь: '+nm:'')+'</text>');
+  svg.innerHTML=h;svg._far=far}
+function radarInit(){RD=Object.entries(P).filter(([k,p])=>p.ll).map(([k,p])=>{const[d,t]=geo(p.ll);return{k,d,t,pl:p.bp||''}});
+  const s=RD.slice().sort((a,b)=>a.d-b.d),med=s.length?Math.round(s[Math.floor(s.length/2)].d):0,fa=s[s.length-1];
+  $('rd-lead').textContent=RD.length?'Точка — место рождения, линия ведёт к Минску; север сверху, расстояние — по логарифмической шкале. Координаты мест есть у '+RD.length+' человек. Половина из них родились ближе '+med+' км от Минска, дальше всех — '+P[fa.k].ru+' ('+fa.pl+', '+Math.round(fa.d)+' км). Координаты — свойство P625 места рождения в Wikidata.':'';
+  if(!RD.length){$('rd').style.display='none';return}
+  new ResizeObserver(radar).observe($('rd'));
+  $('rd').addEventListener('click',e=>{const c=e.target.closest('.pt');if(c){pick(mainStreet($('rd')._far[+c.dataset.j].k),true);svg.scrollIntoView({block:'center',behavior:'smooth'})}});
+  $('rd').addEventListener('keydown',e=>{const c=e.target.closest('.pt');if(c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();c.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})}
 document.addEventListener('click',e=>{const b=e.target.closest('#born button[data-b]');if(!b)return;const o=BO[+b.dataset.b],was=b.getAttribute('aria-pressed')=='true';
   document.querySelectorAll('#born button[data-b]').forEach(x=>x.setAttribute('aria-pressed','false'));
   if(was){setOnly(null);return}
   b.setAttribute('aria-pressed','true');if(sel!=null)unpick();if(W)walkEnd();tStop();if(T!=null)setT(YRS.length);
   setOnly({label:o.label+' ('+o.keys.size+')',keys:o.keys});vb=home.slice();setVB();svg.scrollIntoView({block:'center',behavior:'smooth'})});
+const RU_M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dt=t=>{const m=String(t||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?(+m[3])+' '+RU_M[+m[2]-1]+' '+m[1]:''};
+const list_=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1];
+const nn=(x,a,b,c)=>{x=Math.abs(x)%100;const y=x%10;return x>10&&x<20?c:y==1?a:y>1&&y<5?b:c};
+function vtext(){const m=M,h=[];if(!m.drop)return;
+  const by={};m.drop.forEach(([n,w])=>(by[w]=by[w]||[]).push(n.replace(/ улица$/,'').replace(/^улица /,'')));
+  h.push('Проверка нашла '+m.drop.length+' '+nn(m.drop.length,'ошибку','ошибки','ошибок')+' в OpenStreetMap, эти связи убраны. '+Object.entries(by).map(([w,ns])=>cap(list_(ns))+' — '+w).join('; ')+'. Улица Громова на самом деле названа в честь минского строителя Александра Матвеевича Громова, а не московского писателя Алексея Громова: это подтверждают статьи о нём в Википедии, справочник geodzen.com и журнал «Стройэкономика». Исправлены годы жизни у '+m.yfix+' '+nn(m.yfix,'человека','человек','человек')+', у '+m.yapx+' даты даны приблизительно, как в источниках.');
+  if(m.unknown.length)h.push('Пока не определено, в честь кого названы улицы '+list_(m.unknown)+'.'+(m.district.length?' Улиц '+list_(m.district)+' на карте нет: они в Новой Боровой, а это Минский район.':''));
+  if(m.missing.length)h.push('Ещё '+m.missing.length+' '+nn(m.missing.length,'улицы','улиц','улиц')+' в честь людей есть в списке белорусской Википедии, но их нет в OpenStreetMap, поэтому нарисовать их не из чего: '+list_(m.missing)+'.');
+  $('vtext').innerHTML=h.map(t=>'<p class="lead">'+esc(t)+'</p>').join('');
+  if(m.osm)$('osmd').textContent=dt(m.osm);if(m.osm2)$('osmd2').textContent='дополнительная выгрузка '+dt(m.osm2);
+  // вся карта
+  const c={};O.forEach(o=>c[o.g]=(c[o.g]||0)+1);const tot=S.length+O.length;
+  $('h-all').textContent='Из '+tot+' улиц на карте '+S.length+' — в честь людей ('+Math.round(S.length/tot*100)+'%)';
+  $('all-lead').textContent='Считаются все улицы, переулки, проезды и площади с названием в границах Минска по OpenStreetMap; по Википедии, в 2019 году их было '+m.total+'. Остальные названия разделены на группы автоматически, по словам в названии: это наша разметка, и в ней возможны ошибки.';
+  $('allbars').innerHTML=bars([['В честь людей',S.length,'var(--ink)'],...GORD.filter(g=>c[g]).map(g=>[GR[g][0],c[g],GR[g][1]])],Math.max(S.length,...Object.values(c)));
+  const L=S.map((x,i)=>[i,x.kw||x.km||0]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('longbars').innerHTML=L.map(([i,v])=>'<button class="bar" data-li="'+i+'" style="--c:var(--'+P[S[i].p].c+')"><span>'+esc(S[i].n)+'</span><div style="width:'+(v/L[0][1]*100)+'%"></div><b>'+String(v).replace('.',',')+' км</b></button>').join('');
+  $('longbars').onclick=e=>{const b=e.target.closest('[data-li]');if(b){pick(+b.dataset.li,true);svg.scrollIntoView({block:'center',behavior:'smooth'})}}}
 function bars(rows,max){return rows.map(([l,v,c])=>'<div class="bar" style="--c:'+c+'"><span>'+l+'</span><div style="width:'+(v/max*100)+'%"></div><b>'+v+'</b></div>').join('')}
 function stats(){
   const ps=Object.values(P).flatMap(p=>Array(p.n||1).fill(p)),cnt={};ps.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);
@@ -653,7 +769,7 @@ function pool(){
 }
 function make(){
   const all=pool(),wd=all.filter(x=>x.d),dated=all.filter(x=>x.p.b!=null),qs=[],used=new Set();
-  const types=shuf(['who','who','who','street','street','street','cat','cat','old','old']);
+  const ph=all.filter(x=>x.p.i&&x.p.g!='?'),types=shuf(['who','who','who','street','street','street',...(ph.length>=8?['photo','photo']:['who','street']),'old','old']);
   for(const t of types){
     let q=null;
     for(let tries=0;tries<50&&!q;tries++){
@@ -663,9 +779,9 @@ function make(){
       else if(t=='street'){const a=rnd(wd);if(used.has(a.k))continue;
         const others=shuf(all.filter(x=>x.k!==a.k&&x.p.c===a.p.c)).slice(0,3);if(others.length<3)continue;
         q={a,text:'Какая улица названа в честь этого человека?',sub:a.d+(a.p.b?' ('+yr(a.p.b)+' — '+(a.p.x==null?'…':yr(a.p.x))+')':''),opts:shuf([a,...others]).map(x=>({t:S[x.i].n,ok:x===a}))}}
-      else if(t=='cat'){const a=rnd(all.filter(x=>x.p.c!=='oth'));if(used.has(a.k))continue;
-        const cs=shuf(ORDER.filter(c=>c!=='oth'&&c!==a.p.c)).slice(0,3);
-        q={a,text:'Чем прежде всего известен человек, в честь которого названа '+S[a.i].n+'?',sub:'',opts:shuf([a.p.c,...cs]).map(c=>({t:CATS[c],ok:c===a.p.c}))}}
+      else if(t=='photo'){const a=rnd(ph);if(used.has(a.k))continue;  // категории — наша разметка, а не факт, поэтому о них не спрашиваем
+        const others=shuf(all.filter(x=>x.k!==a.k&&x.p.g===a.p.g&&Math.abs((x.p.b??1900)-(a.p.b??1900))<80)).slice(0,3);if(others.length<3)continue;
+        q={a,img:a.k,text:'Кто на фото?',sub:'',opts:shuf([a,...others]).map(x=>({t:x.p.ru,ok:x===a}))}}
       else{const a=rnd(dated),b=rnd(dated);if(used.has(a.k)||used.has(b.k)||a===b||Math.abs(a.p.b-b.p.b)<15)continue;
         const o=a.p.b<b.p.b?a:b;
         q={a:o,b:o===a?b:a,text:'Кто из них родился раньше?',sub:'',opts:shuf([a,b]).map(x=>({t:x.p.ru+' ('+S[x.i].n+')',ok:x===o}))}}
@@ -682,11 +798,11 @@ function qrender(){
     box.innerHTML='<p class="sub" style="margin:0">Раунд окончен</p><div class="score">'+r+' из '+Q.qs.length+'</div><p>'+t+'</p><div class="qact"><button id="qnew">Новый раунд</button></div>';return;
   }
   const q=Q.qs[Q.n];
-  let h='<div class="qtop"><span>Вопрос '+(Q.n+1)+' из '+Q.qs.length+'</span><span>Верно: '+Q.score+'</span></div><div class="prog"><div style="width:'+(Q.n/Q.qs.length*100)+'%"></div></div><h3>'+esc(q.text)+'</h3>'+(q.sub?'<p class="sub">'+esc(q.sub)+'</p>':'<div style="height:10px"></div>')+'<div class="opts">'+
+  let h='<div class="qtop"><span>Вопрос '+(Q.n+1)+' из '+Q.qs.length+'</span><span>Верно: '+Q.score+'</span></div><div class="prog"><div style="width:'+(Q.n/Q.qs.length*100)+'%"></div></div><h3>'+esc(q.text)+'</h3>'+(q.img?'<img class="qimg" src="'+esc(pic(q.img,240))+'" alt="Портрет для вопроса">':'')+(q.sub?'<p class="sub">'+esc(q.sub)+'</p>':'<div style="height:10px"></div>')+'<div class="opts">'+
     q.opts.map((o,i)=>'<button data-o="'+i+'"'+(Q.ans!=null?' disabled class="'+(o.ok?'ok':i===Q.ans?'no':'')+'"':'')+'>'+esc(o.t)+'</button>').join('')+'</div>';
   if(Q.ans!=null){const p=q.a.p,good=q.opts[Q.ans].ok;
     h+='<div class="fb"><p><b>'+(good?'Верно!':'Не совсем.')+'</b> '+esc(cap(S[q.a.i].n))+' — в честь человека, которого звали '+esc(p.ru)+' ('+life(p)+').</p>'+(q.a.d&&!q.sub?'<p>'+esc(q.a.d)+'.</p>':'')+
-      (q.b?'<p>А '+esc(q.b.p.ru)+' — '+life(q.b.p)+'.</p>':'')+
+      (q.b?'<p>А '+esc(q.b.p.ru)+' — '+life(q.b.p)+'.</p>':'')+(q.img?'<p class="sub" style="font-size:13px;margin:0 0 8px">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'')+
       '<div class="qact"><button id="qnext">'+(Q.n+1<Q.qs.length?'Следующий вопрос':'Результат')+'</button><button class="alt" id="qmap">Показать на карте</button></div></div>';}
   box.innerHTML=h;
 }

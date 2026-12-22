@@ -14,6 +14,9 @@
   - `ways_extra.json` — дополнительная выгрузка Overpass (22.12.2026) для улиц, которых не было в `ways.json`;
   - в `fixes.json` поле `service_ok` — улицы, которые в OSM есть только как `highway=service`.
   - `img.json`, `birth.json` — портреты (Wikidata P18, файлы Wikimedia Commons) и места рождения (P19); скачиваются скриптом `build/fetch_img.py` (`cd build/raw && python3 ../fetch_img.py ../../data.json`), затем данные пересобираются.
+  - `be_all.json`, `wd_more.json`, `desc_extra.json` — статьи об улицах из белорусской Википедии (район, прежние названия, первая фраза), места рождения, смерти, жительства и захоронения с координатами (Wikidata P19, P20, P551, P119, P625), первые фразы статей для людей без описания. Скачиваются скриптом `build/fetch_more.py`; ответы серверов кешируются в `build/raw/cache/` (не в git), между запросами есть паузы.
+- `img/` — уменьшенные копии портретов (240 px) с Wikimedia Commons, по одной на человека: `img/<QID>.jpg`. Тоже скачиваются `build/fetch_more.py`. Автор и лицензия — на странице файла на Commons, ссылка в карточке человека.
+- `build/check.py` — проверка `data.json` и прогулок: `python3 build/check.py` из папки проекта.
 - остальные скрипты в `build/` — поиск и проверка связей и дат.
 
 ## Как посмотреть
@@ -31,7 +34,10 @@ python3 -m http.server 8000
 Скрипт читает файлы из текущей папки, выходной файл передаётся первым аргументом:
 
 ```bash
-cd build/raw && python3 ../build.py ../../data.json
+cd build/raw
+python3 ../fetch_more.py ../../data.json   # при необходимости: новые сведения и портреты
+python3 ../build.py ../../data.json
+cd ../.. && python3 build/check.py
 ```
 
 ## Проверка данных

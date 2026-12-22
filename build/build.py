@@ -34,7 +34,6 @@ def cat(p):
     for c,r in CAT:
         if re.search(r,o,re.I): return c
     return 'oth'
-FIX={}  # manual overrides could go here
 lat0=53.9; kx=111320*math.cos(math.radians(lat0)); ky=110574
 lon0,latmax=27.39,53.98
 def pr(pt): return (round((pt['lon']-lon0)*kx/4), round((latmax-pt['lat'])*ky/4))  # 4 m units
@@ -69,7 +68,7 @@ for k,v in MAN['streets'].items(): ADD[k]=v
 EXTRA=json.load(open('extra.json')) if os.path.exists('extra.json') else {'people':{},'p2':{}}
 for k,v in EXTRA['people'].items(): P[k]=dict(v,occ=set(v.get('occ',[])))
 SERVICE_OK=set(json.load(open('fixes.json')).get('service_ok',[]))  # улицы, которые в OSM есть только как highway=service
-bg=[]; S={}
+bg=[]; S={}; O={}
 for w in ways:
     t=w['tags']; g=w.get('geometry')
     if not g: continue
@@ -84,10 +83,14 @@ for w in ways:
         if add: s['a']=2 if q.startswith('M:') else 1
         s['w'].append(flat(g))
     elif t['highway'] in ('primary','secondary','tertiary','residential','trunk','unclassified','living_street'):
-        bg.append(flat(g))
+        n=(t.get('name:ru') or '').replace('e','е')
+        if n: o=O.setdefault(n,{'n':n,'nb':t.get('name') or n,'w':[]});o['w'].append(flat(g))
+        else: bg.append(flat(g))
 FIX=json.load(open('fixes.json'))
-for n,q in FIX['drop']: S.pop((n,q),None)
-import os,urllib.parse as up
+for n,q in FIX['drop']:
+    x=S.pop((n,q),None)
+    if x: O.setdefault(n,{'n':n,'nb':x['nb'],'w':[]})['w']+=x['w']  # ошибочная связь убрана, улица остаётся среди других
+import urllib.parse as up
 LS=json.load(open('link_status.json')); VL=json.load(open('verify_links.json'))
 PH=json.load(open('person_hits.json')) if os.path.exists('person_hits.json') else {}
 def surn(p):
@@ -107,7 +110,6 @@ for s in S.values():
     if any(('минск' in h[1].lower() or 'мінск' in h[1].lower()) for h in hits):
         src.append(['Статья о человеке упоминает улицу в Минске',None]); ok2=True
     if s.get('a')==2 and art: src[0][1]='https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))
-    if s.get('a')==2: ok2=ok2 or False
     s['v']=2 if ok2 else 1
     if s['n'] in FIX.get('src',{}): src=[list(x) for x in FIX['src'][s['n']]]; s['v']=2 if len(src)>=2 else 1
     if s['n'] in FIX['doubt']: s['v']=0; s['dn']=FIX['doubt'][s['n']]
@@ -122,7 +124,6 @@ people={}
 for q in used:
     p=P[q]
     if p.get('manual'):
-        import urllib.parse as up
         people[q]={'ru':p['ru'],'be':None,'d':p['d'],'b':p['b'],'x':p['x'],'g':p['g'],'c':p['c'],'w':p.get('w') or 'https://be.wikipedia.org/wiki/'+up.quote(p['art'].replace(' ','_')),'o':[]}
         if not p.get('w'): people[q]['wl']=1
         if p.get('n'): people[q]['n']=p['n']
@@ -138,8 +139,96 @@ for q,p in people.items():
     if q in BIRTH:
         if BIRTH[q][0]: p['bp']=BIRTH[q][0]
         if BIRTH[q][2]: p['bc']=BIRTH[q][2]
+# ---------- дополнительные сведения (fetch_more.py): районы, длина, прежние названия, другие улицы, места, описания ----------
+def kname(n): return ' '.join(sorted(n.lower().replace('ё','е').replace('e','е').split()))
+BEA=json.load(open('be_all.json')) if os.path.exists('be_all.json') else []
+BE={kname(o['ru']):o for o in BEA}
+RAION={'Савецкі':'Советский','Цэнтральны':'Центральный','Першамайскі':'Первомайский','Партызанскі':'Партизанский','Заводскі':'Заводской','Ленінскі':'Ленинский','Кастрычніцкі':'Октябрьский','Маскоўскі':'Московский','Фрунзенскі':'Фрунзенский'}
+def raion(t):
+    r=[RAION[w] for w in re.findall(r'[А-ЯЁІЎа-яёіў]+',t) if w in RAION]
+    return ', '.join(dict.fromkeys(r)) or None
+def km(ws):
+    # длина по линиям OSM; вторая проезжая часть рядом (ближе 40 м) не считается — у широких улиц каждое направление нарисовано отдельно
+    U=4.0; C=40/U; seen=set(); tot=0
+    near=lambda x,y:any((int(x//C)+a,int(y//C)+b) in seen for a in(-1,0,1) for b in(-1,0,1)) and any(math.hypot(x-px,y-py)<C for a in(-1,0,1) for b in(-1,0,1) for px,py in seen_pts.get((int(x//C)+a,int(y//C)+b),()))
+    seen_pts={}
+    for w in sorted(ws,key=lambda w:-sum(math.hypot(w[i]-w[i-2],w[i+1]-w[i-1]) for i in range(2,len(w),2))):
+        add=[]
+        for i in range(2,len(w),2):
+            x0,y0,x1,y1=w[i-2],w[i-1],w[i],w[i+1];L=math.hypot(x1-x0,y1-y0);n=max(1,int(L/(10/U)))
+            for k in range(n):
+                t=(k+.5)/n;x,y=x0+(x1-x0)*t,y0+(y1-y0)*t
+                if not near(x,y): tot+=L/n
+                add.append((x,y))
+        for x,y in add:
+            c=(int(x//C),int(y//C));seen.add(c);seen_pts.setdefault(c,[]).append((x,y))
+    return round(tot*U/1000,1)
+def wlen(t):
+    # длина из статьи, только если там одно число: «1,25 км», «каля 650 м»
+    t=(t or '').replace('\xa0',' ')
+    m=re.fullmatch(r'(?:каля |больш за |звыш )?(\d[\d ]*(?:,\d+)?)\s*(км|м)\.?',t.strip())
+    if not m: return None
+    v=float(m.group(1).replace(' ','').replace(',','.'));return round(v if m.group(2)=='км' else v/1000,2)
+def beinfo(s,o):
+    if not o or 'first' not in o: return
+    s['art']='https://be.wikipedia.org/wiki/'+up.quote(o['be'].replace(' ','_'))
+    L=wlen(o.get('len'))
+    if L: s['kw']=L
+    r=raion(o.get('raion',''))
+    if r: s['ra']=r
+    if o.get('old') and o['old'] not in ('-','—'): s['old']=o['old'][:160]
+    if o.get('years'): s['yrs']=o['years'][:4]
+for s in S.values():
+    s['km']=km(s['w'])
+    beinfo(s,BE.get(kname(s['n'])))
+# остальные именованные улицы: группа определяется автоматически, по названию и первой фразе статьи
+G=[('unk',r'(^|\s)('+'|'.join(map(re.escape,FIX.get('unknown',[])))+r')$'),
+ ('ev',r'\d|^(Победы|Свободы|Мира|Независимости|Дружбы|Освобождения|Парижской Коммуны|Объединенных наций|Газеты \w+)$|^(Октябрьск|Первомайск|Революцион|Комсомольск|Пионерск|Коммунистическ|Советск|Социалистическ|Интернациональн|Красноармейск|Гвардейск|Партизанск|Юбилейн|Краснозв|Краснодонск|Каховск|Волочаевск|Бородинск|Авроровск|Рабкоровск|Профсоюзн|Колхозн|Коллективн|Кооперативн|Народн|Передов|Прогрессивн|Новаторск|Авангардн|Товарищеск|Славн)'),
+ ('ppl',r'(ов|ев|ей|цев|ников|телей|истов|ёров|еров)$|^(Героев|Воинов|Космонавтов|Декабристов|Челюскинцев|Основателей|Натуралистов)'),
+ ('work',r'^(Авто|Машин|Трактор|Вело|Металл|Монтаж|Программ|Связ|Железнодорож|Путей|Путепровод|Паровоз|Фабрич|Промышлен|Индустри|Инженер|Инструмент|Геолог|Топограф|Полиграф|Мелиоратив|Теплич|Парник|Пожар|Почтов|Телеграф|Библиотеч|Школьн|Студенч|Университет|Вузов|Ученическ|Академическ|Навуков|Больнич|Амбулатор|Водопровод|Водозабор|Нефтян|Энергетич|Экскаватор|Радиатор|Подшипник|Силикат|Стекольн|Бетонн|Обойн|Кузнеч|Шорн|Слесарн|Извозн|Авиац|Аэродром|Аэрофлот|Пилот|Парашют|Планёр|Взлётн|Танков|Артиллер|Сапёр|Зенитн|Стрелков|Казармен|Войсков|Броневой|Земледель|Землемер|Огородниц|Тиражн|Магнитн|Колле[кт]тор|Канатн|Трубн|Литератур|Музыкальн|Физкультур|Спортивн|Стадион|Клубн|Торгов|Молочн|Мельнич|Станцион|Вокзальн|Привокзальн|Дачн|Усадебн|Поселков|Оранжерейн|Ботаническ|Лесопарков|Парков)'),
+ ('nat',r'^(Абрикос|Вишн|Яблон|Рябин|Сирен|Липов|Ольхов|Соснов|Берёз|Каштан|Жасмин|Васильк|Вереск|Ромаш|Виноград|Вербн|Грибн|Луговая|Луговой|Полев|Озёрн|Приозёрн|Речн|Родник|Ключев|Подлесн|Садов|Солнеч|Звёздн|Весен|Летн|Осен|Зимн|Снежн|Тих|Ясн|Светл|Радужн|Янтарн|Изумрудн|Агатов|Золот|Багрян|Красив|Тенист|Привабн|Приветлив|Утульн|Соловьин|Песочн|Болотн|Горн|Нагорн|Подгорн|Высок|Широк|Прям|Крайн|Встречн|Тупиков|Дальн|Короткий|Круглый|Малая|Малый|Новая|Верхн|Наклонн|Переходн|Северн|Южн|Восточн|Западн|Центральн|Кольцев|Окружн|Тракторн|Урожайн|Каменногорск|Курганн|Запрудн|Заречн)'),
+ ('place',r'.')]
+def group(core):
+    for g,r in G:
+        if re.search(r,core): return g
+TY='улица переулок проезд площадь проспект тракт бульвар тупик набережная спуск'.split()
+other=[]
+for n,o in sorted(O.items()):
+    if any(n==s['n'] for s in S.values()): continue  # кусок именной улицы, отнесённый к другому человеку
+    core=' '.join(w for w in n.split() if w.lower() not in TY and not re.match(r'^\d+-[йяе]$',w))
+    o['g']=group(core) or 'place';o['km']=km(o['w'])
+    beinfo(o,BE.get(kname(n)))
+    b=BE.get(kname(n))
+    if b and b.get('first'): o['f']=b['first'][:300]
+    other.append(o)
+# люди: связь с Минском, координаты места рождения, описания из Википедии, локальные портреты
+WM=json.load(open('wd_more.json')) if os.path.exists('wd_more.json') else {'rel':{},'places':{}}
+PL=WM['places']
+inm=lambda x:x=='Q2280' or 'Q2280' in PL.get(x,{}).get('in',[]) or 'Минск' in (PL.get(x,{}).get('n') or '')
+DX=json.load(open('desc_extra.json')) if os.path.exists('desc_extra.json') else {}
+IMGDIR=os.path.join(os.path.dirname(os.path.abspath(OUT)),'img')
+for q,p in people.items():
+    r=WM['rel'].get(q,{})
+    mk=[k for k,pp in (('b','P19'),('d','P20'),('r','P551'),('u','P119')) if any(inm(x) for x in r.get(pp,[]))]
+    if mk: p['mk']=mk
+    b=next(iter(r.get('P19',[])),None)
+    if b and PL.get(b,{}).get('ll'): p['ll']=PL[b]['ll']
+    if not p['d'] and q in DX:
+        t=DX[q][1].split('\n')[0]
+        while re.search(r'\([^()]*\)',t): t=re.sub(r'\s*\([^()]*\)','',t)  # даты и варианты имени в скобках
+        m=re.search(r'\s[—–]\s(.+?)(?:\.\s+[А-ЯЁ]|\.?$)',t)
+        if m and len(m.group(1))>8:
+            d=m.group(1).strip();p['d']=d if len(d)<=200 else d[:200].rsplit(' ',1)[0].rstrip(',;')+'…';p['ds']=1
+    if p.get('i') and os.path.exists(os.path.join(IMGDIR,q+'.jpg')): p['im']=1
+# сведения для текстов страницы
+meta={'osm':json.load(open('ways.json'))['osm3s']['timestamp_osm_base'][:10],
+ 'osm2':json.load(open('ways_extra.json'))['osm3s']['timestamp_osm_base'][:10] if os.path.exists('ways_extra.json') else None,
+ 'drop':[[n,FIX.get('drop_why',{}).get(n,'')] for n,q in FIX['drop']],
+ 'yfix':sum(1 for v in FIX['years'].values() if 'yn' not in v),'yapx':sum(1 for v in FIX['years'].values() if 'yn' in v),
+ 'unknown':FIX.get('unknown',[]),'district':FIX.get('minsk_district',[]),'missing':FIX.get('missing_osm',[]),'total':1336}
 streets=sorted(S.values(),key=lambda s:s['n'])
-json.dump({'bnd':bnd,'bg':bg,'streets':streets,'people':people},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'bnd':bnd,'bg':bg,'streets':streets,'people':people,'other':other,'meta':meta},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
+print('other streets',len(other),collections.Counter(o['g'] for o in other))
 print(len(bg),len(streets),len(people))
 print(collections.Counter(p['c'] for p in people.values()))
 print(collections.Counter(p['g'] for p in people.values()))
