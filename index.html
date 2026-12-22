@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кто на табличках Минска</title>
-<meta name="claude:search" content="Интерактивная карта Минска, где подсвечены улицы, названные в честь людей, с цветом по роду деятельности: литература, война, революция, наука, искусство, политика. Карта оформлена как напечатанная на бумаге схема линий, легенда — значки линий, счётчик — механическое табло. Нажмите на улицу, чтобы увидеть, кто этот человек, годы жизни и ссылку на статью. Есть викторина из 10 вопросов с вариантами ответа. Ниже статистика: сколько женщин, из каких веков эти люди, у кого больше всего улиц. Образовательный проект о топонимике и истории названий улиц.">
+<meta name="claude:search" content="Интерактивная карта Минска с улицами, названными в честь людей: цвет линии — род деятельности, на карте кружки с портретами. Можно найти свою улицу и поделиться ссылкой, пройти тематические прогулки, проиграть ползунок по годам рождения и викторину из 10 вопросов. Ниже статистика: категории, века, откуда люди родом, доля женщин. Оформлено как напечатанная схема линий транспорта; образовательный проект о топонимике.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -560,7 +560,9 @@ function list(){
 }
 // ---------- ссылка на улицу: #улица_Сурганова ----------
 const slug=i=>S[i].n.replace(/ /g,'_');
-const urlOf=i=>location.origin+location.pathname+location.search+'#'+encodeURIComponent(slug(i));
+// в песочнице (например, артефакт claude.ai) адрес фрейма никому не откроется — делимся ссылкой на сайт
+const SITE='https://tamarakorotysh.github.io/Minsk_street/',own=/github\.io$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const urlOf=i=>(own?location.origin+location.pathname+location.search:SITE)+'#'+encodeURIComponent(slug(i));
 function setHash(i){try{history.replaceState(null,'',i==null?location.pathname+location.search:'#'+encodeURIComponent(slug(i)))}catch(e){}}
 function fromHash(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
   if(!h)return -1;const n=norm(h.replace(/_/g,' '));return S.findIndex(s=>norm(s.n)===n)}
@@ -569,7 +571,7 @@ addEventListener('hashchange',()=>{if(S)hashGo()});
 function pick(i,fly){
   sel=i;const s=S[i],p=P[s.p];$('ftip').style.display='none';
   const all=S.filter(x=>x.p===s.p).map(x=>x.n);
-  const per=q=>{const p=P[q];return (p.i?'<img class="ph" style="--c:var(--'+p.c+')" src="'+esc(thumb(p.i,240))+'" alt="Портрет: '+esc(p.ru)+'">':'<div class="ini" style="--c:var(--'+p.c+')" aria-hidden="true">'+ini(p)+'</div>')+'<h3>'+esc(p.ru)+'</h3><div class="yrs">'+life(p)+'</div>'+(p.d?'<p>'+esc(cap(p.d))+'</p>':'')+(p.o&&p.o.length?'<p style="color:var(--mute);margin:0">'+esc(p.o.join(', '))+'</p>':'')+'<p style="margin:6px 0 0"><a href="'+esc(p.w)+'">'+(p.wl?'Статья об улице':'Статья о человеке')+'</a></p>'+(p.i?'<p class="cr">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'<p class="cr">Портрета в Wikidata нет.</p>')};
+  const per=q=>{const p=P[q];return (p.i?'<img class="ph" data-k="'+esc(q)+'" style="--c:var(--'+p.c+')" src="'+esc(thumb(p.i,240))+'" alt="Портрет: '+esc(p.ru)+'">':'<div class="ini" style="--c:var(--'+p.c+')" aria-hidden="true">'+ini(p)+'</div>')+'<h3>'+esc(p.ru)+'</h3><div class="yrs">'+life(p)+'</div>'+(p.d?'<p>'+esc(cap(p.d))+'</p>':'')+(p.o&&p.o.length?'<p style="color:var(--mute);margin:0">'+esc(p.o.join(', '))+'</p>':'')+'<p style="margin:6px 0 0"><a href="'+esc(p.w)+'">'+(p.wl?'Статья об улице':'Статья о человеке')+'</a></p>'+(p.i?'<p class="cr" data-k="'+esc(q)+'">Портрет: <a href="'+esc(fileUrl(p.i))+'">Wikimedia Commons</a> (автор и лицензия — на странице файла)</p>':'<p class="cr">Портрета в Wikidata нет.</p>')};
   const V=[['Сомнительно','var(--war)'],['Один источник','var(--art)'],['Подтверждено двумя источниками','var(--sci)']][s.v??1];
   $('card').innerHTML='<span class="tag'+(p.c=='art'?' lt':'')+'" style="--c:var(--'+p.c+')">'+CATS[p.c]+'</span> <span class="tag'+((s.v??1)==1?' lt':'')+'" style="--c:'+V[1]+'">'+V[0]+'</span>'+per(s.p)+(s.p2?per(s.p2):'')+
    '<ul>'+all.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(s.dn?'<p style="color:var(--war);font-size:14px">'+esc(s.dn)+'</p>':'')+
@@ -577,10 +579,11 @@ function pick(i,fly){
   if(fly){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const x of S.filter(x=>x.p===s.p))for(const w of x.w)for(let k=0;k<w.length;k+=2){x0=Math.min(x0,w[k]);x1=Math.max(x1,w[k]);y0=Math.min(y0,w[k+1]);y1=Math.max(y1,w[k+1])}
     const r=svg.getBoundingClientRect(),asp=r.height/r.width;let w=Math.max(x1-x0,y1-y0)+500;flyTo([(x0+x1)/2-w/2,(y0+y1)/2-w*asp/2,w,w*asp]);
     if(window.innerWidth<860)svg.scrollIntoView({block:'center'});}
+  $('card').querySelectorAll('img.ph').forEach(im=>im.onerror=()=>{const k=im.dataset.k,q=P[k];im.outerHTML='<div class="ini" style="--c:var(--'+q.c+')" aria-hidden="true">'+ini(q)+'</div>';const c=$('card').querySelector('.cr[data-k="'+CSS.escape(k)+'"]');if(c)c.innerHTML='Портрет не загрузился: <a href="'+esc(fileUrl(q.i))+'">открыть на Wikimedia Commons</a>'});
   setHash(i);here();refresh();
 }
 $('card').addEventListener('click',async e=>{if(e.target.id!='share'||sel==null)return;const u=urlOf(sel),t=$('share-t'),p=P[S[sel].p];
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:cap(S[sel].n),text:cap(S[sel].n)+' — в честь: '+p.ru,url:u})}catch(e){}return}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:cap(S[sel].n),text:cap(S[sel].n)+' — в честь: '+p.ru,url:u});return}catch(e){if(e.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(u);t.textContent='Ссылка скопирована'}catch(e){t.innerHTML='Ссылка: <a href="'+esc(u)+'">'+esc(cap(S[sel].n))+'</a>'}});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;
