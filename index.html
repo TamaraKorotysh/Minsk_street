@@ -112,7 +112,7 @@ header a.go{display:inline-block;margin-top:16px;color:var(--ink);font-weight:60
 .face.fresh{box-shadow:0 0 0 3px var(--acc),0 2px 6px #0006}
 main .map{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media(max-width:860px){main .map{grid-template-columns:minmax(0,1fr)}}
-.stage{color-scheme:light;position:relative;background:var(--table);border-radius:14px;padding:clamp(10px,1.8vw,20px);touch-action:none}
+.stage{color-scheme:light;position:relative;background:var(--table);border-radius:14px;padding:clamp(10px,1.8vw,20px);touch-action:pan-y}
 .stage::after{content:"";position:absolute;inset:clamp(10px,1.8vw,20px);pointer-events:none;border-radius:3px;box-shadow:inset 0 0 90px rgba(70,52,25,.16)}
 svg#m{display:block;width:100%;height:min(72vh,680px);height:min(72svh,680px);cursor:grab;border-radius:3px;box-shadow:0 1px 2px #000c,0 14px 26px -10px #000c;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .19 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(130% 130% at 0 0,#F8F5EE,#F2EEE5 45%,#E7E1D5)}
@@ -169,6 +169,8 @@ svg#m.all .st{stroke:#1B1C1E!important;opacity:1}svg#m:not(.all) #ohits{display:
 #card .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0}
 #card .share button{min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600;font-size:15px}
 #card .share span{font-size:14px;color:var(--mute)}
+.twof{position:absolute;inset:clamp(10px,1.8vw,20px);display:grid;place-items:center;pointer-events:none;z-index:3;opacity:0;transition:opacity .25s}.twof.on{opacity:1}
+.twof span{font-size:15px;font-weight:600;color:#1B1C1E;background:#F2EEE5eb;padding:8px 14px;border-radius:999px;border:2px solid #1B1C1E}
 .hint{position:absolute;max-width:calc(100% - 90px);left:calc(clamp(10px,1.8vw,20px) + 10px);bottom:calc(clamp(10px,1.8vw,20px) + 8px);font-size:13px;color:#4A4740;background:#F2EEE5eb;padding:2px 8px;border-radius:4px;z-index:2}
 
 /* легенда как значки линий */
@@ -279,6 +281,7 @@ footer a{color:inherit}
 <svg id="m" role="img" aria-label="Карта улиц Минска"><g id="vp"><path id="bnd"/><path id="bg"/><g id="oth"></g><g id="sts"></g><g id="here"><path class="cas"/><path class="hl"/><circle class="ring"/><circle class="dot"/><rect class="plate"/><text></text></g><g id="ohits"></g><g id="hits"></g></g></svg>
 <div class="zoom"><button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zr" aria-label="Весь город">⟲</button></div>
 <div class="faces" id="faces"></div><div class="ftip" id="ftip" role="tooltip"></div>
+<div class="twof" id="twof" aria-hidden="true"><span>Двигайте карту двумя пальцами</span></div>
 <div class="hint" id="hint">Колёсико или щипок — масштаб, перетаскивание — сдвиг</div>
 </div>
 <div class="time" id="time">
@@ -438,7 +441,7 @@ function sugRender(){const q=norm($('mine').value.trim()),u=$('sug');
 function sugGo(i){$('sug').hidden=true;$('mine').setAttribute('aria-expanded','false');$('mine').value=S[i].n;if(W){W=null;$('walk').classList.remove('on');document.querySelectorAll('#walks button').forEach(b=>b.setAttribute('aria-pressed','false'))}
   tStop();if(T!=null)setT(YRS.length);if(only)setOnly(null);
   svg.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>pick(i,true),350)}
-if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Два пальца — масштаб, один — сдвиг';
+if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Один палец — листать страницу, два — двигать карту';
 $('mine').addEventListener('input',sugRender);
 $('mine').addEventListener('focus',sugRender);
 $('mine').addEventListener('keydown',e=>{const u=$('sug');if(u.hidden||!SG.length){return}
@@ -578,13 +581,22 @@ const stage=svg.parentElement;  // жесты ловим на всей сцен�
 stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
 const pts=new Map();let moved=0;
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0});
+// палец: один листает страницу (touch-action:pan-y), два двигают и масштабируют карту (touch-события ниже)
+let nudgeT=0;const nudge=()=>{$('twof').classList.add('on');clearTimeout(nudgeT);nudgeT=setTimeout(()=>$('twof').classList.remove('on'),1300)};
 stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),r=svg.getBoundingClientRect();
+  if(e.pointerType=='touch'){moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size==1&&moved>12&&moved<99)nudge();return}
   if(pts.size==1){const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){svg.classList.add('drag');svg.setPointerCapture(e.pointerId)}
     const s=Math.max(vb[2]/r.width,vb[3]/r.height);vb[0]-=dx*s;vb[1]-=dy*s;setVB()}
   else if(pts.size==2){const o=[...pts.values()].find((q,i)=>q!==p),d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);moved=99;if(d1>0)zoomAt(d0/d1,(e.clientX+o.x)/2,(e.clientY+o.y)/2)}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 const up=e=>{pts.delete(e.pointerId);svg.classList.remove('drag')};
 stage.addEventListener('pointerup',e=>{if(!pts.has(e.pointerId))return;const t=e.target;if(moved<5){if(t.classList.contains('ohit'))pickO(+t.dataset.o);else if(t.classList.contains('hit'))pick(+t.dataset.i,false);else if(sel!=null&&t.closest('svg'))unpick()}up(e)});
+let tp=null;const two=e=>{const[a,b]=e.touches;return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}};
+stage.addEventListener('touchstart',e=>{if(e.touches.length>=2){tp=two(e);moved=99;clearTimeout(nudgeT);$('twof').classList.remove('on')}},{passive:true});
+stage.addEventListener('touchmove',e=>{if(e.touches.length<2)return;if(e.cancelable)e.preventDefault();const c=two(e);
+  if(tp){const r=svg.getBoundingClientRect(),k=Math.max(vb[2]/r.width,vb[3]/r.height);vb[0]-=(c.x-tp.x)*k;vb[1]-=(c.y-tp.y)*k;if(tp.d>0&&c.d>0)zoomAt(tp.d/c.d,c.x,c.y);else setVB()}
+  tp=c;moved=99},{passive:false});
+const tEnd=e=>{if(e.touches.length<2)tp=null};stage.addEventListener('touchend',tEnd);stage.addEventListener('touchcancel',tEnd);
 let flyRaf=0;
 function flyTo(t){cancelAnimationFrame(flyRaf);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){vb=t;setVB();return}
@@ -596,7 +608,7 @@ function flyTo(t){cancelAnimationFrame(flyRaf);
     vb=[cx-k*r.width/2,cy-k*r.height/2,k*r.width,k*r.height];setVB();if(u<1)flyRaf=requestAnimationFrame(st)};
   flyRaf=requestAnimationFrame(st)}
 function unpick(){sel=null;document.querySelectorAll('#oth .osel').forEach(x=>x.classList.remove('osel'));if(fromHash()>=0)setHash(null);$('card').innerHTML='<p style="margin:0;color:var(--mute)">Выберите улицу на карте или в списке ниже.</p>';here();refresh()}
-stage.addEventListener('pointercancel',up);
+stage.addEventListener('pointercancel',e=>{if(e.pointerType=='touch'&&pts.size==1&&moved<99)nudge();up(e)});
 const cen=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 $('zin').onclick=()=>zoomAt(1/1.5,...cen());$('zout').onclick=()=>zoomAt(1.5,...cen());$('zr').onclick=()=>flyTo(home.slice());
 
