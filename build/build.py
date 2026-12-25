@@ -179,6 +179,35 @@ def km(ws):
         for x,y in add:
             c=(int(x//C),int(y//C));seen.add(c);seen_pts.setdefault(c,[]).append((x,y))
     return round(tot*U/1000,1)
+# район по карте: по границам районов Минска из OSM (raion.json, fetch_raion.py); точки через каждые ~40 м вдоль линий улицы
+RB=25;DIS=[]
+for e in (json.load(open('raion.json'))['elements'] if os.path.exists('raion.json') else []):
+    idx=collections.defaultdict(list)
+    for m in e['members']:
+        if m['type']=='way' and m.get('role') in ('outer','inner') and m.get('geometry'):
+            g=[((p['lon']-lon0)*kx/4,(latmax-p['lat'])*ky/4) for p in m['geometry']]
+            for (x1,y1),(x2,y2) in zip(g,g[1:]):
+                for b in range(int(min(y1,y2)//RB),int(max(y1,y2)//RB)+1): idx[b].append((x1,y1,x2,y2))
+    DIS.append((e['tags']['name:ru'].replace(' район',''),idx))
+def rwhere(x,y):
+    for n,idx in DIS:
+        c=False
+        for x1,y1,x2,y2 in idx.get(int(y//RB),()):
+            if (y1>y)!=(y2>y) and x<x1+(y-y1)*(x2-x1)/(y2-y1): c=not c
+        if c: return n
+def rmap(ws):
+    # районы, где лежит не меньше 15% длины улицы (или 5%, но не меньше 300 м); первым — где её больше всего
+    L=collections.Counter()
+    for w in ws:
+        for i in range(2,len(w),2):
+            x0,y0,x1,y1=w[i-2],w[i-1],w[i],w[i+1];l=math.hypot(x1-x0,y1-y0);n=max(1,int(l/10))
+            for k in range(n):
+                t=(k+.5)/n;r=rwhere(x0+(x1-x0)*t,y0+(y1-y0)*t)
+                if r: L[r]+=l/n
+    tot=sum(L.values())
+    if not tot:
+        r=rwhere(ws[0][0],ws[0][1]);return r
+    return ', '.join(k for k,v in L.most_common() if v/tot>=.15 or (v/tot>=.05 and v*4>=300)) or None
 def wlen(t):
     # длина из статьи, только если там одно число: «1,25 км», «каля 650 м»
     t=(t or '').replace('\xa0',' ')
@@ -197,6 +226,8 @@ def beinfo(s,o):
 for s in S.values():
     s['km']=km(s['w'])
     beinfo(s,BE.get(kname(s['n'])))
+    r=rmap(s['w'])
+    if r: s['ra']=r  # район по карте вместо района из статьи: у всех улиц, по нынешним границам
 # остальные именованные улицы: группа определяется автоматически, по названию и первой фразе статьи
 G=[('unk',r'(^|\s)('+'|'.join(map(re.escape,FIX.get('unknown',[])))+r')$'),
  ('ev',r'\d|^(Победы|Свободы|Мира|Независимости|Дружбы|Освобождения|Парижской Коммуны|Объединенных наций|Газеты \w+)$|^(Октябрьск|Первомайск|Революцион|Комсомольск|Пионерск|Коммунистическ|Советск|Социалистическ|Интернациональн|Красноармейск|Гвардейск|Партизанск|Юбилейн|Краснозв|Краснодонск|Каховск|Волочаевск|Бородинск|Авроровск|Рабкоровск|Профсоюзн|Колхозн|Коллективн|Кооперативн|Народн|Передов|Прогрессивн|Новаторск|Авангардн|Товарищеск|Славн)'),
@@ -214,6 +245,8 @@ for n,o in sorted(O.items()):
     core=' '.join(w for w in n.split() if w.lower() not in TY and not re.match(r'^\d+-[йяе]$',w))
     o['g']=group(core) or 'place';o['km']=km(o['w'])
     beinfo(o,BE.get(kname(n)))
+    r=rmap(o['w'])
+    if r: o['ra']=r
     b=BE.get(kname(n))
     if b and b.get('first'): o['f']=b['first'][:300]
     other.append(o)
@@ -251,7 +284,7 @@ meta={'osm':json.load(open('ways.json'))['osm3s']['timestamp_osm_base'][:10],
  'osm2':json.load(open('ways_extra.json'))['osm3s']['timestamp_osm_base'][:10] if os.path.exists('ways_extra.json') else None,
  'drop':[[n,FIX.get('drop_why',{}).get(n,'')] for n,q in FIX['drop']],
  'yfix':sum(1 for v in FIX['years'].values() if 'yn' not in v),'yapx':sum(1 for v in FIX['years'].values() if 'yn' in v),
- 'unknown':FIX.get('unknown',[]),'district':FIX.get('minsk_district',[]),'missing':FIX.get('missing_osm',[]),'total':1336}
+ 'unknown':FIX.get('unknown',[]),'district':FIX.get('minsk_district',[]),'missing':FIX.get('missing_osm',[]),'total':1336,'raion':json.load(open('raion.json'))['osm3s']['timestamp_osm_base'][:10] if os.path.exists('raion.json') else None}
 streets=sorted(S.values(),key=lambda s:s['n'])
 json.dump({'bnd':bnd,'bg':bg,'streets':streets,'people':people,'other':other,'meta':meta},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print('other streets',len(other),collections.Counter(o['g'] for o in other))

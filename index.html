@@ -369,8 +369,8 @@ footer a{color:inherit}
 <footer class="band"><div class="wrap">
 <p><b>Источники</b></p>
 <ul>
-<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), выгрузка через Overpass API <span id="osmd">18 декабря 2026</span>: геометрия улиц, граница Минска (отношение 59195), теги name:etymology:wikidata; <span id="osmd2">дополнительная выгрузка 22 декабря 2026</span> для улиц, которых не было в первой. Остальные улицы города — из той же выгрузки; их группы (города, природа, профессии, события) расставлены автоматически по названию.</li>
-<li>Белорусская Википедия: статьи об улицах — район, прежние названия, годы в истории названия и первая фраза для улиц не в честь людей.</li>
+<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), выгрузка через Overpass API <span id="osmd">18 декабря 2026</span>: геометрия улиц, граница Минска (отношение 59195), теги name:etymology:wikidata; <span id="osmd2">дополнительная выгрузка 22 декабря 2026</span> для улиц, которых не было в первой; <span id="osmd3">границы девяти районов Минска (25 декабря 2026)</span> — район каждой улицы определён по её линии на карте. Остальные улицы города — из той же выгрузки; их группы (города, природа, профессии, события) расставлены автоматически по названию.</li>
+<li>Белорусская Википедия: статьи об улицах — длина, прежние названия, годы в истории названия и первая фраза для улиц не в честь людей.</li>
 <li><a href="https://www.wikidata.org">Wikidata</a> (CC0): имена, даты жизни, пол, профессии, описания; свойство «назван в честь» (P138) у объектов-улиц; места рождения, смерти, жительства и захоронения (P19, P20, P551, P119) и координаты этих мест (P625) — для связи с Минском и схемы расстояний.</li>
 <li>Википедия (русская или белорусская): первая фраза статьи — описание для людей, у которых нет описания в Wikidata; такие описания отмечены в карточке.</li>
 <li>Белорусская Википедия (CC BY-SA): <a href="https://be.wikipedia.org/wiki/%D0%A1%D0%BF%D1%96%D1%81_%D0%B2%D1%83%D0%BB%D1%96%D1%86_%D0%9C%D1%96%D0%BD%D1%81%D0%BA%D0%B0">«Спіс вуліц Мінска»</a> и статьи об отдельных улицах (поле «назва ў гонар»).</li>
@@ -645,7 +645,11 @@ const MK={b:['Родился','Родилась'],d:['Умер','Умерла'],
 const minsk=p=>p.mk&&p.mk.length&&p.g!='?'?'<p class="mk">'+p.mk.map(k=>'<span>'+MK[k][p.g=='f'?1:0]+' в Минске</span>').join('')+'<small>по Wikidata</small></p>':'';
 function smeta(s){const a=[];if(s.ra)a.push('<span>'+(s.ra.includes(',')?'Районы: '+esc(s.ra):esc(s.ra)+' район')+'</span>');const f=x=>String(x).replace('.',',');if(s.kw)a.push('<span>Длина: '+f(s.kw)+' км</span>');else if(s.km)a.push('<span>Около '+f(s.km)+' км по линиям на карте</span>');
   if(s.old)a.push('<span>Прежние названия: <span lang="be">'+esc(s.old)+'</span> (как в статье, по-белорусски)</span>');if(s.yrs&&s.yrs.length)a.push('<span>Годы в истории названия: '+s.yrs.join(', ')+'</span>');
-  return a.length?'<p class="sm">'+a.join('')+(s.ra||s.old||s.yrs||s.kw?'<small>Район, прежние названия и годы — по <a href="'+esc(s.art||'')+'">статье об улице</a> в белорусской Википедии'+(s.kw?'':'; длина — по линиям OSM, без второй проезжей части')+'.</small>':'')+'</p>':''}
+  const wb=[s.kw&&'длина',s.old&&'прежние названия',s.yrs&&'годы'].filter(Boolean),n=[];
+  if(s.ra)n.push((s.ra.includes(',')?'районы':'район')+' — по границам районов в OpenStreetMap и линии улицы на карте');
+  if(wb.length)n.push(wb.join(', ').replace(/, ([^,]+)$/,' и $1')+' — по <a href="'+esc(s.art||'')+'">статье об улице</a> в белорусской Википедии');
+  if(!s.kw&&s.km)n.push('длина — по линиям OSM, без второй проезжей части');
+  return a.length?'<p class="sm">'+a.join('')+(n.length?'<small>'+cap(n.join('; '))+'.</small>':'')+'</p>':''}
 // ---------- все улицы города ----------
 function allMode(v){$('allx').setAttribute('aria-pressed',v);svg.classList.toggle('all',v);document.querySelector('.stage').classList.toggle('all',v);$('allg').classList.toggle('on',v);
   if(v&&!$('allg').innerHTML){const c={};O.forEach(o=>c[o.g]=(c[o.g]||0)+1);
@@ -735,7 +739,7 @@ function vtext(){const m=M,h=[];if(!m.drop)return;
   if(m.unknown.length)h.push('Пока не определено, в честь кого названы улицы '+list_(m.unknown)+'.'+(m.district.length?' Улиц '+list_(m.district)+' на карте нет: они в Новой Боровой, а это Минский район.':''));
   if(m.missing.length)h.push('Ещё '+m.missing.length+' '+nn(m.missing.length,'улицы','улиц','улиц')+' в честь людей есть в списке белорусской Википедии, но их нет в OpenStreetMap, поэтому нарисовать их не из чего: '+list_(m.missing)+'.');
   $('vtext').innerHTML=h.map(t=>'<p class="lead">'+esc(t)+'</p>').join('');
-  if(m.osm)$('osmd').textContent=dt(m.osm);if(m.osm2)$('osmd2').textContent='дополнительная выгрузка '+dt(m.osm2);
+  if(m.osm)$('osmd').textContent=dt(m.osm);if(m.osm2)$('osmd2').textContent='дополнительная выгрузка '+dt(m.osm2);if(m.raion)$('osmd3').textContent='границы девяти районов Минска ('+dt(m.raion)+')';
   // вся карта
   const c={};O.forEach(o=>c[o.g]=(c[o.g]||0)+1);const tot=S.length+O.length;
   $('h-all').textContent='Из '+tot+' улиц на карте '+S.length+' — в честь людей ('+Math.round(S.length/tot*100)+'%)';
