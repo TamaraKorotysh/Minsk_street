@@ -93,6 +93,8 @@ for n,q in FIX['drop']:
 import urllib.parse as up
 LS=json.load(open('link_status.json')); VL=json.load(open('verify_links.json'))
 PH=json.load(open('person_hits.json')) if os.path.exists('person_hits.json') else {}
+SL=json.load(open('sitelinks.json')) if os.path.exists('sitelinks.json') else {}
+SITE={'ru':'ruwiki','be':'bewiki','be-tarask':'be_x_oldwiki'};LNAME={'ru':'русская','be':'белорусская','be-tarask':'белорусская (тарашкевица)'}
 def surn(p):
     n=p.get('ru') or ''
     n=n.split(',')[0] if ',' in n else n.split(' ')[-1]
@@ -121,8 +123,12 @@ for s in S.values():
         src.append(['Статья об улице, белорусская Википедия','https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))]); n+=1
     hits=PH.get(s['p'],[])
     sn=re.sub(r'[ёе]','е',surn(P[s['p']]) if s['p'] in P else '')
-    if any(('минск' in h[1].lower() or 'мінск' in h[1].lower()) for h in hits):
-        src.append(['Статья о человеке упоминает улицу в Минске',None]); n+=1
+    mh=[h for h in hits if 'минск' in h[1].lower() or 'мінск' in h[1].lower()]
+    if mh:  # ссылка на ту статью о человеке, где найдено упоминание (sitelinks.json — из Wikidata)
+        lang,site=next(((h[0],SITE[h[0]]) for h in mh if SL.get(s['p'],{}).get(SITE[h[0]])),(None,None))
+        if lang: src.append(['Статья о человеке, '+LNAME[lang]+' Википедия, упоминает улицу в Минске','https://'+lang+'.wikipedia.org/wiki/'+up.quote(SL[s['p']][site].replace(' ','_'))])
+        else: src.append(['Статья о человеке упоминает улицу в Минске',None])
+        n+=1
     if s.get('a')==2 and art: src[0][1]='https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))
     s['v']=2 if n>=2 else 1
     if s['n'] in FIX.get('src',{}): src=[list(x) for x in FIX['src'][s['n']]]; s['v']=2 if len(src)>=2 else 1
@@ -239,6 +245,11 @@ def group(core):
     for g,r in G:
         if re.search(r,core): return g
 TY='улица переулок проезд площадь проспект тракт бульвар тупик набережная спуск'.split()
+# в OSM МКАД разбит на участки «МКАД, N-й километр» — это одна дорога, а не 56 улиц
+mk=[n for n in O if re.match(r'^МКАД,',n)]
+if mk:
+    w=[x for n in mk for x in O.pop(n)['w']]
+    O['МКАД']={'n':'МКАД','nb':'МКАД','w':O.get('МКАД',{}).get('w',[])+w}
 other=[]
 for n,o in sorted(O.items()):
     if any(n==s['n'] for s in S.values()): continue  # кусок именной улицы, отнесённый к другому человеку

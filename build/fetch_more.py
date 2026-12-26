@@ -58,11 +58,15 @@ if 'streets' in steps:
             p=pg.get(m[t])
             if p and 'revisions' in p: got[t]=p['revisions'][0]['slots']['main']['*']
         print('streets',min(i+50,len(titles)),'/',len(titles),file=sys.stderr)
-    out=[]
+    # статья могла пропасть из Википедии (удалена, переименована) — тогда оставляем то, что уже было скачано
+    OLD={o['be']:o for o in json.load(open('be_all.json'))} if os.path.exists('be_all.json') else {}
+    out=[];kept=0
     for t,ru,typ in rows:
         w=got.get(t)
         o={'be':t,'ru':ru,'type':typ}
-        if w:
+        if not w and 'first' in OLD.get(t,{}):
+            o={**OLD[t],'be':t,'ru':ru,'type':typ};kept+=1
+        elif w:
             body=w[w.find("'''"):] if "'''" in w else w
             first=plain(re.split(r'\n\s*\n|\n==',body,1)[0])
             o.update({'raion':plain(field(w,'раён')),'old':plain(field(w,'ранейшыя назвы')),'len':plain(field(w,'працягласць')),'first':first[:600],
@@ -70,6 +74,7 @@ if 'streets' in steps:
         out.append(o)
     json.dump(out,open('be_all.json','w'),ensure_ascii=False,indent=0)
     print('be_all.json:',len(out),'rows,',sum(1 for o in out if 'first' in o),'with article')
+    if kept: print('  kept from the previous be_all.json (article not found now):',kept)
 
 def ents(ids,props,langs='ru|be'):
     R={}
@@ -83,7 +88,7 @@ lab=lambda e:(e.get('labels',{}).get('ru') or e.get('labels',{}).get('be') or {}
 if 'people' in steps:
     qs=sorted(q for q in P if q.startswith('Q'))
     E=ents(qs,'claims')
-    rel={q:{p:[v['id'] for v in val(e,p) if isinstance(v,dict) and 'id' in v] for p in ('P19','P20','P119','P551')} for q,e in E.items()}
+    rel={q:{p:[v['id'] for v in val(e,p) if isinstance(v,dict) and 'id' in v] for p in ('P19','P20','P119','P551')} for q,e in E.items() if 'missing' not in e}
     pl=sorted({x for r in rel.values() for v in r.values() for x in v})
     PL=ents(pl,'labels|claims')
     cs=sorted({c['id'] for e in PL.values() for c in val(e,'P17')[:1]})
@@ -93,13 +98,17 @@ if 'people' in steps:
         co=next(iter(val(e,'P625')),None);c=next(iter(val(e,'P17')),None)
         places[k]={'n':lab(e),'ll':[round(co['latitude'],4),round(co['longitude'],4)] if co else None,'c':lab(C.get(c['id'],{})) if c else None,
                    'in':[v['id'] for v in val(e,'P131')][:3]}
+    if os.path.exists('wd_more.json'):  # человек или место, которых сейчас не отдала Wikidata, остаются с прежними данными
+        W=json.load(open('wd_more.json'))
+        for q,r in W['rel'].items(): rel.setdefault(q,r)
+        for k,v in W['places'].items(): places.setdefault(k,v)
     json.dump({'rel':rel,'places':places},open('wd_more.json','w'),ensure_ascii=False,indent=0)
     print('wd_more.json:',len(rel),'people,',len(places),'places')
 
 if 'desc' in steps:
     need=[q for q,p in P.items() if not p.get('d') and q.startswith('Q')]
     E=ents(need,'sitelinks') if need else {}
-    out={}
+    out=json.load(open('desc_extra.json')) if os.path.exists('desc_extra.json') else {}  # прежние описания не теряем
     for q in need:
         sl=E.get(q,{}).get('sitelinks',{})
         for lang in ('ru','be'):
@@ -109,7 +118,7 @@ if 'desc' in steps:
             x=next(iter(r['query']['pages'].values())).get('extract','')
             if x: out[q]=[lang,x.strip(),f'https://{lang}.wikipedia.org/wiki/'+up.quote(t.replace(' ','_'))];break
     json.dump(out,open('desc_extra.json','w'),ensure_ascii=False,indent=0)
-    print('desc_extra.json:',len(out),'of',len(need))
+    print('desc_extra.json:',len(out),'entries; asked now for',len(need))
 
 if 'img' in steps:
     I=json.load(open('img.json'));os.makedirs('../../img',exist_ok=True);n=0
