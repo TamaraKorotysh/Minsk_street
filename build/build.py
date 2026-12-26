@@ -93,6 +93,7 @@ for n,q in FIX['drop']:
 import urllib.parse as up
 LS=json.load(open('link_status.json')); VL=json.load(open('verify_links.json'))
 PH=json.load(open('person_hits.json')) if os.path.exists('person_hits.json') else {}
+SRC2=json.load(open('src2.json')) if os.path.exists('src2.json') else {}
 SL=json.load(open('sitelinks.json')) if os.path.exists('sitelinks.json') else {}
 SITE={'ru':'ruwiki','be':'bewiki','be-tarask':'be_x_oldwiki'};LNAME={'ru':'русская','be':'белорусская','be-tarask':'белорусская (тарашкевица)'}
 def surn(p):
@@ -130,8 +131,13 @@ for s in S.values():
         else: src.append(['Статья о человеке упоминает улицу в Минске',None])
         n+=1
     if s.get('a')==2 and art: src[0][1]='https://be.wikipedia.org/wiki/'+up.quote(art.replace(' ','_'))
+    for x in SRC2.get(s['n'],[]):  # второе подтверждение, найденное вручную (src2.json): цитата проверена по ссылке
+        if x[1] not in [y[1] for y in src]: src.append(list(x)); n+=1
     s['v']=2 if n>=2 else 1
-    if s['n'] in FIX.get('src',{}): src=[list(x) for x in FIX['src'][s['n']]]; s['v']=2 if len(src)>=2 else 1
+    if s['n'] in FIX.get('src',{}):
+        src=[list(x) for x in FIX['src'][s['n']]]
+        src+=[list(x) for x in SRC2.get(s['n'],[]) if x[1] not in [y[1] for y in src]]
+        s['v']=2 if len(src)>=2 else 1
     if s['n'] in FIX['doubt']: s['v']=0; s['dn']=FIX['doubt'][s['n']]
     s['src']=src
     if s['n'] in EXTRA['p2']: s['p2']=EXTRA['p2'][s['n']]
