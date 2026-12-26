@@ -391,7 +391,7 @@ const yr=n=>n==null?'?':(n<0?-n+' до н. э.':n);
 const roman=c=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][c]||c;
 let D,P,S,O=[],M={},on=new Set(ORDER),sel=null;
 // группы остальных улиц: расставлены автоматически по названию — это наша разметка, а не факт из источника
-const GR={place:['Города, местности, направления','#6F8FAF'],nat:['Описательные: природа, вид, расположение','#7FA06A'],work:['Занятия, производства, учреждения','#C49A4A'],ev:['События, даты, идеи','#C0605A'],ppl:['Группы людей и профессии','#9A6E9E'],unk:['В честь людей, пока не определены','#E0884A']};
+const GR={place:['Города, местности, направления','#6F8FAF'],nat:['Описательные: природа, вид, расположение','#7FA06A'],work:['Занятия, производства, учреждения','#C49A4A'],ev:['События, даты, идеи','#C0605A'],ppl:['Группы людей и профессии','#9A6E9E'],unk:['Похоже на имя, но человек не найден','#E0884A']};
 const GORD=['place','nat','work','ev','ppl','unk'];
 const thumb=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replace(/ /g,'_'))+'?width='+w;
 // портрет: уменьшенная копия рядом со страницей (img/<ключ>.jpg), иначе — прямо с Commons
@@ -653,12 +653,12 @@ function smeta(s){const a=[];if(s.ra)a.push('<span>'+(s.ra.includes(',')?'Рай
 // ---------- все улицы города ----------
 function allMode(v){$('allx').setAttribute('aria-pressed',v);svg.classList.toggle('all',v);document.querySelector('.stage').classList.toggle('all',v);$('allg').classList.toggle('on',v);
   if(v&&!$('allg').innerHTML){const c={};O.forEach(o=>c[o.g]=(c[o.g]||0)+1);
-    $('allg').innerHTML='<span style="--gc:#1B1C1E"><i style="height:5px"></i>В честь людей: '+S.length+'</span>'+GORD.filter(g=>c[g]).map(g=>'<span style="--gc:'+GR[g][1]+'"><i></i>'+GR[g][0]+': '+c[g]+'</span>').join('')+'<span style="color:var(--mute)">группы — автоматически по названию</span>'}
+    $('allg').innerHTML='<b style="flex-basis:100%">Цвет линии — в честь чего названа улица (число улиц):</b><span style="--gc:#1B1C1E"><i style="height:5px"></i>В честь людей (улицы сайта): '+S.length+'</span>'+GORD.filter(g=>c[g]).map(g=>'<span style="--gc:'+GR[g][1]+'"><i></i>'+GR[g][0]+': '+c[g]+'</span>').join('')+'<span style="color:var(--mute);flex-basis:100%">Группы расставлены автоматически по словам в названии — возможны ошибки.</span>'}
   if(!v&&sel==null)unpick()}
 $('allx').onclick=()=>allMode($('allx').getAttribute('aria-pressed')!='true');
 function pickO(j){const o=O[j];if(sel!=null){sel=null;here();refresh()}document.querySelectorAll('#oth .osel').forEach(x=>x.classList.remove('osel'));$('oth').children[j].classList.add('osel');
   $('card').innerHTML='<span class="tag" style="--c:'+GR[o.g][1]+'">'+GR[o.g][0]+'</span>'+plate(o)+(o.f?'<p>'+esc(o.f)+(o.art?' <a class="ds" href="'+esc(o.art)+'">(статья об улице, белорусская Википедия)</a>':'')+'</p>':'<p style="color:var(--mute)">Статьи об этой улице в белорусской Википедии не нашлось.</p>')+smeta(o)+
-   '<p style="color:var(--mute);font-size:14px;margin:0">Группа «'+GR[o.g][0].toLowerCase()+'» поставлена автоматически по названию улицы. Улица не названа в честь конкретного человека'+(o.g=='unk'?' — точнее, пока не известно, в честь кого':'')+'.</p>'}
+   '<p style="color:var(--mute);font-size:14px;margin:0">Группа «'+GR[o.g][0].toLowerCase()+'» поставлена автоматически по названию улицы. '+(o.g=='unk'?'Похоже, улица названа в честь человека, но пока не известно, в честь кого':'Улица не названа в честь конкретного человека')+'.</p>'}
 function pick(i,fly){
   sel=i;const s=S[i],p=P[s.p];$('ftip').style.display='none';
   const all=S.filter(x=>x.p===s.p).map(x=>x.n);
