@@ -251,6 +251,21 @@ footer a{color:inherit}
 .qact button.alt{background:transparent;color:#1B1C1E}
 .qimg{display:block;width:150px;height:190px;object-fit:cover;object-position:50% 20%;border-radius:6px;border:3px solid #1B1C1E;margin:4px 0 16px;filter:sepia(.2) saturate(.85);background:#E7E1D5}
 .score{font:800 clamp(44px,7vw,72px)/1 "Golos Text",system-ui,sans-serif;margin:6px 0 10px}
+
+/* окно «Написать автору» и плашка «Помогите дополнить» */
+.wbtn{position:fixed;right:16px;bottom:16px;z-index:50;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600;font-size:15px;box-shadow:0 6px 16px -6px #0008}
+#wr{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(18px,3vw,28px);border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 24px 48px -16px #000a}
+#wr::backdrop{background:#1B19188c}
+#wr h2{margin:0 0 4px;font-size:22px}#wr .lead{margin:0 0 14px;color:var(--mute);font-size:15px}
+#wr label{display:block;font-weight:600;margin:12px 0 4px}#wr label span{font-weight:400;color:var(--mute)}
+#wr textarea,#wr input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:#1B1C1E}
+#wr textarea{min-height:140px;resize:vertical}
+#wr .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#wr .x{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:24px;cursor:pointer;border-radius:50%}
+#wr .ws{min-height:1.5em;margin:12px 0 0;font-size:15px}#wr .ws.ok{color:var(--sci)}#wr .ws.no{color:var(--war)}
+#card .help{margin:10px 0;padding:12px 14px;border-radius:10px;border:2px dashed var(--acc);background:light-dark(#F7EBE4,#2E2420)}
+#card .help b{display:block;margin-bottom:6px}
+#card .help button{min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;font-weight:600;font-size:15px}
 </style>
 </head>
 <body>
@@ -380,6 +395,22 @@ footer a{color:inherit}
 </ul>
 <p>Википедия и Wikidata — вторичные источники. Для публикации важные факты стоит сверить с энциклопедическим справочником «Минск» (1983), «Беларускай энцыклапедыяй» и решениями Мингорисполкома о присвоении названий.</p>
 </div></footer>
+
+<button class="wbtn" id="wopen" type="button">Написать автору</button>
+<dialog id="wr" aria-labelledby="wr-h">
+<form id="wf" method="dialog">
+<button class="x" type="button" id="wclose" aria-label="Закрыть">×</button>
+<h2 id="wr-h">Написать автору</h2>
+<p class="lead">Нашли ошибку, знаете, в честь кого названа улица, или хотите что-то предложить? Напишите — я прочитаю каждое сообщение.</p>
+<label for="wmsg">Сообщение</label>
+<textarea id="wmsg" name="message" required maxlength="5000"></textarea>
+<label for="wmail">Электронная почта <span>— если хотите получить ответ</span></label>
+<input id="wmail" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<div class="act"><button class="pill" type="submit" id="wsend">Отправить</button><button class="pill alt" type="button" id="wcancel">Отмена</button></div>
+<p class="ws" id="wst" aria-live="polite"></p>
+</form>
+</dialog>
 
 <script>
 {
@@ -656,9 +687,32 @@ function allMode(v){$('allx').setAttribute('aria-pressed',v);svg.classList.toggl
   if(v&&!$('allg').innerHTML){const c={};O.forEach(o=>c[o.g]=(c[o.g]||0)+1);
     $('allg').innerHTML='<b style="flex-basis:100%">Цвет линии — в честь чего названа улица (число улиц):</b><span style="--gc:#1B1C1E"><i style="height:5px"></i>В честь людей (улицы сайта): '+S.length+'</span>'+GORD.filter(g=>c[g]).map(g=>'<span style="--gc:'+GR[g][1]+'"><i></i>'+GR[g][0]+': '+c[g]+'</span>').join('')+'<span style="color:var(--mute);flex-basis:100%">Группы расставлены автоматически по словам в названии — возможны ошибки.</span>'}
   if(!v&&sel==null)unpick()}
+
+// окно «Написать автору»: сообщение уходит через FormSubmit на почту автора
+const WR_TO='https://formsubmit.co/ajax/tamarushka777@gmail.com';
+function writeAuthor(pre){const d=$('wr');$('wst').textContent='';$('wst').className='ws';
+  if(pre&&!$('wmsg').value.trim())$('wmsg').value=pre;
+  d.showModal();const t=$('wmsg');t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+$('wopen').onclick=()=>writeAuthor('');
+$('wclose').onclick=$('wcancel').onclick=()=>$('wr').close();
+$('wr').addEventListener('click',e=>{if(e.target===$('wr'))$('wr').close()});
+$('wf').addEventListener('submit',async e=>{e.preventDefault();
+  const msg=$('wmsg').value.trim(),mail=$('wmail').value.trim(),st=$('wst'),b=$('wsend');
+  if(!msg){st.textContent='Напишите сообщение.';st.className='ws no';$('wmsg').focus();return}
+  if(mail&&!$('wmail').checkValidity()){st.textContent='Проверьте адрес почты.';st.className='ws no';$('wmail').focus();return}
+  if($('wf').elements._honey.value)return;
+  b.disabled=true;st.textContent='Отправляем…';st.className='ws';
+  try{const r=await fetch(WR_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({message:msg,email:mail||'не указана',_subject:'Кто на табличках Минска: сообщение с сайта',_template:'table',_captcha:'false',page:location.href})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false||j.success==='false')throw 0;
+    st.textContent='Спасибо! Сообщение отправлено'+(mail?', отвечу на '+mail:'')+'.';st.className='ws ok';$('wmsg').value=''}
+  catch(_){st.textContent='Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';st.className='ws no'}
+  finally{b.disabled=false}});
+$('card').addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b)writeAuthor('Улица: '+b.dataset.help+'\nВ честь кого или чего названа: ')});
 $('allx').onclick=()=>allMode($('allx').getAttribute('aria-pressed')!='true');
 function pickO(j){const o=O[j];if(sel!=null){sel=null;here();refresh()}document.querySelectorAll('#oth .osel').forEach(x=>x.classList.remove('osel'));$('oth').children[j].classList.add('osel');
-  $('card').innerHTML='<span class="tag" style="--c:'+GR[o.g][1]+'">'+GR[o.g][0]+'</span>'+plate(o)+(o.f?'<p>'+esc(o.f)+(o.art?' <a class="ds" href="'+esc(o.art)+'">(статья об улице, белорусская Википедия)</a>':'')+'</p>':'<p style="color:var(--mute)">Статьи об этой улице в белорусской Википедии не нашлось.</p>')+smeta(o)+
+  $('card').innerHTML='<span class="tag" style="--c:'+GR[o.g][1]+'">'+GR[o.g][0]+'</span>'+plate(o)+(o.f?'<p>'+esc(o.f)+(o.art?' <a class="ds" href="'+esc(o.art)+'">(статья об улице, белорусская Википедия)</a>':'')+'</p>':'<div class="help"><b>Не смогли найти информацию о происхождении названия.</b><p style="margin:0 0 10px">Знаете, в честь кого или чего названа эта улица? Помогите дополнить карту.</p><button type="button" data-help="'+esc(o.n)+'">Рассказать</button></div>')+smeta(o)+
    '<p style="color:var(--mute);font-size:14px;margin:0">Группа «'+GR[o.g][0].toLowerCase()+'» поставлена автоматически по названию улицы. '+(o.g=='unk'?'Похоже, улица названа в честь человека, но пока не известно, в честь кого':'Улица не названа в честь конкретного человека')+'.</p>'}
 function pick(i,fly){
   sel=i;const s=S[i],p=P[s.p];$('ftip').style.display='none';
