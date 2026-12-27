@@ -128,6 +128,7 @@ svg#m.all .st{stroke:#1B1C1E!important;opacity:1}svg#m:not(.all) #ohits{display:
 .allg span{display:inline-flex;align-items:center;gap:6px}.allg i{width:18px;height:4px;border-radius:2px;background:var(--gc)}
 #bg{fill:none;stroke:var(--road);stroke-width:var(--rw,.8px);vector-effect:non-scaling-stroke}
 .st{fill:none;stroke-width:var(--sw,1.6px);vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#scas{fill:none;stroke:#F2EEE5;stroke-width:calc(var(--sw,1.6px) + 2.2px);vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}svg#m.all #scas{display:none}  /* светлая обводка под цветными линиями: отделяет их от серых дорог */
 .hit{fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;cursor:pointer}
 .st.dim{opacity:.2}#sts.focus .st:not(.sel){opacity:.22}
 #here{pointer-events:none}
@@ -293,7 +294,7 @@ footer a{color:inherit}
 <div class="map">
 <div>
 <div class="stage">
-<svg id="m" role="img" aria-label="Карта улиц Минска"><g id="vp"><path id="bnd"/><path id="bg"/><g id="oth"></g><g id="sts"></g><g id="here"><path class="cas"/><path class="hl"/><circle class="ring"/><circle class="dot"/><rect class="plate"/><text></text></g><g id="ohits"></g><g id="hits"></g></g></svg>
+<svg id="m" role="img" aria-label="Карта улиц Минска"><g id="vp"><path id="bnd"/><path id="bg"/><g id="oth"></g><path id="scas"/><g id="sts"></g><g id="here"><path class="cas"/><path class="hl"/><circle class="ring"/><circle class="dot"/><rect class="plate"/><text></text></g><g id="ohits"></g><g id="hits"></g></g></svg>
 <div class="zoom"><button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zr" aria-label="Весь город">⟲</button></div>
 <div class="faces" id="faces"></div><div class="ftip" id="ftip" role="tooltip"></div>
 <div class="twof" id="twof" aria-hidden="true"><span>Двигайте карту двумя пальцами</span></div>
@@ -454,6 +455,7 @@ function init(d){
   $('bg').setAttribute('d',pathOf(d.bg));O=d.other||[];M=d.meta||{};
   $('oth').innerHTML=O.map((o,j)=>'<path data-o="'+j+'" style="--gc:'+GR[o.g][1]+'" d="'+pathOf(o.w)+'"/>').join('');
   $('ohits').innerHTML=O.map((o,j)=>'<path class="ohit" data-o="'+j+'" d="'+pathOf(o.w)+'"><title>'+esc(o.n)+'</title></path>').join('');$('bnd').setAttribute('d',pathOf(d.bnd||[]));
+  $('scas').setAttribute('d',S.map(s=>pathOf(s.w)).join(''));
   $('sts').innerHTML=S.map((s,i)=>'<path class="st" data-i="'+i+'" style="stroke:var(--'+P[s.p].c+')" d="'+pathOf(s.w)+'"/>').join('');
   $('hits').innerHTML=S.map((s,i)=>'<path class="hit" data-i="'+i+'" d="'+pathOf(s.w)+'"><title>'+esc(s.n)+'</title></path>').join('');
   $('chips').innerHTML=ORDER.map(c=>'<button class="chip" aria-pressed="true" data-c="'+c+'" style="--c:var(--'+c+')"><i></i>'+CATS[c]+'</button>').join('');
@@ -591,7 +593,7 @@ const facesSoon=()=>{if(!faceRaf)faceRaf=requestAnimationFrame(faces)};
 // pan & zoom
 let vb,home;const svg=$('m');
 function setVB(){svg.setAttribute('viewBox',vb.join(' '));
-  if(home){const z=home[2]/vb[2],sw=Math.min(4.5,1.6*z**.5);svg.style.setProperty('--sw',sw+'px');svg.style.setProperty('--rw',Math.min(1.4,.7*z**.3)+'px')}
+  if(home){const z=home[2]/vb[2],sw=Math.min(2.8,1.5*z**.35);svg.style.setProperty('--sw',sw+'px');svg.style.setProperty('--rw',Math.min(1.4,.7*z**.3)+'px')}
   here();facesSoon()}
 function here(){
   const g=$('here');if(sel==null||!S){g.style.display='none';return}
